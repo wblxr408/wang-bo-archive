@@ -1,0 +1,2576 @@
+/**
+ * Wang Bo Archive — Complete Verified Engineering & Research Corpus (2025–2026)
+ * Scope: 47 public contributed GitHub repositories (40 owned + 7 external),
+ *        7 redacted private GitHub repositories, and 5 core research tracks (59 total).
+ */
+
+export const PROFILE = {
+  name: { zh: '王博', en: 'Wang Bo' },
+  handle: 'wblxr408',
+  githubUrl: 'https://github.com/wblxr408',
+  siteUrl: 'https://wblxr408.github.io/wang-bo-archive/',
+  affiliation: { zh: '东南大学 · 软件工程', en: 'Southeast University · Software Engineering' },
+  tagline: {
+    zh: '构建知识系统、自治智能体运行时与高性能计算基础设施',
+    en: 'Building Knowledge Systems, Autonomous Agent Runtimes & Systems Infrastructure'
+  },
+  thesis: {
+    zh: '我关注知识如何被组织、发现与利用，以及智能体系统如何在复杂环境中持续协作与演化。',
+    en: 'I focus on how knowledge is organized, discovered, and utilized — and how agent systems continuously collaborate and evolve within complex environments.'
+  },
+  philosophy: {
+    zh: [
+      { title: '第一性原理', desc: '追问系统为什么这样设计，而非只停留在调用 API 表面。' },
+      { title: '系统级视角', desc: '从运行时边界、状态机、依赖一致性与可观测性审视完整架构。' },
+      { title: '证据驱动交付', desc: '每个研究论断、记忆交接与工具准入都可追溯至原文与验收证据。' },
+      { title: '持续演化机制', desc: '现象 → 机制 → 模型 → 可复现工程，构建跨会话复用的知识资产。' }
+    ],
+    en: [
+      { title: 'First Principles', desc: 'Asking why systems are architected the way they are — never stopping at surface APIs.' },
+      { title: 'System Perspective', desc: 'Reasoning across runtime boundaries, state machines, semantic consistency, and observability.' },
+      { title: 'Evidence-Backed Delivery', desc: 'Every research claim, memory handoff, and tool approval traces back to verifiable source artifacts.' },
+      { title: 'Continuous Evolution', desc: 'Phenomenon → Mechanism → Model → Reproducible Engineering across long-horizon workflows.' }
+    ]
+  },
+  interests: {
+    zh: [
+      '自治智能体架构与可执行 DAG 工作流',
+      '上下文最小重建与跨宿主长期记忆（MCP / Basic Memory）',
+      '多智能体工作区虚拟化与写隔离运行时',
+      '华为昇腾 CANN 算子开发、端侧 VLM 推理与 HPC 优化',
+      '知识图谱、研究导航与交互式知识发现平台',
+      'TAP 规则系统的动态语义依赖与一致性保持'
+    ],
+    en: [
+      'Autonomous Agent Architectures & Executable DAG Workflows',
+      'Minimal Context Reconstruction & Cross-Host Long-Term Memory (MCP)',
+      'Multi-Agent Workspace Virtualization & Copy-on-Write Isolation',
+      'Huawei Ascend CANN Operators, Edge VLM Inference & HPC Optimization',
+      'Knowledge Graphs, Research Navigation & Discovery Platforms',
+      'Dynamic Semantic Dependency & Consistency in TAP Rule Systems'
+    ]
+  }
+};
+
+export const DOMAINS = [
+  {
+    id: 'agents',
+    color: '#4F8CFF',
+    zh: { label: '智能体与上下文系统', short: 'Agent & 上下文', desc: '自主研究平台、上下文最小重建、工具运行时与多 Agent 决策引擎' },
+    en: { label: 'Agent & Context Systems', short: 'Agents & Memory', desc: 'Autonomous research agents, minimal context reconstruction, adaptive tool runtimes & multi-agent engines' }
+  },
+  {
+    id: 'agnes',
+    color: '#A78BFA',
+    zh: { label: 'Agnes Harness 插件生态', short: 'Agnes 生态', desc: '官方插件市场贡献与 18 个原创工作流、可视化、审计与记忆插件' },
+    en: { label: 'Agnes Harness Ecosystem', short: 'Agnes Plugins', desc: 'Official plugin market contributor plus 18 original workflow, visual, audit & memory plugins' }
+  },
+  {
+    id: 'systems',
+    color: '#22D3EE',
+    zh: { label: '昇腾算子、HPC 与端侧机器人', short: '昇腾 / 系统', desc: '华为昇腾 CANN / BLAS 算子、HPCG、端侧多模态推理与 ROS2 无人机定位' },
+    en: { label: 'Ascend CANN, HPC & Robotics', short: 'CANN & Systems', desc: 'Huawei Ascend CANN/BLAS operators, HPCG, edge VLM inference & ROS2 UAV localization' }
+  },
+  {
+    id: 'products',
+    color: '#34D399',
+    zh: { label: '全栈产品与交互作品', short: '全栈产品', desc: '知识地图、求职引擎、地图留声社区、鸿蒙应用、2.5D 游戏与视觉交互' },
+    en: { label: 'Full-Stack & Interactive Apps', short: 'Products & Apps', desc: 'Knowledge maps, recruiting engines, spatial audio maps, HarmonyOS, 2.5D games & interactive media' }
+  },
+  {
+    id: 'research',
+    color: '#F472B6',
+    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'GraphSci、ASCP / RuleFlow / TapSync 语义依赖、ICMR 多路检索与网络拓扑理解' },
+    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'GraphSci, ASCP/RuleFlow/TapSync semantic consistency, ICMR retrieval & VLM topology understanding' }
+  },
+  {
+    id: 'foundations',
+    color: '#F59E0B',
+    zh: { label: '软件架构与 CS 知识库', short: '架构 / 基础', desc: '软件体系结构实验、Qt 工程、C++ 工作室与东南大学计算机学科笔记' },
+    en: { label: 'Architecture & CS Foundations', short: 'CS & Arch', desc: 'Software architecture labs, Qt desktop engineering, C++ studio & SEU CS study archives' }
+  }
+];
+
+export const LANG_COLORS = {
+  Python: '#3572A5',
+  TypeScript: '#3178C6',
+  JavaScript: '#F1E05A',
+  'C++': '#F34B7D',
+  Rust: '#DEA584',
+  Java: '#B07219',
+  Vue: '#41B883',
+  HTML: '#E34C26',
+  GDScript: '#355570',
+  Markdown: '#083FA1',
+  Research: '#F472B6'
+};
+
+export const ENTRIES = [
+  /* =========================================================================
+     1. AI AGENT, MEMORY & CONTEXT INFRASTRUCTURE
+     ========================================================================= */
+  {
+    id: 'adrs',
+    name: 'Agentic-Deep-Research-System',
+    fullName: 'wblxr408/Agentic-Deep-Research-System',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Python',
+    stars: 5,
+    commits: 219,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/Agentic-Deep-Research-System',
+    demoUrl: null,
+    tech: ['LangGraph', 'FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'pgvector', 'BM25', 'Playwright', 'SSE', 'MCP'],
+    related: ['context-rail', 'github-research-agent', 'agh-plugin-adrs', 'graphsci'],
+    arch: `flowchart TD
+    Q[Research Query] --> P[Planner Agent]
+    P --> DAG[Executable Research DAG]
+    DAG --> S[Parallel Web Search]
+    DAG --> B[Playwright Browser]
+    DAG --> R[Hybrid RAG + PDF Corpus]
+    S --> A[Analyst Synthesis]
+    B --> A
+    R --> A
+    A --> REF[Reflection & Fact Gate]
+    REF -->|Low Confidence| P
+    REF -->|Verified| OUT[Cited PDF / HTML / Evidence Pack]
+    SUP[HarnessSupervisor + McpPolicyProxy] -.Budget & Audit.-> DAG`,
+    zh: {
+      title: 'Agentic Deep Research System (ADRS)',
+      subtitle: 'LangGraph 自主深度研究 Agent 平台 · 219 次提交主力工程',
+      summary: '面向高校与科研实验室的自主研究分析平台。通过 Planner 动态生成可执行 DAG，协调多 Agent 并行检索、浏览与 RAG 取证，内置崩溃安全状态机、MCP 纵深防御网关、三级成本预算与 250/250 必核图文事实审核。',
+      highlights: [
+        'HarnessSupervisor：原子写状态机、自动备份恢复、过期锁清理与 DFS 环检测防止级联故障',
+        'McpPolicyProxy：服务白名单、Schema 校验、密钥脱敏、只读默认与高危写操作人工审批升级',
+        'GuardrailDecision + Research Budgets：意图分类、风险评级、证据置信门槛与硬性 Token/费用/耗时上限',
+        '完整取证交付：支持原始 PDF 保留、论文原图裁剪、多视角追问与可恢复长篇图文报告导出'
+      ],
+      contributionNote: '独立主导架构设计与全栈实现（219 commits）'
+    },
+    en: {
+      title: 'Agentic Deep Research System (ADRS)',
+      subtitle: 'LangGraph Autonomous Research Platform · Flagship 219-Commit System',
+      summary: 'An autonomous research analysis platform for universities and labs. Dynamically plans executable DAGs across parallel Search, Browse, and RAG agents with crash-safe supervision, MCP defense-in-depth policy proxying, hard token budgets, and source-audited report delivery.',
+      highlights: [
+        'HarnessSupervisor: atomic state persistence, automatic backup recovery, stale-lock eviction & DFS cycle detection',
+        'McpPolicyProxy: server allowlists, JSON Schema checks, secret redaction & human approval escalation for writes',
+        'GuardrailDecision & Research Budgets: intent routing, confidence gating & hard supervisor-level caps on cost/tokens',
+        'Evidence-Grade Output: retains original PDFs, cropped figures, citations & resumable multi-format reports'
+      ],
+      contributionNote: 'Creator & lead architect (219 verified commits)'
+    }
+  },
+  {
+    id: 'agent-workspace-runtime',
+    name: 'Agent Workspace Runtime (AWR)',
+    fullName: 'Private · Agent Workspace Runtime',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Rust',
+    stars: 0,
+    commits: 12,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['TypeScript', 'Rust', 'WinFsp', 'SQLite', 'MCP', 'ContextVault IFC', 'Windows Job Objects', 'Copy-on-Write'],
+    related: ['agent-monitor', 'skill-lab', 'context-rail', 'atr'],
+    arch: `flowchart LR
+    H[Codex / Claude Code / Agnes / Orca] --> C[AWR TypeScript Coordinator]
+    C --> IFC[ContextVault IFC + Write Leases]
+    IFC --> R[Rust Execution Agent + Pipe Sessions]
+    R --> V[WinFsp Virtual FS + CoW Overlay]
+    V --> M[Verified Atomic Merge]`,
+    zh: {
+      title: 'Agent Workspace Runtime (AWR)',
+      subtitle: '多智能体并行开发工作区虚拟化、IFC 隔离与协同控制引擎（私有仓 · 脱敏）',
+      summary: '位于智能体编排平台与操作系统之间的模型无关控制层：通过文件写入租约、ContextVault 信息流控制（IFC）自动隔离、Rust 执行代理、受限域管道会话与 WinFsp 写时复制，解决多 AI 编程智能体并发改码的冲突与越界问题。',
+      highlights: [
+        '核心理念：共享代码、隔离写入、验证依赖、按需复制、安全合并（12 commits，持续更新至 2026-12-25）',
+        'ContextVault IFC 安全隔离：自动污点隔离、结构化交接与受限域管道会话',
+        '跨宿主接入：覆盖 13 类宿主 MCP 配置目录、安全合并写入器与 aw mcp CLI',
+        '原生 Windows 验收：完成非管理员会话下的受限令牌、Job Object 与 WinFsp E1–E5 本机实验'
+      ],
+      contributionNote: '私有仓库核心作者（脱敏展示，12 commits，2026-12-25 活跃）'
+    },
+    en: {
+      title: 'Agent Workspace Runtime (AWR)',
+      subtitle: 'Multi-Agent Workspace Virtualization, IFC Quarantine & Isolation Engine (Private · Redacted)',
+      summary: 'An OS-adjacent coordination layer enabling concurrent multi-agent coding via file write leases, ContextVault IFC auto-quarantine, restricted domain pipe sessions, Rust execution proxies, and WinFsp Copy-on-Write overlays.',
+      highlights: [
+        'Core Principle: share reads, isolate writes, verify dependencies, copy-on-write, merge safely (12 commits, active Dec 25)',
+        'ContextVault IFC Security: automatic taint quarantine, structured handoffs & restricted pipe sessions',
+        'Cross-Host MCP Control: 13-host MCP catalog, safe merge writer & aw mcp CLI',
+        'Native Windows Isolation: restricted tokens, Job Objects & WinFsp E1–E5 local validation'
+      ],
+      contributionNote: 'Private repository creator (redacted showcase, 12 commits)'
+    }
+  },
+  {
+    id: 'agent-monitor',
+    name: 'AgentMonitor',
+    fullName: 'Private · AgentMonitor (System-Level Agent EDR & Eval Harness)',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'TypeScript',
+    stars: 0,
+    commits: 8,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['TypeScript', 'Node 22', 'SQLite WAL', 'WORM Hash Chain', 'A2ABreak v2.0', 'MCP Proxy', 'SSE Dashboard'],
+    related: ['agent-workspace-runtime', 'skill-lab', 'adrs', 'atr'],
+    arch: `flowchart LR
+    AG[Coding / MCP / A2A Agents] --> PX[Transparent Proxy + L0 Detector]
+    PX --> DB[(SQLite WAL + WORM Hash Chain)]
+    DB --> CT[4-Stage Joint Containment]
+    DB --> FZ[Freeze to Agent-Mini-Lake Gold Pack]
+    FZ --> EV[3-Trial Offline Replay Eval]
+    DB --> UI[Sci-Fi Command Dashboard SSE]`,
+    zh: {
+      title: 'AgentMonitor · 系统级 Agent EDR 指挥中心',
+      subtitle: '全阶段行为监控、A2ABreak 18 项控制、四级联合止损与离线冻结回放评测（私有仓 · 脱敏）',
+      summary: '面向单机编码/工具 Agent（OpenAI/Anthropic API + MCP Server）与多 Agent A2A 集群的系统级行为监控平台（TypeScript / Node 22.17+ / SQLite WAL 零外部依赖）：内置 WORM 哈希链证据库、四级联合止损剧本、Incident-to-Eval 离线冻结回归与科技风实时监控大屏。',
+      highlights: [
+        'A2ABreak v2.0 全量 18 项安全基线映射与确定性在线阻断（--mode enforce）',
+        'WORM 不可篡改证据链（verify）+ 跨层因果时间线、爆炸半径与模型/系统归因（trace）',
+        '四级联合止损剧本（contain）：断流撤权 → 剪边挂起 → 记忆隔离 → 副作用善后',
+        'Incident-to-Eval 闭环：一键冻结事故为 Agent-Mini-Lake 离线 Gold 题包并运行三轮回归评分，配套 6 类攻防演练大屏'
+      ],
+      contributionNote: '独立设计与实现（私有工程脱敏展示，零外部运行依赖）'
+    },
+    en: {
+      title: 'AgentMonitor · System-Level Agent EDR',
+      subtitle: 'Behavioral Monitor, A2ABreak 18 Controls, 4-Stage Containment & Replay Eval (Private · Redacted)',
+      summary: 'Zero-dependency TypeScript / Node 22 / SQLite WAL behavioral EDR for single-host MCP coding agents and multi-agent A2A clusters: WORM hash-chained provenance, deterministic online blocking, 4-stage incident containment, Incident-to-Eval frozen replay, and a live SSE command dashboard.',
+      highlights: [
+        'Full A2ABreak v2.0 18-control security baseline mapping with deterministic `--mode enforce` blocking',
+        'WORM hash-chained evidence verification & cross-layer causal blast-radius attribution',
+        '4-Stage Joint Containment playbook: revoke → prune/pause → memory quarantine → side-effect cleanup',
+        'Incident-to-Eval loop freezing live incidents into Agent-Mini-Lake gold test packs for 3-trial regression'
+      ],
+      contributionNote: 'Creator & systems security engineer (private codebase redacted)'
+    }
+  },
+  {
+    id: 'skill-lab',
+    name: 'Skill-Lab · SkillScope',
+    fullName: 'Private · Skill-Lab / SkillScope V11 (Skill Admission & Regression Lab)',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Python',
+    stars: 0,
+    commits: 15,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Python', 'Node.js', 'L0–L5 Admission Gate', 'BranchGuard', 'SARIF 2.1.0', 'Windows Job Object', 'Docker Harbor', 'SSE'],
+    related: ['skill-bookshelf', 'agent-monitor', 'agh-plugin-field-distiller', 'atr'],
+    arch: `flowchart TD
+    SK[Skill Folder / Bundle] --> L0[L0 Static Security SEC-01..10 & SARIF]
+    L0 --> L1[L1 Multi-Skill Routing & Conflict Audit]
+    L1 --> L2[L2 BranchGuard 7-Class Guard Retention]
+    L2 --> L3[L3/L4 pass^k · Kotawala q · Judge Calibration]
+    L3 --> L5[L5 SkillsBench 87 + Harbor Live Sandbox SSE]
+    L5 --> GATE[Non-Compensatory Gate: review / hold / block]`,
+    zh: {
+      title: 'Skill-Lab · SkillScope V11 技能评测与准入平台',
+      subtitle: 'V9 BranchGuard · V10 五层准入门禁（L0–L5）· V11 实时多模型矩阵与红队飞轮（私有仓 · 脱敏）',
+      summary: '面向 AI Agent Skills 的本地化全链路回归实验室与评测平台：整合 Field Distiller 确定性回归复现、V9 条件分支与三态参考文件证据审计、V10 非补偿五层准入门禁（L0–L5）以及 V11 六模式实时执行飞轮（支持本地 Job Object 沙箱、Docker Harbor、多提供商矩阵与纵向漂移曲线）。',
+      highlights: [
+        'V11 实时测评飞轮：打通 full_admission / benchmark / matrix / redteam / bundle_routing / telemetry 六模式 HTTP+SSE 实时推送',
+        'V10 非补偿五层门禁（L0–L5）：L0 静态安全扫描（SEC-01..10 + SARIF 2.1.0）、L1 路由碰撞、L2 渐进披露帕累托、L3/L4 pass^k 与统计功效 q、L5 SkillsBench 87 题适配',
+        'V9 BranchGuard：独立抽取 7 类低频安全/回退条件分支与三态参考文件证据，防止压缩漏护栏误放行',
+        '零额度离线核验：支持 mock + Windows Job Object 盲测与 --rescore 零消耗策略重评分，并附 Run A vs Run B 逐题对比'
+      ],
+      contributionNote: '独立主导架构与 V9→V11 全栈工程演化（私有实验室脱敏展示）'
+    },
+    en: {
+      title: 'Skill-Lab · SkillScope V11 Evaluation Platform',
+      subtitle: 'V9 BranchGuard · V10 L0–L5 Admission Gate · V11 Live Multi-Model & Red-Team Flywheel (Private · Redacted)',
+      summary: 'A local-first AI Skill regression lab and evaluation platform uniting deterministic Field Distiller bug reproduction, V9 conditional branch retention auditing (BranchGuard), V10 non-compensatory five-layer L0–L5 admission gating, and V11 six-mode live execution with SSE dashboards and drift tracking.',
+      highlights: [
+        'V11 Live Flywheel: 6 execution modes (admission, benchmark, matrix, redteam, bundle routing, telemetry) over live HTTP+SSE',
+        'V10 Non-Compensatory L0–L5 Gate: static security (SEC-01..10, SARIF), routing collision, BranchGuard, pass^k / statistical power q & SkillsBench 87',
+        'V9 BranchGuard: audits 7 critical low-frequency guard classes and 3-state reference-file evidence to block unsafe prompt compression',
+        'Zero-Quota Verification: local Windows Job Object sandbox, blind pytest+CTRF, HMAC receipts & zero-cost `--rescore` policy replay'
+      ],
+      contributionNote: 'Creator & lead architect through V9–V11 (private lab redacted)'
+    }
+  },
+  {
+    id: 'context-rail',
+    name: 'ContextRail',
+    fullName: 'wblxr408/ContextRail',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Python',
+    stars: 1,
+    commits: 21,
+    updated: '2026-12',
+    githubUrl: 'https://github.com/wblxr408/ContextRail',
+    demoUrl: null,
+    tech: ['Python', 'MCP', 'SQLite', 'Context Engineering', 'Local Workbench', 'Claude-Mem'],
+    related: ['context-bridge', 'agh-plugin-contextrail', 'agent-workspace-runtime'],
+    arch: `flowchart LR
+    E[Native Tool & Session Events] --> D[Redaction & Event Identity]
+    D --> W[Workscene & State Projection]
+    W --> B[Layered Brief Assembler]
+    B --> MCP[Bounded ContextRail MCP]
+    MCP --> UI[Local Rail / Bridge Workbench]`,
+    zh: {
+      title: 'ContextRail',
+      subtitle: '上下文最小重建引擎与本地工作现场恢复台',
+      summary: '面向长周期 AI 开发会话的上下文最小重建系统：对原生工具事件去重与脱敏，维护工作现场与在途动作恢复，按 Token 余量逐层装配带字面原文引用的结构化简报与本地审阅界面。',
+      highlights: [
+        '分层简报与加载解释（brief / explain）：优先覆盖必选约束，再按预算动态装配正文并记录遗漏',
+        '字面证据摘要与版本校验：确保压缩后的上下文不丢失原始需求账本与文件路径证据',
+        '工作现场恢复（Workscene）：精确追踪任务变化、文件历史、交付物与未完成动作',
+        '双向本地界面：与 Context Bridge 共享一致的本地审阅台与插件化 MCP 接口'
+      ],
+      contributionNote: '独立创建并持续迭代至 2026-12（21 commits）'
+    },
+    en: {
+      title: 'ContextRail',
+      subtitle: 'Minimal Context Reconstruction & Local Workscene Workbench',
+      summary: 'A minimal context reconstruction runtime for long-horizon AI engineering sessions: deduplicates and redacts native tool events, preserves workscene continuity, and assembles budget-aware layered briefs grounded in verbatim source evidence.',
+      highlights: [
+        'Layered Brief & Explain Engine: prioritizes mandatory constraints before filling remaining budget with omission logs',
+        'Grounded Summaries: preserves exact requirement ledgers, commit checks & verbatim citations',
+        'Workscene Recovery: tracks live task drift, file history, deliverables & in-flight actions',
+        'Integrated MCP Surface: powers both CLI sessions and the Agnes Harness ContextRail plugin'
+      ],
+      contributionNote: 'Creator & active maintainer through Dec 2026 (21 commits)'
+    }
+  },
+  {
+    id: 'context-bridge',
+    name: 'context-bridge',
+    fullName: 'wblxr408/context-bridge',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Python',
+    stars: 1,
+    commits: 6,
+    updated: '2026-12',
+    githubUrl: 'https://github.com/wblxr408/context-bridge',
+    demoUrl: null,
+    tech: ['Python', 'Basic Memory', 'MCP', 'BM25', 'Vector Search', 'SQLite', 'Checkpoint Lifecycle'],
+    related: ['context-rail', 'agh-engineering-memory', 'atr'],
+    arch: `flowchart TD
+    CC[Codex & Claude Code] --> H[Prompt Hooks & Shared MCP]
+    H --> L[EngineeringMemoryListener]
+    L --> MD[Authoritative Markdown Vault]
+    MD --> IDX[BM25 + Multilingual Vector + Rerank]
+    L --> CP[Checkpoint Isolate / Restore / TTL]
+    L --> OT[Otari Memory Research Desk]`,
+    zh: {
+      title: 'Context Bridge · Otari',
+      subtitle: 'Codex 与 Claude Code 跨会话任务交接与长期记忆增强',
+      summary: '构建在 Basic Memory 之上的跨宿主长期记忆与任务交接基础设施，并扩展 Otari 记忆研究台：支持中英文混合检索、事实修改历史追踪、受限只读 HTTP MCP 与完整 Checkpoint 摘要/隔离/恢复/到期删除闭环。',
+      highlights: [
+        '权威 Markdown + 派生索引：Markdown 作为单一真相源，SQLite 与向量缓存可随时从笔记重建',
+        '混合检索管线：字词 BM25 + 多语向量 + 重排 + 有限关系扩展，返回可回读精确出处',
+        '87 项端到端回归验收：覆盖 Codex/Claude Code 双端 MCP、30 秒 Hook、恢复与 TTL 删除',
+        'Otari 记忆研究台：对话提取、官方资料核对、调用账本与中断恢复'
+      ],
+      contributionNote: '核心作者，与 ContextRail 构成个人记忆工程双柱'
+    },
+    en: {
+      title: 'Context Bridge · Otari',
+      subtitle: 'Resumable Handoffs & Evidence-Backed Long-Term Memory for Codex & Claude Code',
+      summary: 'Enhances Basic Memory with cross-host task handoffs, verifiable fact histories, hybrid BM25 + multilingual vector search, full checkpoint isolation/TTL lifecycle, and the Otari memory research desk.',
+      highlights: [
+        'Markdown as Source of Truth: rebuildable SQLite, vector, and derived knowledge-page caches',
+        'Hybrid Multilingual Recall: BM25 + semantic embeddings + reranking with verbatim provenance',
+        '87 Passing E2E Regressions: verified across Codex & Claude Code hooks, MCP bridges & TTL cleanup',
+        'Otari Workbench: conversation extraction, citation verification, call ledgers & crash resume'
+      ],
+      contributionNote: 'Creator & architect (continuously maintained Dec 2026)'
+    }
+  },
+  {
+    id: 'atr',
+    name: 'ATR_Agent_Adaptive_Tool_System',
+    fullName: 'wblxr408/ATR_Agent_Adaptive_Tool_System',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: false,
+    language: 'Python',
+    stars: 1,
+    commits: 5,
+    updated: '2026-10',
+    githubUrl: 'https://github.com/wblxr408/ATR_Agent_Adaptive_Tool_System',
+    demoUrl: null,
+    tech: ['Python', 'MCP', 'Docker', 'SQLite', 'FTS5', 'Sandbox Isolation', 'Hooks'],
+    related: ['agent-workspace-runtime', 'context-bridge', 'skill-bookshelf'],
+    arch: `flowchart LR
+    A[Codex / Claude Code] --> H[On-Demand Hook]
+    H --> REG[FTS5 Immutable Tool Registry]
+    REG --> AUTH[Scoped Task Voucher & Budget]
+    AUTH --> ISO[Non-Root No-Net Docker / Trusted Runner]
+    ISO --> VER[Host Independent Acceptance Checks]`,
+    zh: {
+      title: 'ATR · Agent Adaptive Tool Runtime',
+      subtitle: '面向 Codex 与 Claude Code 的本地工具复用与安全执行运行时',
+      summary: '单用户本地部署的 Agent 工具运行时：提供无镜像 MCP 接入与按需 Hook、FTS5 不可变工具版本库、具体路径/参数粒度授权、无网络非 root Docker 隔离执行以及宿主独立行为验收。',
+      highlights: [
+        '零镜像原生接入：直接接入 Codex 与 Claude Code 并自动备份原有配置',
+        '独立验收门控：宿主提供程序用例与文件规则，拒绝 Agent 自拟 checks 自证准入',
+        '纵深沙箱隔离：非 root Docker、禁网、只读根文件系统与 CPU/内存/PID/费用硬限额',
+        '一周用量观测：本地记录真实 Token、ATR 命中率与耗时对照，严谨区分指标与因果'
+      ],
+      contributionNote: '独立设计与实现（v0.3.1）'
+    },
+    en: {
+      title: 'ATR · Agent Adaptive Tool Runtime',
+      subtitle: 'Local Adaptive Tool Reuse Runtime with Trusted Governance & Docker Isolation',
+      summary: 'A local-first agent tool runtime for Codex and Claude Code delivering zero-mirror MCP reuse, on-demand hooks, FTS5 versioned tool registries, fine-grained path authorization, non-root networkless Docker sandboxing, and independent host-side verification.',
+      highlights: [
+        'Zero-Mirror Integration: native installer for Codex & Claude Code with config backup',
+        'Independent Acceptance Gate: host-defined checks prevent self-certified agent tool promotion',
+        'Strict Execution Sandbox: non-root Docker, no-net, read-only root & shared global cost caps',
+        'Usage Telemetry: 7-day real token, hit-rate & latency observation without inflated savings claims'
+      ],
+      contributionNote: 'Creator & systems architect (v0.3.1)'
+    }
+  },
+  {
+    id: 'waterguard',
+    name: 'WaterGuard',
+    fullName: 'wblxr408/WaterGuard',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Python',
+    stars: 1,
+    commits: 35,
+    updated: '2026-10',
+    githubUrl: 'https://github.com/wblxr408/WaterGuard',
+    demoUrl: null,
+    tech: ['Python', 'WNTR', 'EPANET', 'Agnes Harness', 'React', 'TypeScript', 'Multi-Agent'],
+    related: ['homemind', 'adrs', 'agh-plugin-market'],
+    arch: `flowchart LR
+    INC[Pipe Burst / Contamination Alert] --> AG[Multi-Agent Dispatch Planner]
+    AG --> SIM[WNTR / EPANET Hydraulic Solver]
+    SIM --> CHK[Pressure & Safety Verification]
+    CHK -->|Violates Threshold| AG
+    CHK -->|Verified| UI[Traceable Emergency Workbench]`,
+    zh: {
+      title: 'WaterGuard · 水脉卫士',
+      subtitle: '供水管网突发故障的应急调度、水力仿真验证与多 Agent 决策工作台',
+      summary: '基于 Agnes Harness 与 WNTR / EPANET 真实水力求解器构建的城市供水管网应急指挥系统：多 Agent 协同生成关阀与调压方案，所有调度建议必须通过物理水力仿真校验并附带可追溯决策链。',
+      highlights: [
+        '真物理仿真闭环：接入 WNTR / EPANET 管网水力引擎，拒绝纯 LLM 幻觉式应急方案',
+        '多 Agent 协同调度：故障隔离、水压保障、受影响用户评估与应急通知联动编排',
+        'React + TypeScript 交互指挥台：实时呈现管网拓扑、节点压降与可追溯审批证据',
+        '35 次工程提交迭代，支持标准集成规范与演示复现'
+      ],
+      contributionNote: '核心作者（35 commits）'
+    },
+    en: {
+      title: 'WaterGuard',
+      subtitle: 'Emergency Water-Network Dispatch, Hydraulic Verification & Multi-Agent Workbench',
+      summary: 'Built on Agnes Harness, WNTR/EPANET hydraulic simulation, and React + TypeScript. Orchestrates multi-agent valve isolation and pressure restoration plans where every decision is verified against real hydraulic physics with full traceability.',
+      highlights: [
+        'Physics-Verified Dispatch: validates every agent valve plan against WNTR/EPANET hydraulic solvers',
+        'Multi-Agent Coordination: combines fault isolation, pressure recovery & impact auditing',
+        'Interactive Command Workbench: React + TypeScript topology map & traceable decision log',
+        '35 verified commits with full architecture docs and integration standards'
+      ],
+      contributionNote: 'Creator & full-stack/agent engineer (35 commits)'
+    }
+  },
+  {
+    id: 'homemind',
+    name: 'HomeMind',
+    fullName: 'wblxr408/HomeMind',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Python',
+    stars: 1,
+    commits: 14,
+    updated: '2026-12',
+    githubUrl: 'https://github.com/wblxr408/HomeMind',
+    demoUrl: null,
+    tech: ['Python', 'LangGraph', 'RAG', 'Home Assistant', 'SQLite', 'MCP', 'Vosk', 'DQN', 'A2A'],
+    related: ['hausragen', 'ascp', 'ruleflow', 'tapsync'],
+    arch: `flowchart TD
+    IN[Voice / NL Command] --> BSR[BSR Multi-Route Recall]
+    BSR --> LSR[LSR Local Rerank]
+    LSR --> RT[Edge-First Inference Router]
+    RT --> PR[Privacy Redactor]
+    PR --> DEC[LLM / Local Decider]
+    DEC --> HA[Home Assistant REST / Simulator]
+    HA -->|Read-Back State Match| ST[SQLite Session & Preference Store]`,
+    zh: {
+      title: 'HomeMind',
+      subtitle: '端侧优先 AI 原生智能家居操作系统 · 中兴捧月方案',
+      summary: '将家庭设备控制、个人记忆、端侧感知与持续学习统一在可观测执行流中的智能家居 Agent：BSR+LSR 渐进过滤、隐私脱敏端云协同、Home Assistant 真实回执校验、TAP 规则生成与 DQN 主动场景推荐。',
+      highlights: [
+        '严格物理回执：模拟/真实双 SQLite 网关绑定，仅在 Home Assistant 读回状态与目标一致时报告完成',
+        'BSR → LSR → LLM 三级路由：本地优先降低云端调用，PrivacyRedactor 剥离敏感上下文',
+        '自然语言转 TAP 规则 + DQN 主动推荐：结合时空传感与偏好闭环实现自适应家庭例程',
+        'Web 与 CLI 共享同一任务状态与 A2A 多智能体通信总线'
+      ],
+      contributionNote: '核心作者（持续演化至 2026-12，14 commits）'
+    },
+    en: {
+      title: 'HomeMind',
+      subtitle: 'Edge-First AI Native Smart Home OS · ZTE Cup Architecture',
+      summary: 'Unifies home device control, personal memory, edge perception, and continuous learning in an observable runtime: BSR/LSR progressive recall, privacy-redacted cloud collaboration, strict Home Assistant state read-back verification, NL-to-TAP rules, and DQN proactive recommendations.',
+      highlights: [
+        'Strict Physical Read-Back: mode-bound SQLite databases ensure real devices only report done upon verified state match',
+        'BSR → LSR → LLM Pipeline: edge-first inference router with PII redaction before cloud calls',
+        'NL-to-TAP & DQN Recommendations: generates conflict-checked rules and learns household routines',
+        'Unified Web & CLI Runtime: shared A2A coordinator bus, session ledger & preference memory'
+      ],
+      contributionNote: 'Creator & lead architect (updated Dec 2026, 14 commits)'
+    }
+  },
+  {
+    id: 'hausragen',
+    name: 'HausRAGen_JSPY',
+    fullName: 'wblxr408/HausRAGen_JSPY',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: false,
+    language: 'HTML',
+    stars: 1,
+    commits: 7,
+    updated: '2026-04',
+    githubUrl: 'https://github.com/wblxr408/HausRAGen_JSPY',
+    demoUrl: null,
+    tech: ['Node.js', 'Express', 'Python', 'Flask', 'Sentence-Transformers', 'RAG', 'TAP Rules', 'Docker', 'PM2'],
+    related: ['homemind', 'ruleflow', 'tapsync'],
+    arch: `flowchart LR
+    U[User Intent] --> EXP[Node.js Express :3000]
+    EXP --> FLK[Python Flask ML :5001]
+    FLK --> EMB[Sentence-Transformers + BSR/LSR Clustering]
+    EXP --> LLM[8+ Multi-Provider AI Failover]
+    EMB --> LLM --> TAP[Executable TAP Rule Code]`,
+    zh: {
+      title: 'HausRAGen',
+      subtitle: '面向智能家居自动化代码生成的双服务语义 RAG 引擎',
+      summary: '结合 Node.js Express 多服务商 AI 编排后端与 Python Flask 语义聚类微服务，从增强型 TAP 规则语料库检索相似自动化脚本，经 BSR/LSR 相似度重排生成新的触发-动作规则代码。',
+      highlights: [
+        'Node + Flask 双服务解耦，重型 Transformer 嵌入模型延迟加载降低冷启动耗时',
+        '统一抽象 8+ LLM 服务商（Claude / DeepSeek / Qwen / GLM / Kimi 等）与自动降级',
+        '基于 all-MiniLM-L6-v2 嵌入与余弦聚类的 TAP 语料解析与 Top-K 代码检索',
+        '内置 PM2 进程管理、Docker 容器化与健康检查运维脚本'
+      ],
+      contributionNote: '独立创建（以 wblxr 提交 7 commits）'
+    },
+    en: {
+      title: 'HausRAGen',
+      subtitle: 'Dual-Service Semantic RAG Engine for Smart Home TAP Code Generation',
+      summary: 'Combines a Node.js Express multi-provider AI orchestrator with a Python Flask ML microservice to semantically cluster and retrieve Trigger-Action Programming (TAP) scripts via sentence-transformers and synthesize new automation rules.',
+      highlights: [
+        'Clean Dual-Service Split: Express API (:3000) + lazy-loaded Flask ML service (:5001)',
+        '8+ LLM Provider Failover: unified routing across Claude, DeepSeek, Qwen, GLM, Kimi & OpenAI-compatible APIs',
+        'BSR/LSR Semantic Clustering: sentence-transformers embeddings over structured TAP corpora',
+        'Production Ops Ready: PM2 ecosystem config, Dockerfiles & health-check scripts'
+      ],
+      contributionNote: 'Creator (7 commits under wblxr alias)'
+    }
+  },
+  {
+    id: 'github-research-agent',
+    name: 'github-research-agent',
+    fullName: 'kanna12580/github-research-agent',
+    owner: 'kanna12580',
+    visibility: 'public',
+    role: 'contributor',
+    domain: 'agents',
+    featured: false,
+    language: 'Python',
+    stars: 1,
+    commits: 8,
+    updated: '2026-06',
+    githubUrl: 'https://github.com/kanna12580/github-research-agent',
+    demoUrl: null,
+    tech: ['Python', 'LangGraph', 'Multi-Agent', 'PostgreSQL', 'RAG', 'SSE', 'TypeScript'],
+    related: ['adrs', 'context-rail'],
+    zh: {
+      title: 'GitHub Research Agent',
+      subtitle: '外部协作仓 · 证据驱动的开源项目多 Agent 深度对比分析系统',
+      summary: '面向开源仓库的多 Agent 深度调研与横向比较平台。在协作仓中负责自主研究工作流核心模块、质量指标采集器、多格式知识库入库 API 与研究预算/输出长度分档控制。',
+      highlights: [
+        '实现 ResearchQualityCollector 与 JSONL/PG 持久化指标体系，支撑研究质量量化评估',
+        '新增文档源 CRUD、多格式文本提取（PDF/DOCX/MD/JSON）与可配置分块入库 API 及前端管理台',
+        '设计短/中/长三档报告长度与动态 Token/结果研究预算控制，并修复反思与流式引用链路',
+        '定位修复 API 容器启动导出缺陷，保证 uvicorn 稳定启动'
+      ],
+      contributionNote: '外部仓库核心贡献者（8 次核心功能提交）'
+    },
+    en: {
+      title: 'GitHub Research Agent',
+      subtitle: 'External Collaboration · Evidence-Backed Multi-Agent OSS Analysis System',
+      summary: 'A multi-agent system for analyzing and comparing GitHub open-source projects with grounded evidence. Built core workflow modules, quality metrics collection, multi-format document ingestion, and research budget controls.',
+      highlights: [
+        'Engineered ResearchQualityCollector & persistent evaluation metrics for report quality tracking',
+        'Implemented full Document Source CRUD, multi-format ingestion (PDF/DOCX/MD/JSON) & chunking UI',
+        'Built short/medium/long output-length tiers with dynamic token & query budget guards',
+        'Enhanced reflection revision focus, streaming citation emission & resolved container boot bugs'
+      ],
+      contributionNote: 'External repository core contributor (8 verified commits)'
+    }
+  },
+  {
+    id: 'skill-bookshelf',
+    name: 'skill-bookshelf',
+    fullName: 'wblxr408/skill-bookshelf',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agents',
+    featured: true,
+    language: 'Python',
+    stars: 1,
+    commits: 13,
+    updated: '2026-12',
+    githubUrl: 'https://github.com/wblxr408/skill-bookshelf',
+    demoUrl: 'https://bo-skill-bookshelf.vercel.app/',
+    tech: ['Python', 'Codex Skills', 'Workflow Engineering', 'Deduplication', 'Static Web', 'Vercel'],
+    related: ['atr', 'agh-plugin-field-distiller', 'agh-plugin-delivery-workflows'],
+    zh: {
+      title: 'Skill Bookshelf · 个人 AI 技能书橱',
+      subtitle: '去重归并 295 份入口为 166 个可复用 AI Skill 与在线分发站',
+      summary: '系统化沉淀 Codex 与 Claude Code 可复用工作流资产的开源书橱与静态 Web 站点：盘点跨目录 295 份入口，去重合并为 166 个逻辑 Skill 与 221 个版本快照，保留完整原作者归属、许可与一键下载分发包。',
+      highlights: [
+        '295 → 166 精密去重：输出逐项去重报告 JSON/Markdown，保留版本落点与来源追溯',
+        '完整融合下载包：线上站点提供 11 项深度融合 Skill 与全量本地 Skill ZIP 一键获取',
+        '合规归属审计：自动生成 ATTRIBUTION.md 并严格尊重禁止再分发条目的版权边界',
+        '持续维护至 2026-12，与个人开发/研究日常高频联动'
+      ],
+      contributionNote: '独立创建并上线 Vercel（13 commits）'
+    },
+    en: {
+      title: 'Skill Bookshelf',
+      subtitle: 'Deduplicated Codex & AI Workflow Library (166 Logical Skills) + Live Site',
+      summary: 'An organized, versioned repository and live web bookshelf for reusable AI agent skills. Audits 295 local skill entries across Codex, Claude Code, and plugin directories, deduplicating them into 166 logical skills with attribution, licensing compliance, and downloadable bundles.',
+      highlights: [
+        'Rigorous Deduplication: 295 entries reconciled into 166 logical skills across 221 preserved versions',
+        'Live Distribution Portal: hosted at bo-skill-bookshelf.vercel.app with ready-to-install ZIP bundles',
+        'Attribution & License Discipline: tracks upstream provenance and excludes non-redistributable assets',
+        'Continuously maintained through Dec 2026 (13 verified commits)'
+      ],
+      contributionNote: 'Creator & publisher (13 commits + live Vercel site)'
+    }
+  },
+
+  /* =========================================================================
+     2. AGNES HARNESS ECOSYSTEM (19 REPOS: 1 OFFICIAL MARKET + 18 PLUGINS)
+     ========================================================================= */
+  {
+    id: 'agh-plugin-market',
+    name: 'agh-plugin-market',
+    fullName: 'AgnesAI-Labs/agh-plugin-market',
+    owner: 'AgnesAI-Labs',
+    visibility: 'public',
+    role: 'pr',
+    domain: 'agnes',
+    featured: true,
+    language: 'JavaScript',
+    stars: 3,
+    commits: 18,
+    updated: '2026-12',
+    githubUrl: 'https://github.com/AgnesAI-Labs/agh-plugin-market',
+    demoUrl: null,
+    tech: ['JavaScript', 'Agnes Harness', 'Plugin Registry', 'GitHub Pages', 'JSON Schema', 'Open Source PRs'],
+    related: ['agh-desktop-pet', 'agh-mountain-gate', 'agh-plugin-knowledge-graph', 'agh-engineering-memory'],
+    arch: `flowchart LR
+    DEV[18 Authored AGH Plugins] --> PR[19 Upstream PRs]
+    PR --> MKT[AgnesAI-Labs/agh-plugin-market]
+    MKT --> IDX[index.json on GitHub Pages]
+    IDX --> CLI[Agnes Harness Runtime Install]`,
+    zh: {
+      title: 'Agnes Harness Official Plugin Market',
+      subtitle: 'AgnesAI-Labs 官方插件市场核心贡献者 · 18 次合并提交 / 19 个 PR',
+      summary: '向 AgnesAI-Labs 官方插件市场索引（Agnes Harness 4.8k★ 生态）持续提交并上架 18+ 款个人原创插件，涵盖工作流、知识图谱、安全审计、记忆桥接、3D 动效与桌面交互。',
+      highlights: [
+        '19 个 PR（18 个已合并入主干，1 个持续评审），覆盖插件清单规范、版本升级与元数据校验',
+        '生态覆盖 4 大类：创意交互（桌面宠/山门3D/视频剪辑/启动动效）、记忆与知识图谱、安全与代码审查、研究与求职工作流',
+        '所有上架插件均配套独立可验证开源仓库与标准化安装契约'
+      ],
+      contributionNote: 'AgnesAI-Labs 官方仓库高频外部贡献者（18 commits / 19 PRs）'
+    },
+    en: {
+      title: 'Agnes Harness Official Plugin Market',
+      subtitle: 'AgnesAI-Labs Ecosystem Contributor · 18 Merged Commits / 19 PRs',
+      summary: 'Active external contributor to the official AgnesAI-Labs plugin marketplace registry powering Agnes Harness, authoring and shipping 18+ distinct plugins across creative UI, memory bridges, security audits, and research workflows.',
+      highlights: [
+        '19 upstream PRs (18 merged into main) publishing standardized plugin manifests & releases',
+        'Spans 4 categories: Creative 3D/Motion, Knowledge & Memory, Security Review & Research/Career Workflows',
+        'Each marketplace listing links to an independent, reproducible open-source plugin repository'
+      ],
+      contributionNote: 'External open-source contributor to AgnesAI-Labs (18 commits, 19 PRs)'
+    }
+  },
+  {
+    id: 'agh-desktop-pet',
+    name: 'agh-desktop-pet',
+    fullName: 'wblxr408/agh-desktop-pet',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'JavaScript',
+    stars: 1,
+    commits: 3,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-desktop-pet',
+    demoUrl: null,
+    tech: ['JavaScript', 'Agnes Harness', 'Canvas Animation', 'Desktop Companion'],
+    related: ['agh-plugin-market', 'adopt-your-virtul-pet', 'agh-mountain-gate'],
+    zh: {
+      title: 'AGH Desktop Pet',
+      subtitle: 'Agnes Harness 动态桌面宠物插件',
+      summary: '为 Agnes Harness 打造的轻量化动态桌面宠物插件，具备状态驱动动作反馈与活泼桌面陪伴交互。',
+      highlights: ['状态感知角色动画循环与轻量化交互层', '已向 AgnesAI-Labs 官方市场提交 v0.1.3 上架 PR'],
+      contributionNote: '独立创作（3 commits，1★）'
+    },
+    en: {
+      title: 'AGH Desktop Pet',
+      subtitle: 'Animated Desktop Companion Plugin for Agnes Harness',
+      summary: 'A lightweight animated Agnes desktop companion plugin featuring reactive state animations and ambient desktop interaction.',
+      highlights: ['State-driven character animations with low-overhead rendering', 'Submitted to the official AgnesAI-Labs plugin marketplace (v0.1.3)'],
+      contributionNote: 'Creator (3 commits, 1★)'
+    }
+  },
+  {
+    id: 'agh-mountain-gate',
+    name: 'agh-mountain-gate',
+    fullName: 'wblxr408/agh-mountain-gate',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'JavaScript',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-mountain-gate',
+    demoUrl: null,
+    tech: ['JavaScript', '3D Graphics', 'WebGL', 'Landscape Wallpaper', 'Agnes Harness'],
+    related: ['agh-plugin-market', 'agh-plugin-startup-animation', 'agh-video-editing-studio'],
+    zh: {
+      title: 'Mountain Gate · 山门 3D',
+      subtitle: 'Agnes Harness 3D 开场动效与山水动态壁纸（已上架 v2.0）',
+      summary: '融合东方山水意境与实时 3D 渲染的 Agnes Harness 开场动画及沉浸式桌面动态壁纸插件。',
+      highlights: ['实时 3D 场景开场转场与动态山水氛围壁纸', '已通过官方市场审核上线 @wblxr408/mountain-gate 2.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'Mountain Gate 3D',
+      subtitle: '3D Opening Animation & Landscape Wallpaper for Agnes Harness (v2.0)',
+      summary: 'An atmospheric 3D opening sequence and live landscape wallpaper plugin blending eastern mountain aesthetics with real-time browser rendering.',
+      highlights: ['Real-time 3D opening choreography & ambient landscape wallpaper', 'Listed on official Agnes Harness marketplace as v2.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-video-editing-studio',
+    name: 'agh-video-editing-studio',
+    fullName: 'wblxr408/agh-video-editing-studio',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'JavaScript',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-video-editing-studio',
+    demoUrl: null,
+    tech: ['JavaScript', 'Storyboard', 'Motion Design', 'Video Workflow', 'Agnes Harness'],
+    related: ['agh-plugin-market', 'agh-mountain-gate', '4c-2027-solar-terms'],
+    zh: {
+      title: 'AGH Video Editing Studio',
+      subtitle: 'Agnes Harness 视频剪辑、分镜与原创动效工作台（v2.0）',
+      summary: '集成视频剪辑编排、可视化分镜设计与原创动态样本的 Agnes Harness 创作插件，已在官方市场发布 2.0.0 版本。',
+      highlights: ['分镜规划与程序化动效样本一体化流水线', '上架官方插件市场 @wblxr408/video-editing-studio 2.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH Video Editing Studio',
+      subtitle: 'Video Editing, Storyboards & Motion Samples Plugin (v2.0)',
+      summary: 'A creative workflow plugin for Agnes Harness providing programmatic video editing, storyboard templates, and original motion samples.',
+      highlights: ['Unified storyboarding and procedural motion design samples', 'Published to AgnesAI-Labs marketplace as v2.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-knowledge-graph',
+    name: 'agh-plugin-knowledge-graph',
+    fullName: 'wblxr408/agh-plugin-knowledge-graph',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'JavaScript',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-knowledge-graph',
+    demoUrl: null,
+    tech: ['JavaScript', 'Knowledge Graph', 'Offline Doc Browser', 'Agnes Harness'],
+    related: ['agh-plugin-market', 'graphsci', 'agh-engineering-memory'],
+    zh: {
+      title: 'AGH Knowledge Graph',
+      subtitle: '离线知识图谱与交互式文档浏览器插件（v2.0）',
+      summary: '在 Agnes Harness 内提供纯离线知识图谱可视化与双向文档关系浏览能力，助力本地知识库探索。',
+      highlights: ['零外网依赖的离线关系图谱与交互式文档检视', '官方市场上架 @wblxr408/knowledge-graph 2.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH Knowledge Graph',
+      subtitle: 'Offline Knowledge Graph & Interactive Document Browser (v2.0)',
+      summary: 'An offline-first knowledge graph and interactive document explorer plugin for navigating local engineering knowledge inside Agnes Harness.',
+      highlights: ['Zero-network graph rendering paired with document inspection', 'Published to official marketplace as v2.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-qualitative-research',
+    name: 'agh-plugin-qualitative-research',
+    fullName: 'wblxr408/agh-plugin-qualitative-research',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'JavaScript',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-qualitative-research',
+    demoUrl: null,
+    tech: ['JavaScript', 'Qualitative Coding', 'Traceable Quotations', 'Research Workbench'],
+    related: ['agh-plugin-market', 'agh-plugin-research-workflows', 'adrs'],
+    zh: {
+      title: 'AGH Qualitative Research Workbench',
+      subtitle: '三级编码与可溯源引文访谈分析工作台（v0.6.1）',
+      summary: '面向质性研究与用户访谈分析的 AGH 工作台，支持开放式/主轴/选择性三级编码与精确原文引文回溯。',
+      highlights: ['三层编码体系与原文锚点双向溯源', '官方市场上架 @wblxr408/qualitative-research 0.6.1'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH Qualitative Research Workbench',
+      subtitle: 'Three-Level Interview Coding & Traceable Quotation Workbench',
+      summary: 'A qualitative interview analysis studio inside Agnes Harness supporting three-tier coding taxonomies and exact source quotation traceability.',
+      highlights: ['Three-level qualitative coding with direct transcript anchors', 'Listed on official marketplace as v0.6.1'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-engineering-memory',
+    name: 'agh-engineering-memory',
+    fullName: 'wblxr408/agh-engineering-memory',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'JavaScript',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-engineering-memory',
+    demoUrl: null,
+    tech: ['JavaScript', 'MCP Bridge', 'Basic Memory', 'Antigravity', 'Agnes Harness'],
+    related: ['context-bridge', 'agh-plugin-market', 'agh-plugin-contextrail'],
+    zh: {
+      title: 'AGH Engineering Memory Bridge',
+      subtitle: '共享本地工程记忆与 Antigravity MCP 桥接插件（v0.2.0）',
+      summary: '将现有共享本地 Basic Memory / Engineering Memory 服务无缝桥接到 Agnes Harness 与 Antigravity 的 MCP 适配层。',
+      highlights: ['复用共享本地监听服务，打通跨工具个人工程知识库', '官方市场上架 @wblxr408/engineering-memory 0.2.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH Engineering Memory Bridge',
+      subtitle: 'AGH Plugin & Antigravity MCP Bridge for Shared Basic Memory',
+      summary: 'Connects Agnes Harness and Antigravity to an existing shared local Engineering Memory / Basic Memory daemon via a lightweight MCP bridge.',
+      highlights: ['Zero-duplication bridge reusing local EngineeringMemoryListener', 'Listed on official marketplace as v0.2.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-startup-animation',
+    name: 'agh-plugin-startup-animation',
+    fullName: 'wblxr408/agh-plugin-startup-animation',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'JavaScript',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-startup-animation',
+    demoUrl: null,
+    tech: ['JavaScript', 'CSS Motion', 'Web UI', 'Agnes Harness'],
+    related: ['agh-plugin-market', 'agh-mountain-gate'],
+    zh: {
+      title: 'AGH Startup Animation',
+      subtitle: '轻量可跳过的 Agnes Harness Web 启动动画插件（v0.4.0）',
+      summary: '精巧克制的 Agnes Harness Web 启动转场动效，支持一键跳过与动态降级。',
+      highlights: ['短时高质感启动演出，兼顾性能与即时可跳过体验', '上架官方市场 @wblxr408/startup-animation 0.4.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH Startup Animation',
+      subtitle: 'Short, Skippable Web Boot Choreography for Agnes Harness (v0.4.0)',
+      summary: 'A restrained, instantly skippable startup sequence plugin crafted for the Agnes Harness Web workspace.',
+      highlights: ['Sub-second boot choreography with immediate skip control', 'Published on official marketplace as v0.4.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-artex-evidence-review',
+    name: 'agh-plugin-artex-evidence-review',
+    fullName: 'wblxr408/agh-plugin-artex-evidence-review',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-artex-evidence-review',
+    demoUrl: null,
+    tech: ['Security Audit', 'Evidence Register', 'Agnes Plugin', 'Skill Workflow'],
+    related: ['agh-plugin-bughunter-code-review', 'agh-plugin-market'],
+    zh: {
+      title: 'AGH ARTEX Evidence Review',
+      subtitle: '安全审计证据与整改记录可溯源对账插件（v1.0.0）',
+      summary: '将防御性安全审计证据、整改记录与复核笔记整理为可追溯发现台账，辅助化解冲突证据与整改交接。',
+      highlights: ['构建结构化、可审计的 Findings Register 与整改闭环', '官方市场合并上架 v1.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH ARTEX Evidence Review',
+      subtitle: 'Audit Evidence & Remediation Traceability Plugin (v1.0.0)',
+      summary: 'Reconciles defensive security audit evidence, remediation records, and verification notes into a traceable findings register.',
+      highlights: ['Structured findings register reconciling conflicting audit records', 'Published on AgnesAI-Labs marketplace as v1.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-bughunter-code-review',
+    name: 'agh-plugin-bughunter-code-review',
+    fullName: 'wblxr408/agh-plugin-bughunter-code-review',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-bughunter-code-review',
+    demoUrl: null,
+    tech: ['Defensive Security', 'Code Review', 'Diff Triage', 'Agnes Plugin'],
+    related: ['agh-plugin-artex-evidence-review', 'agh-plugin-market'],
+    zh: {
+      title: 'AGH BugHunter Code Review',
+      subtitle: '源码、Diff 与配置防御性安全审查插件（v1.0.0）',
+      summary: '审查本地源码、提交补丁与配置文件中的安全缺陷，输出基于源码行号证据的修复报告。',
+      highlights: ['面向合入前分诊与源码级证据报告的防御性审查工作流', '官方市场合并上架 v1.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH BugHunter Code Review',
+      subtitle: 'Source-Grounded Defensive Code Review Plugin (v1.0.0)',
+      summary: 'Reviews local source code, patches, and configurations for security defects and authors evidence-grounded remediation reports.',
+      highlights: ['Pre-merge defensive triage with file/line-backed findings', 'Published on AgnesAI-Labs marketplace as v1.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-messy-etl',
+    name: 'agh-plugin-messy-etl',
+    fullName: 'wblxr408/agh-plugin-messy-etl',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 2,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-messy-etl',
+    demoUrl: null,
+    tech: ['ETL', 'CSV/TSV Reconciliation', 'Human-in-the-Loop', 'Agnes Plugin'],
+    related: ['agh-plugin-market', 'agh-plugin-delivery-workflows'],
+    zh: {
+      title: 'AGH Messy ETL · 文档对账',
+      subtitle: '非规范 CSV/TSV 解析、存疑行人工复核与对账导出插件（v1.0.1）',
+      summary: '借助运行时 Agent 解析杂乱 CSV/TSV 数据表，自动标出存疑行交由人工确认对账后导出洁净结果。',
+      highlights: ['人机协同不确定行审核机制，避免静默数据脏写', '官方市场发布 v1.0.0 并迭代至 v1.0.1'],
+      contributionNote: '独立创作（2 commits，已迭代至 v1.0.1）'
+    },
+    en: {
+      title: 'AGH Messy ETL & Reconciliation',
+      subtitle: 'Human-in-the-Loop CSV/TSV Parser & Reconciliation Plugin (v1.0.1)',
+      summary: 'Uses the runtime agent to parse messy CSV/TSV datasets, isolate uncertain rows for human confirmation, and export reconciled tables.',
+      highlights: ['Explicit uncertain-row review gates before clean CSV export', 'Published and iterated to v1.0.1 on the official marketplace'],
+      contributionNote: 'Creator & maintainer (2 commits)'
+    }
+  },
+  {
+    id: 'agh-plugin-delivery-workflows',
+    name: 'agh-plugin-delivery-workflows',
+    fullName: 'wblxr408/agh-plugin-delivery-workflows',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 2,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-delivery-workflows',
+    demoUrl: null,
+    tech: ['Delivery Workflows', 'Skill Packaging', 'Demo Adaptation', 'Agnes Plugin'],
+    related: ['agh-plugin-market', 'skill-bookshelf'],
+    zh: {
+      title: 'AGH Delivery Workflows',
+      subtitle: '参考工程演示适配与代表性工作流 Skill 封装插件（v1.0.0）',
+      summary: '将参考工程快速改造为可交付演示 Demo，并围绕核心流程沉淀可复用 Skill 包。',
+      highlights: ['标准化交付封装范式，已上架官方市场 v1.0.0'],
+      contributionNote: '独立创作（2 commits）'
+    },
+    en: {
+      title: 'AGH Delivery Workflows',
+      subtitle: 'Reference Demo Adaptation & Workflow Skill Packager (v1.0.0)',
+      summary: 'Adapts reference engineering projects into runnable demos and packages representative workflows into reusable Skills.',
+      highlights: ['Standardizes demo adaptation and Skill delivery; listed as v1.0.0'],
+      contributionNote: 'Creator (2 commits)'
+    }
+  },
+  {
+    id: 'agh-plugin-learning-card-workflow',
+    name: 'agh-plugin-learning-card-workflow',
+    fullName: 'wblxr408/agh-plugin-learning-card-workflow',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 2,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-learning-card-workflow',
+    demoUrl: null,
+    tech: ['Learning Cards', 'Spaced Recall', 'Source Citations', 'Agnes Plugin'],
+    related: ['agh-plugin-market', 'llm-career-map'],
+    zh: {
+      title: 'AGH Learning Card Workflow',
+      subtitle: '难点分步拆解与带出处自测学习卡片生成插件（v1.0.0）',
+      summary: '拆解复杂技术步骤，生成附带原文出处与自检题的高密度学习卡片。',
+      highlights: ['融合出处锚点与自测验证的学习工作流，已上架 v1.0.0'],
+      contributionNote: '独立创作（2 commits）'
+    },
+    en: {
+      title: 'AGH Learning Card Workflow',
+      subtitle: 'Source-Cited Study Cards & Self-Check Generator (v1.0.0)',
+      summary: 'Breaks down difficult technical steps into source-grounded study cards with built-in self-check prompts.',
+      highlights: ['Combines concept explanation, citations & self-testing; listed v1.0.0'],
+      contributionNote: 'Creator (2 commits)'
+    }
+  },
+  {
+    id: 'agh-plugin-research-workflows',
+    name: 'agh-plugin-research-workflows',
+    fullName: 'wblxr408/agh-plugin-research-workflows',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 2,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-research-workflows',
+    demoUrl: null,
+    tech: ['Claim Tracing', 'Data Figure Redraw', 'Defense Slides', 'Agnes Plugin'],
+    related: ['agh-plugin-market', 'agh-plugin-adrs', 'icmr-experiments'],
+    zh: {
+      title: 'AGH Research Workflows',
+      subtitle: '研究论断溯源、数据重绘图与答辩幻灯修订插件（v1.0.0）',
+      summary: '覆盖科研交付后半程的三联工作流：追溯论文论断来源、基于原始数据重绘科研图表、迭代答辩演示文稿。',
+      highlights: ['端到端打通证据核验、图表复现与答辩表达，上架 v1.0.0'],
+      contributionNote: '独立创作（2 commits）'
+    },
+    en: {
+      title: 'AGH Research Workflows',
+      subtitle: 'Claim Tracing, Data-Driven Figure Redraw & Defense Slides (v1.0.0)',
+      summary: 'Traces research claims back to source data, redraws figures from verified tables, and refines academic defense decks.',
+      highlights: ['End-to-end academic verification & presentation pipeline; listed v1.0.0'],
+      contributionNote: 'Creator (2 commits)'
+    }
+  },
+  {
+    id: 'agh-plugin-field-distiller',
+    name: 'agh-plugin-field-distiller',
+    fullName: 'wblxr408/agh-plugin-field-distiller',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-field-distiller',
+    demoUrl: null,
+    tech: ['Troubleshooting Trace', 'Skill Distillation', 'SKILL.md', 'Agnes Plugin'],
+    related: ['agh-plugin-market', 'skill-bookshelf'],
+    zh: {
+      title: 'AGH Field Distiller',
+      subtitle: '排障轨迹蒸馏为可审阅 SKILL.md 自动化插件（v1.0.0）',
+      summary: '从真实工程排障轨迹中自动提炼成功路径与避坑反例，草拟结构化可审阅的 SKILL.md。',
+      highlights: ['将一次性踩坑经验沉淀为持久可复用 Agent 技能，上架 v1.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH Field Distiller',
+      subtitle: 'Troubleshooting Trace-to-SKILL.md Distiller (v1.0.0)',
+      summary: 'Extracts winning steps and failed detours from real troubleshooting traces to draft reviewable SKILL.md workflows.',
+      highlights: ['Turns ad-hoc debugging into durable team skills; listed v1.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-submitflow',
+    name: 'agh-plugin-submitflow',
+    fullName: 'wblxr408/agh-plugin-submitflow',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-submitflow',
+    demoUrl: null,
+    tech: ['Job Tracking', 'SubmitFlow', 'Local Ledger', 'Agnes Plugin'],
+    related: ['submitflow', 'agh-plugin-market', 'agh-plugin-career-map'],
+    zh: {
+      title: 'AGH SubmitFlow Tracker',
+      subtitle: '岗位检索与投递时间线追踪插件（v1.0.0）',
+      summary: '将 SubmitFlow 岗位检索、收藏审阅与投递状态更新能力直接接入 Agnes Harness 对话工作流。',
+      highlights: ['衔接 SubmitFlow 平台与本地求职追踪账本，上架 v1.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH SubmitFlow Tracker',
+      subtitle: 'Job Search & Application Timeline Tracker Plugin (v1.0.0)',
+      summary: 'Brings SubmitFlow job search, saved listing review, and local application timeline updates directly into Agnes Harness.',
+      highlights: ['Connects conversational workflows to local job-tracking records; listed v1.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-contextrail',
+    name: 'agh-plugin-contextrail',
+    fullName: 'wblxr408/agh-plugin-contextrail',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-contextrail',
+    demoUrl: null,
+    tech: ['ContextRail', 'MCP', 'Evidence Handoff', 'Agnes Plugin'],
+    related: ['context-rail', 'agh-plugin-market', 'agh-engineering-memory'],
+    zh: {
+      title: 'AGH ContextRail Handoff',
+      subtitle: '基于 ContextRail MCP 的精确任务交接与原文取证插件（v1.0.0）',
+      summary: '通过配置好的 ContextRail MCP 在 Agnes Harness 中精确检索历史交接点与有界原始任务证据。',
+      highlights: ['零全量上下文污染的精确 handoff 检索，上架 v1.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH ContextRail Handoff',
+      subtitle: 'Bounded Handoff & Task Evidence Retrieval Plugin (v1.0.0)',
+      summary: 'Locates exact task handoffs and retrieves bounded original evidence via the configured ContextRail MCP server.',
+      highlights: ['Precision handoff lookup without context bloat; listed v1.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-adrs',
+    name: 'agh-plugin-adrs',
+    fullName: 'wblxr408/agh-plugin-adrs',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-adrs',
+    demoUrl: null,
+    tech: ['ADRS', 'Research Desk', 'Evidence Audit', 'Agnes Plugin'],
+    related: ['adrs', 'agh-plugin-market', 'agh-plugin-research-workflows'],
+    zh: {
+      title: 'AGH ADRS Research Desk',
+      subtitle: 'ADRS 自主研究启动、状态巡检与留存证据阅览插件（v1.0.0）',
+      summary: '在 Agnes Harness 内直接发起获批研究任务、查询 DAG 运行态并调阅 ADRS 留存报告与来源包。',
+      highlights: ['将 ADRS 自主研究引擎无缝封装为标准 AGH 插件，上架 v1.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH ADRS Research Desk',
+      subtitle: 'ADRS Research Trigger, Monitor & Evidence Reader Plugin (v1.0.0)',
+      summary: 'Starts owner-approved ADRS research runs, inspects live DAG progress, and reads retained reports and source packages.',
+      highlights: ['Exposes the ADRS research engine cleanly inside Agnes Harness; listed v1.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+  {
+    id: 'agh-plugin-career-map',
+    name: 'agh-plugin-career-map',
+    fullName: 'wblxr408/agh-plugin-career-map',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'agnes',
+    featured: false,
+    language: 'Markdown',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/wblxr408/agh-plugin-career-map',
+    demoUrl: null,
+    tech: ['LLM Career Map', 'Role Routes', 'Learning Graph', 'Agnes Plugin'],
+    related: ['llm-career-map', 'agh-plugin-market', 'agh-plugin-submitflow'],
+    zh: {
+      title: 'AGH LLM Career Map',
+      subtitle: '六条 AI 岗位路线与前置知识点导航插件（v1.0.0）',
+      summary: '连接 LLM Career Map 知识体系，在 Agnes Harness 中检索 Topic 掌握标准、前置依赖与原文链接。',
+      highlights: ['支持 6 条岗位路线与 18 个核心 Topic 快速定位，上架 v1.0.0'],
+      contributionNote: '独立创作并上架官方市场'
+    },
+    en: {
+      title: 'AGH LLM Career Map',
+      subtitle: 'Six-Route AI Career Navigator Plugin (v1.0.0)',
+      summary: 'Searches topic criteria and navigates six engineering role routes with prerequisites and source links from LLM Career Map.',
+      highlights: ['Interactive route & topic navigator inside Agnes Harness; listed v1.0.0'],
+      contributionNote: 'Creator & marketplace publisher'
+    }
+  },
+
+  /* =========================================================================
+     3. ASCEND CANN OPERATORS, HPC, EDGE AI & ROBOTICS
+     ========================================================================= */
+  {
+    id: 'hicann-ops-blas',
+    name: 'ops-blas',
+    fullName: 'hicann/ops-blas',
+    owner: 'hicann',
+    visibility: 'public',
+    role: 'contributor',
+    domain: 'systems',
+    featured: true,
+    language: 'C++',
+    stars: 0,
+    commits: 1,
+    updated: '2026-10',
+    githubUrl: 'https://github.com/hicann/ops-blas',
+    demoUrl: null,
+    tech: ['C++', 'Ascend C', 'Huawei CANN', 'BLAS', 'Ascend 950PR', 'Csyr2'],
+    related: ['hicann-cann-ops-competitions', 'hicann-cann-outreach', 'ascend-com'],
+    arch: `flowchart LR
+    API[aclblasCsyr2 Host API] --> T[Tiling & Memory Alignment]
+    T --> K[Ascend 950PR Vector / Cube Kernel]
+    K --> OUT[Complex Symmetric Rank-2 Update]`,
+    zh: {
+      title: 'Huawei CANN · ops-blas (Csyr2)',
+      subtitle: '华为昇腾 CANN 官方 BLAS 算子库贡献 · Ascend 950PR Csyr2 实现',
+      summary: '向华为昇腾社区官方 BLAS 算子仓库 hicann/ops-blas 提交 Ascend 950PR 架构下的复数对称秩 2 更新算子 `Csyr2` 实现（`feat(syr2): add Ascend 950PR Csyr2`），进入上游算子库及其社区分支。',
+      highlights: [
+        '面向昇腾 950PR 硬件架构编写底层 C++ / Ascend C BLAS 算子 `Csyr2`',
+        '严格对接 Host Tiling、精度规范与数值边界约束',
+        '与社区算子设计文档（cann-ops-competitions）形成设计-实现完整闭环'
+      ],
+      contributionNote: '华为昇腾 CANN 社区开源贡献者（合并提交至 hicann/ops-blas）'
+    },
+    en: {
+      title: 'Huawei CANN · ops-blas (Csyr2)',
+      subtitle: 'Ascend CANN BLAS Operator Contribution · Ascend 950PR Csyr2 Kernel',
+      summary: 'Contributed the complex symmetric rank-2 update operator `Csyr2` targeting Huawei Ascend 950PR architecture directly to the `hicann/ops-blas` C++ operator library.',
+      highlights: [
+        'Implemented Ascend 950PR `Csyr2` BLAS kernel in C++ / Ascend C',
+        'Aligned host tiling, memory layout, and complex-number precision verification',
+        'Paired end-to-end with published Ascend CANN operator design specifications'
+      ],
+      contributionNote: 'External C++ contributor to Huawei Ascend CANN (`hicann/ops-blas`)'
+    }
+  },
+  {
+    id: 'hicann-cann-ops-competitions',
+    name: 'cann-ops-competitions',
+    fullName: 'hicann/cann-ops-competitions',
+    owner: 'hicann',
+    visibility: 'public',
+    role: 'contributor',
+    domain: 'systems',
+    featured: false,
+    language: 'C++',
+    stars: 0,
+    commits: 2,
+    updated: '2026-10',
+    githubUrl: 'https://github.com/hicann/cann-ops-competitions',
+    demoUrl: null,
+    tech: ['C++', 'Ascend CANN', 'aclblasChpr', 'aclblasCsyr2', 'Operator Design Spec'],
+    related: ['hicann-ops-blas', 'hicann-cann-outreach', 'ascend-com'],
+    zh: {
+      title: 'CANN Ops Competitions',
+      subtitle: '华为昇腾社区算子任务 · aclblasChpr (950) & aclblasCsyr2 设计文档',
+      summary: '在华为昇腾社区算子竞赛仓贡献 `aclblasChpr（950）`（复数埃尔米特压缩矩阵秩 1 更新）与 `aclblasCsyr2` 两篇底层算子技术设计文档。',
+      highlights: [
+        '系统推导压缩存储索引、Tiling 切分策略与流水并行掩盖方案',
+        '直接支撑 `hicann/ops-blas` 实际算子代码落地'
+      ],
+      contributionNote: '华为昇腾社区任务贡献者（2 次合并提交）'
+    },
+    en: {
+      title: 'CANN Ops Competitions',
+      subtitle: 'Huawei Ascend Community Specs · aclblasChpr (950) & aclblasCsyr2',
+      summary: 'Authored two Ascend CANN community operator design specifications (`aclblasChpr (950)` and `aclblasCsyr2`) covering packed-matrix indexing, host tiling, and pipeline scheduling.',
+      highlights: [
+        'Formalized memory tiling & vector/cube pipelining for complex BLAS operators',
+        'Directly backed the upstream `hicann/ops-blas` C++ implementation'
+      ],
+      contributionNote: 'External contributor to `hicann/cann-ops-competitions` (2 commits)'
+    }
+  },
+  {
+    id: 'hicann-cann-outreach',
+    name: 'cann-outreach',
+    fullName: 'hicann/cann-outreach',
+    owner: 'hicann',
+    visibility: 'public',
+    role: 'contributor',
+    domain: 'systems',
+    featured: false,
+    language: 'C++',
+    stars: 0,
+    commits: 5,
+    updated: '2026-09',
+    githubUrl: 'https://github.com/hicann/cann-outreach',
+    demoUrl: null,
+    tech: ['C++', 'Ascend C', 'Custom Operators', 'SIMD / Vector'],
+    related: ['hicann-ops-blas', 'hicann-cann-ops-competitions'],
+    zh: {
+      title: 'CANN Outreach · 东南大学专场',
+      subtitle: '昇腾 CANN 训练营 4 项基础 Ascend C 算子提交（Sub/Mul/ReLU/Square）',
+      summary: '参与华为昇腾 CANN 训练营东南大学专场，在官方 `hicann/cann-outreach` 仓库完整实现并提交 `op_01_sub`、`op_02_mul`、`op_03_relu` 与 `op_04_square` 四个 Ascend C 算子。',
+      highlights: [
+        '从零完成 Ascend C CopyIn → Compute → CopyOut 三级流水算子实现',
+        '全部 4 项自定义算子通过测试并合入官方训练营仓库（5 commits）'
+      ],
+      contributionNote: '昇腾 CANN 训练营贡献者（5 commits）'
+    },
+    en: {
+      title: 'CANN Outreach · SEU Bootcamp',
+      subtitle: '4 Custom Ascend C Operators Submitted (`sub`, `mul`, `relu`, `square`)',
+      summary: 'Implemented and submitted four Ascend C custom operators (`op_01_sub`, `op_02_mul`, `op_03_relu`, `op_04_square`) to the official `hicann/cann-outreach` repository during the SEU CANN Bootcamp.',
+      highlights: [
+        'Built CopyIn → Compute → CopyOut 3-stage Ascend C vector pipelines from scratch',
+        'All 4 custom kernels verified and merged upstream (5 commits)'
+      ],
+      contributionNote: 'External contributor to `hicann/cann-outreach` (5 commits)'
+    }
+  },
+  {
+    id: 'ascend-com',
+    name: 'Ascend ICT Challenge',
+    fullName: 'Private · Huawei ICT Challenge (HPCG / CdistGrad / AReaL)',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'systems',
+    featured: false,
+    language: 'C++',
+    stars: 0,
+    commits: 5,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['C++', 'Kunpeng HPCG', 'Ascend CdistGrad', 'AReaL RL', 'LaTeX', 'Performance Engineering'],
+    related: ['hicann-ops-blas', 'hicann-cann-ops-competitions', 'optiz-qwen'],
+    zh: {
+      title: '华为 ICT 大赛挑战赛优化方案',
+      subtitle: '鲲鹏 HPCG + 昇腾 CdistGrad 算子 + AReaL 训练并发优化（私有仓 · 脱敏）',
+      summary: '第十一届华为 ICT 大赛挑战赛三赛道系统性能工程：针对鲲鹏 HPCG 复用前扫行依赖、昇腾 CdistGrad 共享 `x2` 块消除冗余广播、以及 AReaL 原始行直接打包微批优化端到端训练达标耗时。',
+      highlights: [
+        '鲲鹏 HPCG：按真实行依赖复用前扫贡献，压缩边界通信行索引开销',
+        '昇腾 CdistGrad：多输出行共享 `x2` 分块并消除公开包装层冗余广播',
+        'AReaL 强化学习训练：原始行微批打包复用序列长度，降低前向冗余与并发瓶颈'
+      ],
+      contributionNote: '私有参赛工程核心成员（脱敏展示，5 commits）'
+    },
+    en: {
+      title: 'Huawei ICT Challenge Systems Optimization',
+      subtitle: 'Kunpeng HPCG · Ascend CdistGrad · AReaL Training Optimization (Private · Redacted)',
+      summary: 'Three-track high-performance computing effort for the 11th Huawei ICT Challenge: row-dependency reuse in Kunpeng HPCG, shared `x2` tiling and broadcast elimination in Ascend `CdistGrad`, and direct micro-batch packing in AReaL RL training.',
+      highlights: [
+        'Kunpeng HPCG: reuses forward-sweep contributions along true row dependencies to cut halo indexing cost',
+        'Ascend CdistGrad: shares `x2` blocks across output rows and removes redundant broadcast overhead',
+        'AReaL RL Training: packs micro-batches directly from raw rows to reduce forward passes and stall time'
+      ],
+      contributionNote: 'Private competition codebase contributor (redacted showcase, 5 commits)'
+    }
+  },
+  {
+    id: 'nexus',
+    name: 'NEXUS',
+    fullName: 'wblxr408/NEXUS',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'systems',
+    featured: true,
+    language: 'Python',
+    stars: 3,
+    commits: 30,
+    updated: '2026-09',
+    githubUrl: 'https://github.com/wblxr408/NEXUS',
+    demoUrl: null,
+    tech: ['Python', 'ROS2', 'UWB', 'Computer Vision', 'FanciSwarm', 'fcu_core', 'Sensor Fusion'],
+    related: ['optiz-qwen', 'srtp-topology'],
+    arch: `flowchart LR
+    UWB[FanciSwarm UWB Ranging] --> FUS[Coordinate Transform & Fusion]
+    VIS[Onboard Vision Detector] --> FUS
+    FUS --> ROS[ROS2 fcu_core Node]
+    ROS --> DEM[Centimeter-Level Target Tracking Demo]`,
+    zh: {
+      title: 'NEXUS · 无人机高精度定位',
+      subtitle: 'ROS2 + FanciSwarm UWB + 视觉融合无人机目标定位工程（30 commits）',
+      summary: '面向无人机系统的厘米级目标定位工程仓库：整合 ROS2 操作系统、FanciSwarm UWB 测距、视觉感知与官方 `fcu_core` 飞控工程，严格分离实测数据、预测结果与外部参考，形成代码-实验-答辩一体化体系。',
+      highlights: [
+        'ROS2 + UWB + 视觉多传感器坐标转换与定位算法精度横向对比框架',
+        '严谨工程纪律：实测记录、预测推算与外部资料分离标记，杜绝无据结论进入答辩',
+        '完整涵盖项目索引、模块选型图、实验日志与演示答辩材料（30 commits，3★）'
+      ],
+      contributionNote: '核心作者（30 commits，3★）'
+    },
+    en: {
+      title: 'NEXUS · UAV Target Localization',
+      subtitle: 'ROS2 + FanciSwarm UWB + Vision Fusion UAV Engineering (30 commits)',
+      summary: 'A structured UAV target localization engineering workspace uniting ROS2, FanciSwarm UWB ranging, computer vision, and `fcu_core` flight-control packages with disciplined separation of measured experiments vs. projections.',
+      highlights: [
+        'Multi-sensor UWB + Vision localization benchmark & coordinate frame transformation pipeline',
+        'Strict evidence governance separating hardware logs from external references',
+        'Complete codebase, architecture module maps, experiments & defense artifacts (30 commits, 3★)'
+      ],
+      contributionNote: 'Creator & lead systems engineer (30 commits, 3★)'
+    }
+  },
+  {
+    id: 'optiz-qwen',
+    name: 'optiz-qwen',
+    fullName: 'wblxr408/optiz-qwen',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'systems',
+    featured: false,
+    language: 'Python',
+    stars: 1,
+    commits: 19,
+    updated: '2026-09',
+    githubUrl: 'https://github.com/wblxr408/optiz-qwen',
+    demoUrl: null,
+    tech: ['Python', 'Qwen3.5-2B', 'VLM', 'Edge Inference', 'PPU', 'Evaluation Harness'],
+    related: ['ascend-com', 'nexus', 'hicann-ops-blas'],
+    zh: {
+      title: 'optiz-qwen · 端侧 AI 推理优化',
+      subtitle: '东南大学端侧 Qwen3.5-2B VLM 推理优化与评测工作区（19 commits）',
+      summary: '面向 PPU 赛道的 Qwen3.5-2B 视觉语言模型端侧部署优化工程，搭建规范的评测脚手架、公开自测链路与权重隔离管理体系。',
+      highlights: [
+        '集成主办方公开 DNDX 自测评测路径与清晰项目分层结构',
+        '本地 ModelScope 权重严格隔离不入库，为算子/量化模块提供可复现基准（19 commits）'
+      ],
+      contributionNote: '核心作者（19 commits）'
+    },
+    en: {
+      title: 'optiz-qwen · Edge VLM Optimization',
+      subtitle: 'SEU Qwen3.5-2B Edge Deployment & Evaluation Workspace (19 commits)',
+      summary: 'Edge-deployment optimization workspace for Qwen3.5-2B VLM on the PPU track, featuring an integrated public DNDX evaluation harness and reproducible benchmark scaffolding.',
+      highlights: [
+        'Integrated DNDX self-test pipeline into the modular evaluation layer',
+        'Clean weight isolation and reproducible benchmarking architecture (19 commits)'
+      ],
+      contributionNote: 'Creator (19 commits)'
+    }
+  },
+
+  /* =========================================================================
+     4. FULL-STACK PRODUCTS, KNOWLEDGE MAPS & INTERACTIVE APPS
+     ========================================================================= */
+  {
+    id: 'llm-career-map',
+    name: 'llm-career-map',
+    fullName: 'wblxr408/llm-career-map',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'products',
+    featured: true,
+    language: 'JavaScript',
+    stars: 3,
+    commits: 1,
+    updated: '2026-10',
+    githubUrl: 'https://github.com/wblxr408/llm-career-map',
+    demoUrl: 'https://llm-master-web.vercel.app',
+    tech: ['React', 'Vite', 'JavaScript', 'Mermaid', 'KaTeX', 'Interactive Demos', 'Vercel'],
+    related: ['agh-plugin-career-map', 'submitflow', 'skill-bookshelf'],
+    arch: `flowchart LR
+    SRC[24 Curated Repos · 1,987 Docs] --> MAP[18 Topics × 6 Role Routes]
+    MAP --> DEMO[8 Interactive Demos: RAG / Attention / ReAct / MCP / LoRA]
+    MAP --> READ[Source-Aware Reader + Progress + Export]`,
+    zh: {
+      title: 'LLM Career Map · 大模型知识地图',
+      subtitle: '24 个资料库 · 1,987 篇文档 · 6 条岗位路线 · 8 组交互机制动画',
+      summary: '面向 AI 与计算机学习者的交互式学习与求职知识地图（已上线 Vercel）：串联角色选择→基础→专项→项目证据→求职面试全流程，内置 RAG、Attention、ReAct、MCP、KV Cache、LoRA 等 8 组可步进交互动画。',
+      highlights: [
+        '体量扎实：24 个开源资料仓库、1,987 份文档（1,206 篇全文 + 781 条出处索引）、7 篇原创指南',
+        '6 条完整岗位路线：AI 应用/Agent、ML/LLM 算法、AI Infra、后端、前端、C/C++ 系统',
+        '8 组步进交互原理动画：直观演示 RAG、Attention、Chunk Overlap、ReAct、MCP、Streaming、KV Cache 与 LoRA',
+        '支持语法高亮、LaTeX 公式、Mermaid、本地书签进度、明暗模式与 JSON/CSV 导出'
+      ],
+      contributionNote: '独立设计与上线（3★ + Vercel 线上站点）'
+    },
+    en: {
+      title: 'LLM Career Map',
+      subtitle: '24 Repos · 1,987 Docs · 6 Role Routes · 8 Interactive Mechanism Demos',
+      summary: 'An interactive learning and career navigation platform (live on Vercel) uniting LLM foundations, engineering evidence, and interview preparation with 8 step-by-step interactive demos covering RAG, Attention, ReAct, MCP, KV Cache, and LoRA.',
+      highlights: [
+        'Comprehensive Corpus: 24 curated repos, 1,987 documents, 18 structured topics & 7 original guides',
+        '6 Engineering Role Routes: AI/Agent, ML/LLM, AI Infra, Backend, Frontend & C/C++ Systems',
+        '8 Interactive Demos: step-through visualizers for RAG, Attention, ReAct, MCP, Streaming, KV Cache & LoRA',
+        'Full Reader Craft: syntax highlighting, KaTeX math, Mermaid diagrams, local progress & JSON/CSV export'
+      ],
+      contributionNote: 'Creator & publisher (3★, live on Vercel)'
+    }
+  },
+  {
+    id: 'submitflow',
+    name: 'SubmitFlow',
+    fullName: 'wblxr408/SubmitFlow',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'products',
+    featured: true,
+    language: 'TypeScript',
+    stars: 5,
+    commits: 8,
+    updated: '2026-07',
+    githubUrl: 'https://github.com/wblxr408/SubmitFlow',
+    demoUrl: null,
+    tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'React Query', 'PostgreSQL 16', 'Playwright', 'Docker', 'Edge JWT'],
+    related: ['agh-plugin-submitflow', 'llm-career-map'],
+    arch: `flowchart LR
+    W[Playwright Worker Container] --> PG[(PostgreSQL 16)]
+    PG --> SC[6-Dim AI Scoring Engine]
+    SC --> NEXT[Next.js 14 Edge JWT + React Query]
+    NEXT --> PIPE[Application Tracking Pipeline]`,
+    zh: {
+      title: 'SubmitFlow',
+      subtitle: 'CS/AI 实习校招聚合、六维 AI 评分与自动投递追踪平台（5★）',
+      summary: '面向计算机与 AI 学生的全栈招聘情报与投递追踪系统：聚合 500+ 企业与 1000+ 岗位，内置六维加权 AI 推荐评分、Edge Runtime 零依赖 JWT 鉴权与 Playwright 容器化抓取 Worker。',
+      highlights: [
+        '六维 AI 推荐引擎：综合知名度、技能匹配、城市分级互通、截止紧迫性、转正率与新鲜度衰减',
+        'Edge 兼容 JWT 认证：基于 jose HS256 校验，亚毫秒级中间件鉴权零 Node crypto 依赖',
+        '三容器解耦架构：web（Next.js）、worker（Playwright + 定时批处理）、postgres 持久化卷',
+        '8 家 LLM 服务商降级编排 + React Query 乐观更新无卡顿筛选'
+      ],
+      contributionNote: '独立全栈开发（8 commits，5★）'
+    },
+    en: {
+      title: 'SubmitFlow',
+      subtitle: 'CS/AI Recruiting Aggregator, 6D AI Recommender & Tracker (5★)',
+      summary: 'A full-stack internship and campus-recruiting platform for CS/AI students featuring 500+ companies, a six-dimensional AI scoring engine, Edge-compatible JWT auth, and containerized Playwright scraping workers.',
+      highlights: [
+        '6D AI Scoring Engine: weighs prestige, skill match, tiered city interop, urgency, conversion & freshness',
+        'Edge Runtime Auth: sub-millisecond `jose` HS256 middleware with zero Node polyfills',
+        '3-Container Docker Architecture: clean split across Next.js web, Playwright worker & PostgreSQL 16',
+        'Multi-Provider AI Orchestrator with structured validation and React Query optimistic updates'
+      ],
+      contributionNote: 'Creator & full-stack engineer (8 commits, 5★)'
+    }
+  },
+  {
+    id: 'echostar',
+    name: 'EchoStar',
+    fullName: 'wblxr408/EchoStar',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'products',
+    featured: true,
+    language: 'Vue',
+    stars: 12,
+    commits: 6,
+    updated: '2026-06',
+    githubUrl: 'https://github.com/wblxr408/EchoStar',
+    demoUrl: null,
+    tech: ['Vue 3', 'Vite', 'Pinia', 'Express', 'PostgreSQL', 'Redis', 'Map Interaction'],
+    related: ['emotionhub', 'harmony-expense'],
+    zh: {
+      title: 'EchoStar · エコースター',
+      subtitle: '与地图深度绑定的小众留声与情绪故事社区（最高星标 12★）',
+      summary: '结合地理地图探索、情绪标签表达与地点故事留存的全栈社区产品：支持地图漫步发现附近故事、时光胶囊可见期控制、互动评论收藏体系及完整后台精选审核能力。',
+      highlights: [
+        'Vue 3 + Vite + Pinia 前端实现高沉浸地图交互、随机漫步流与个人故事中心',
+        'Express + PostgreSQL + Redis 后端提供认证、地图索引、通知、举报与公告全套 API',
+        '特色时光胶囊与可见时间段机制，GitHub 收获 12★'
+      ],
+      contributionNote: '核心架构与全栈模板主导（6 commits，12★）'
+    },
+    en: {
+      title: 'EchoStar',
+      subtitle: 'Map-Bound Spatial Story & Emotional Audio Community (12★)',
+      summary: 'A full-stack location-based story and voice-memory application combining interactive map discovery, emotion tagging, random-walk feeds, time capsules, and content moderation.',
+      highlights: [
+        'Vue 3 + Vite + Pinia frontend for map exploration, publishing flows & user centers',
+        'Express + PostgreSQL + Redis backend handling auth, geo-stories, notifications & moderation',
+        'Time-capsule visibility windows & curated discovery — highest-starred public repo (12★)'
+      ],
+      contributionNote: 'Lead architect & full-stack contributor (6 commits, 12★)'
+    }
+  },
+  {
+    id: 'harmony-expense',
+    name: 'SEU-SE-HarmonyExpense-App-',
+    fullName: 'wblxr408/SEU-SE-HarmonyExpense-App-',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'products',
+    featured: false,
+    language: 'TypeScript',
+    stars: 9,
+    commits: 17,
+    updated: '2026-03',
+    githubUrl: 'https://github.com/wblxr408/SEU-SE-HarmonyExpense-App-',
+    demoUrl: null,
+    tech: ['HarmonyOS', 'ArkTS', 'TypeScript', 'Java', 'Mobile Engineering', 'Database Design'],
+    related: ['emotionhub', 'echostar'],
+    zh: {
+      title: 'HarmonyExpense · 鸿蒙记账应用',
+      subtitle: '东南大学软件工程鸿蒙移动开发与 Java 二次重构工程（9★）',
+      summary: '东南大学软件工程导论团队大作业，涵盖原生鸿蒙移动记账全套功能、数据库/API 文档与安全机制，并于第二阶段重构成 Java 工程深化架构实践。',
+      highlights: [
+        '两代技术演进：第一阶段鸿蒙 ArkTS/TS 移动应用 + 第二阶段 Java 重构演练',
+        '文档体系完备：涵盖架构设计、数据库 Schema、API 规范与测试安全手册（17 commits，9★）'
+      ],
+      contributionNote: '项目发起与两轮核心开发成员（17 commits，9★）'
+    },
+    en: {
+      title: 'HarmonyExpense',
+      subtitle: 'HarmonyOS Mobile Expense App & Java Architecture Refactoring (9★)',
+      summary: 'Southeast University Software Engineering flagship team project built first as a HarmonyOS TypeScript/ArkTS mobile app and later refactored into Java for architectural practice.',
+      highlights: [
+        'Two-generation delivery: HarmonyOS mobile client followed by full Java architectural refactoring',
+        'Complete engineering documentation: DB schema, API docs, test plan & security spec (17 commits, 9★)'
+      ],
+      contributionNote: 'Co-creator & core developer across both iterations (17 commits, 9★)'
+    }
+  },
+  {
+    id: 'emotionhub',
+    name: 'EmotionHub',
+    fullName: 'wblxr408/EmotionHub',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'products',
+    featured: false,
+    language: 'Java',
+    stars: 5,
+    commits: 20,
+    updated: '2026-05',
+    githubUrl: 'https://github.com/wblxr408/EmotionHub',
+    demoUrl: null,
+    tech: ['Java', 'Spring Boot', 'Docker', 'Backend Architecture', 'REST API'],
+    related: ['echostar', 'harmony-expense'],
+    zh: {
+      title: 'EmotionHub',
+      subtitle: '东南大学 Java 后端工程化全容器练手平台（20 commits · 5★）',
+      summary: '由东南大学学生创立的后端工程实践平台，提供一键全量 Docker 容器启动脚本与标准 Java 服务端分层实践。',
+      highlights: ['支持一键全量 Docker 启动部署，快速复现完整服务栈', '20 次持续工程迭代，收获 5★'],
+      contributionNote: '核心作者（20 commits，5★）'
+    },
+    en: {
+      title: 'EmotionHub',
+      subtitle: 'Java Backend Engineering Practice Platform (20 commits · 5★)',
+      summary: 'A containerized Java backend engineering platform initiated at Southeast University with one-command Docker deployment and clean service layering.',
+      highlights: ['One-command full-stack Docker bring-up for instant local verification', '20 iterative engineering commits with 5★ community recognition'],
+      contributionNote: 'Creator & backend developer (20 commits, 5★)'
+    }
+  },
+  {
+    id: 'adopt-your-virtul-pet',
+    name: 'adopt-your-virtul-pet',
+    fullName: 'hry11111/adopt-your-virtul-pet',
+    owner: 'hry11111',
+    visibility: 'public',
+    role: 'contributor',
+    domain: 'products',
+    featured: false,
+    language: 'TypeScript',
+    stars: 0,
+    commits: 1,
+    updated: '2026-11',
+    githubUrl: 'https://github.com/hry11111/adopt-your-virtul-pet',
+    demoUrl: null,
+    tech: ['TypeScript', 'moeru-ai/airi', 'Multimodal', '2D Layered LCD', 'Docker', 'Desktop Pet'],
+    related: ['agh-desktop-pet', 'vigil-by-lanternlight'],
+    zh: {
+      title: 'WorkBuddy 液晶脸机械猫桌宠',
+      subtitle: '外部协作仓 · 基于 airi 的多模态桌宠与《山间一盏》茶铺交付',
+      summary: '在团队协作仓中交付完整 WorkBuddy 液晶脸机械猫桌宠版本及路演材料：基于 moeru-ai/airi 底座，融合中文语音情感线索、2D 分层液晶表情、5 种人格、16 款工具与《山间一盏》互动茶铺玩法。',
+      highlights: [
+        '独立可构建 Docker 交付工程（workbuddy/），课程 PR #21 四项必检全部通过',
+        '整合确定性行为状态机、摄像头/麦克风多模态入口与硬件扩展接口'
+      ],
+      contributionNote: '外部协作仓核心交付贡献者（WorkBuddy 发行版与路演）'
+    },
+    en: {
+      title: 'WorkBuddy LCD-Face Mechanical Cat',
+      subtitle: 'External Collaboration · Multimodal Desktop Companion Built on airi',
+      summary: 'Delivered the complete WorkBuddy release and roadshow package inside a team repo: a TypeScript Windows desktop companion based on `moeru-ai/airi` with layered 2D LCD expressions, 5 personalities, Chinese voice emotion cues, 16 tools, and a tea-shop mini-game.',
+      highlights: [
+        'Self-contained Dockerizable delivery passing all 4 mandatory course review checks',
+        'Combines deterministic behavior state machines, multimodal A/V hooks & hardware extension interfaces'
+      ],
+      contributionNote: 'External collaborator delivering the WorkBuddy release'
+    }
+  },
+  {
+    id: 'seu-design-competition',
+    name: 'SEU-design_competition',
+    fullName: 'TimelessWind/SEU-design_competition',
+    owner: 'TimelessWind',
+    visibility: 'public',
+    role: 'contributor',
+    domain: 'products',
+    featured: false,
+    language: 'Python',
+    stars: 0,
+    commits: 1,
+    updated: '2026-04',
+    githubUrl: 'https://github.com/TimelessWind/SEU-design_competition',
+    demoUrl: null,
+    tech: ['Python', 'Competition Engineering', 'Team Collaboration'],
+    related: ['4c-2027-solar-terms', 'vigil-by-lanternlight'],
+    zh: {
+      title: 'SEU Design Competition',
+      subtitle: '外部协作仓 · 东南大学计算机设计竞赛项目',
+      summary: '参与东南大学团队计算机设计竞赛协作仓库，负责初始工程脚手架与核心 Python 模块提交。',
+      highlights: ['团队协作初始化提交与竞赛工程底座搭建'],
+      contributionNote: '外部团队协作仓库贡献者'
+    },
+    en: {
+      title: 'SEU Design Competition',
+      subtitle: 'External Collaboration · Southeast University Design Contest Repo',
+      summary: 'Collaborative Python repository for the Southeast University design competition, contributing the initial project scaffold and core module commit.',
+      highlights: ['Authored initial foundation commit for team competition delivery'],
+      contributionNote: 'External team repository contributor'
+    }
+  },
+  {
+    id: 'vigil-by-lanternlight',
+    name: 'Vigil by Lanternlight · 灯影守望',
+    fullName: 'Private · Vigil by Lanternlight (Godot 4.7)',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'products',
+    featured: true,
+    language: 'GDScript',
+    stars: 0,
+    commits: 14,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Godot 4.7', '2.5D Graphics', 'Vulkan', 'Shader', 'Game Design', 'Python Release Pipeline'],
+    related: ['4c-2027-solar-terms', 'agh-mountain-gate'],
+    zh: {
+      title: '《灯影守望》Vigil by Lanternlight',
+      subtitle: '2026 开源游戏开发大赛 2.5D 古今穿梭解谜冒险游戏（私有仓 · 脱敏）',
+      summary: '取材温州龙湾永昌堡与汤和信俗的 2.5D 解谜冒险作品（Godot 4.7.2 + Vulkan）：打造「灯谱传闻」与「留影合鸣」双体协同解谜机制、暮色灯火光影、实体透印与自动化 Windows 发行打包流水线。',
+      highlights: [
+        '独创「留影合鸣」机制：录制走位、掌灯与鸣灯动作，让灯影与本体跨位置实时配合解谜',
+        '完整工程管线：从白模规范、建筑三视图建模、实机验收至 SHA-256 自动化打包与演示分镜',
+        '14 次密集迭代，完整交付 v1.0 Windows 可执行发行版与开发日志 1–3'
+      ],
+      contributionNote: '私有游戏仓库核心主创（脱敏展示，14 commits）'
+    },
+    en: {
+      title: 'Vigil by Lanternlight',
+      subtitle: '2.5D Time-Shifting Puzzle Adventure in Godot 4.7 (Private · Redacted)',
+      summary: 'An original 2.5D puzzle-adventure game built in Godot 4.7.2 (Vulkan) for the 2026 Open-Source Game Dev Contest, inspired by Wenzhou Yongchang Castle. Features dual-self "lantern echo" cooperative puzzles, dusk shaders, and an automated release pipeline.',
+      highlights: [
+        'Lantern Echo Mechanic: record movement and lantern cues so your echo cooperates with you across the level',
+        'Production Craft: whitebox-to-final art pipeline, custom audio ambience & SHA-256 Windows release scripts',
+        '14 iterative commits delivering v1.0 playable build, devlogs 1–3 & showcase storyboard'
+      ],
+      contributionNote: 'Private game repo co-creator (redacted showcase, 14 commits)'
+    }
+  },
+  {
+    id: '4c-2027-solar-terms',
+    name: '2027 4C · 二十四节气多赛道作品集',
+    fullName: 'Private · 2027 4C Solar Terms Studio',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'products',
+    featured: false,
+    language: 'TypeScript',
+    stars: 0,
+    commits: 4,
+    updated: '2026-10',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Three.js', 'Remotion', 'Data Visualization', 'Interactive 3D', 'SCADA Analytics'],
+    related: ['vigil-by-lanternlight', 'agh-video-editing-studio'],
+    zh: {
+      title: '2027 4C · 观天者 & 天时经纬',
+      subtitle: '实时三维节气长卷、Remotion 信息可视化与大数据复盘多赛道工程（私有仓 · 脱敏）',
+      summary: '面向计算机设计大赛（4C）的多赛道交互媒体与数据可视化作品集：包含实时三维粒子形变长卷《观天者：一寸影，一岁田》、Remotion 五视图信息可视化《天时经纬》以及苏南洪涝与风场 SCADA 大数据作品。',
+      highlights: [
+        '《观天者》v0.3.0：实时 3D 连续镜头、粒子形变、四季田野与 WAV 分轨声景',
+        '《天时经纬》v0.4.0：谷穗/稻叶/田垄视觉编码、Remotion 五泳道与古书翻页今译',
+        '大数据赛道：《雨线72》贝碧嘉洪涝复盘与《风场流光》两年中国风场 SCADA 实测分析'
+      ],
+      contributionNote: '私有参赛工作区作者（脱敏展示，4 commits）'
+    },
+    en: {
+      title: '2027 4C · Observer of Seasons & Seasonal Atlas',
+      subtitle: 'Real-Time 3D Interactive Media, Remotion DataViz & Big-Data Suite (Private · Redacted)',
+      summary: 'A multi-track digital media and information visualization studio spanning the real-time 3D interactive scroll "Observer of Seasons", the 5-view Remotion data visualization "Seasonal Atlas", and SCADA/flood analytics works.',
+      highlights: [
+        'Observer of Seasons v0.3: real-time 3D continuous camera, particle morphing & multi-track WAV audio',
+        'Seasonal Atlas v0.4: botanical data encoding (grain/canals/fields), Remotion 5-lane studio & offline HTML',
+        'Big-Data Works: typhoon flood reconstruction and 2-year wind-farm SCADA visual telemetry'
+      ],
+      contributionNote: 'Private competition studio author (redacted showcase, 4 commits)'
+    }
+  },
+  {
+    id: 'wang-bo-archive',
+    name: 'wang-bo-archive',
+    fullName: 'wblxr408/wang-bo-archive',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'products',
+    featured: false,
+    language: 'HTML',
+    stars: 1,
+    commits: 9,
+    updated: '2026-12',
+    githubUrl: 'https://github.com/wblxr408/wang-bo-archive',
+    demoUrl: 'https://wblxr408.github.io/wang-bo-archive/',
+    tech: ['WebGL2 GLSL', 'ES Modules', 'Spring Physics', '3D Canvas Atlas', 'Web Audio', 'Spatial OS UI'],
+    related: ['llm-career-map', 'skill-bookshelf'],
+    zh: {
+      title: 'Wang Bo Archive · Spatial Research OS',
+      subtitle: '当前正在浏览的交互式空间研究操作系统作品集（零 CDN 依赖）',
+      summary: '将个人作品集重构为浏览器内的交互式空间研究操作系统：自研 WebGL2 GLSL 流体场、Rauno 风格弹簧缩放 Dock、可拖拽悬浮 OS 窗口、真实交互终端、3D 知识星图与 ⌘K 全站命令面板，完整收录全部 54 个参与提交仓库。',
+      highlights: [
+        '纯零外部构建/CDN 脆弱依赖：内置本地字体、Mermaid 引擎与原生 ES Modules',
+        '自研物理弹簧引擎、GLSL 着色器背景、3D 轨道星图与 Web Audio 程序化微音效',
+        '支持中英双语、黑曜石暗色 / 陶瓷纸白双主题、键盘全快捷键与移动端自适应'
+      ],
+      contributionNote: '个人旗舰主页与交互工程试验场（9+ commits）'
+    },
+    en: {
+      title: 'Wang Bo Archive · Spatial Research OS',
+      subtitle: 'This Interactive Browser-Based Spatial Research OS Portfolio',
+      summary: 'Re-architected as an interactive Spatial Research OS inside the browser: custom WebGL2 GLSL ambient shaders, hyperbolic spring magnification Dock, draggable OS windows, live command terminal, 3D constellation atlas, and ⌘K command palette indexing all 54 repositories.',
+      highlights: [
+        'Zero CDN Single Points of Failure: locally bundled typography, Mermaid & pure ES Modules',
+        'Hand-crafted spring physics, GLSL shader field, 3D perspective star-map & Web Audio micro-synth',
+        'Full ZH/EN i18n, Obsidian Dark / Porcelain Light themes, keyboard navigation & responsive sheets'
+      ],
+      contributionNote: 'Personal flagship portfolio & interactive UI craft lab'
+    }
+  },
+
+  /* =========================================================================
+     5. RESEARCH LINES & PRIVATE RESEARCH REPOS
+     ========================================================================= */
+  {
+    id: 'graphsci',
+    name: 'GraphSci',
+    fullName: 'Research Track · GraphSci',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: false,
+    language: 'Research',
+    stars: 0,
+    commits: 0,
+    updated: '2026-06',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Next.js', 'NestJS BFF', 'PostgreSQL', 'pgvector', 'Temporal', 'LangGraph', 'Knowledge Graph', 'OpenAPI'],
+    related: ['adrs', 'agh-plugin-knowledge-graph', 'ascp'],
+    arch: `flowchart TD
+    P[Papers / Authors / Methods / Datasets] --> KG[Knowledge Graph + pgvector]
+    KG --> SP[8 Research Spaces: Explore / Reasoning / Critique / Consensus / Memory Forest]
+    SP --> BFF[NestJS BFF · 136 OpenAPI · ETag · SSE]
+    BFF --> TMP[Temporal Durable Saga + Python AI/RAG]`,
+    zh: {
+      title: 'GraphSci · 研究发现操作系统',
+      subtitle: '研究主线 · 8 大研究空间、无限画布与论证 DAG 知识发现平台',
+      summary: '超越传统论文检索的知识发现平台设计：通过 Explore 无限画布、Reasoning 论证 DAG、Critique 多透镜评审、Memory Forest 分支记忆树等 8 个研究空间，结合 NestJS BFF 与 Temporal 持久化任务流重构科研导航体验。',
+      highlights: [
+        '8 大协同研究空间：Explore、Reasoning、Create、Critique、Validate、Consensus、Memory Forest 与 AI Everywhere',
+        '工程级数据契约：136 个 OpenAPI 契约、pgvector + Prisma、If-Match 乐观锁与 Outbox/Temporal Saga',
+        '隐私边界感知 AI：按个人/项目/团队知识层门控，私有手稿外搜自动脱敏'
+      ],
+      contributionNote: '核心研究愿景与系统架构蓝图'
+    },
+    en: {
+      title: 'GraphSci · Research Discovery OS',
+      subtitle: 'Research Track · 8 Research Spaces, Infinite Canvas & Argument DAGs',
+      summary: 'A knowledge discovery operating system moving beyond keyword paper search: combines an infinite knowledge-graph canvas, argument DAGs, multi-lens critique, and branching Memory Forests atop a NestJS BFF + Temporal + pgvector architecture.',
+      highlights: [
+        '8 Research Spaces: Explore, Reasoning, Create, Critique, Validate, Consensus, Memory Forest & AI Everywhere',
+        'Production Data Rigor: 136 OpenAPI contracts, pgvector + Prisma, `If-Match` optimistic deletes & Temporal sagas',
+        'Privacy-Boundary AI: granular Personal/Project/Team knowledge gating with redacted draft search'
+      ],
+      contributionNote: 'Core research architecture & system design'
+    }
+  },
+  {
+    id: 'ascp',
+    name: 'ASCP Framework',
+    fullName: 'Research Track · Adaptive Semantic Consistency Preservation',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: false,
+    language: 'Research',
+    stars: 0,
+    commits: 0,
+    updated: '2026-05',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Formal Methods', 'Dependency Modeling', 'Temporal Logic', 'Constraint Solving', 'IoT Middleware'],
+    related: ['ruleflow', 'tapsync', 'homemind'],
+    arch: `flowchart LR
+    RF[RuleFlow: Static Dependency Discovery] --> TS[TapSync: Constrained Execution]
+    TS --> ASCP[ASCP: Adaptive Consistency Evolution]`,
+    zh: {
+      title: 'ASCP · 自适应语义一致性保持',
+      subtitle: '研究主线 · 动态依赖建模、约束执行与规则演化三层理论框架',
+      summary: '突破既有工作仅做静态冲突检测的局限，构建 RuleFlow（依赖发现）→ TapSync（约束执行）→ ASCP（自适应演化）三层框架，在规则集动态增删变更下持续维持物联网/智能体系统的语义一致性。',
+      highlights: [
+        '三层闭环：静态隐式依赖发现、运行时拓扑有序约束执行、环境变化下的自适应边界重算',
+        '连接形式化方法（时序逻辑、约束求解）与真实智能家居/分布式中间件工程',
+        '与 CSCWD 录用工作一脉相承的核心学术主线'
+      ],
+      contributionNote: '核心科研主线框架'
+    },
+    en: {
+      title: 'ASCP · Adaptive Semantic Consistency Preservation',
+      subtitle: 'Research Track · 3-Layer Dynamic Dependency & Adaptive Evolution Framework',
+      summary: 'Goes beyond static conflict detection by unifying RuleFlow (dependency discovery), TapSync (runtime constraint enforcement), and ASCP (adaptive boundary evolution) to preserve semantic consistency under dynamic rule changes.',
+      highlights: [
+        'Three-layer formal architecture: Discovery → Constrained Execution → Adaptive Evolution',
+        'Bridges temporal logic & constraint solving with practical IoT / multi-agent middleware',
+        'Extends peer-reviewed CSCWD dependency research into adaptive runtime consistency'
+      ],
+      contributionNote: 'Core academic research framework'
+    }
+  },
+  {
+    id: 'ruleflow',
+    name: 'RuleFlow',
+    fullName: 'Research Track · RuleFlow (CSCWD)',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: false,
+    language: 'Research',
+    stars: 0,
+    commits: 0,
+    updated: '2025-11',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Static Analysis', 'Dependency Graph', 'TAP Rules', 'Graph Algorithms', 'CSCWD'],
+    related: ['tapsync', 'ascp', 'homemind', 'hausragen'],
+    zh: {
+      title: 'RuleFlow · TAP 语义依赖发现',
+      subtitle: '研究主线 · 面向触发-动作规则系统的隐式依赖静态发现（CSCWD）',
+      summary: '针对触发-动作编程（TAP）中「规则 A 隐式影响规则 B」引发的级联故障，通过静态解析触发域与动作副作用构建有向语义依赖图，并对冲突类型与严重性进行形式化分类。',
+      highlights: [
+        '自动挖掘直接矛盾、资源争用、顺序敏感与级联副作用四类隐式耦合',
+        '方法已获国际计算机支持协同设计大会（CSCWD）同行评审录用',
+        '导出结构化依赖图直接驱动 TapSync 运行时执行守护'
+      ],
+      contributionNote: 'CSCWD 科研成果核心方法'
+    },
+    en: {
+      title: 'RuleFlow · Semantic Dependency Discovery',
+      subtitle: 'Research Track · Static Hidden-Dependency Analysis for TAP Systems (CSCWD)',
+      summary: 'Statically analyzes Trigger-Action Programming (TAP) rule sets to uncover hidden couplings where Rule A’s action side-effects silently perturb Rule B’s trigger domain, classifying cascading conflicts before deployment.',
+      highlights: [
+        'Classifies contradiction, resource contention, ordering sensitivity & cascading side effects',
+        'Accepted at the International Conference on Computer Supported Cooperative Work in Design (CSCWD)',
+        'Produces structured dependency graphs consumed directly by TapSync at runtime'
+      ],
+      contributionNote: 'Peer-reviewed CSCWD research track'
+    }
+  },
+  {
+    id: 'tapsync',
+    name: 'TapSync',
+    fullName: 'Research Track · TapSync',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: false,
+    language: 'Research',
+    stars: 0,
+    commits: 0,
+    updated: '2026-02',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Execution Middleware', 'Topological Scheduling', 'Conflict Resolution', 'Reactive Systems'],
+    related: ['ruleflow', 'ascp', 'homemind'],
+    zh: {
+      title: 'TapSync · 语义一致性执行中间件',
+      subtitle: '研究主线 · 低于 10ms 开销的并发 TAP 规则拓扑有序调度中间件',
+      summary: '与 RuleFlow 配套的运行时约束执行中间件：拦截并发触发的规则指令，对照依赖图动态规划拓扑执行序，实时阻断写后读与并发状态竞态。',
+      highlights: [
+        '消费 RuleFlow 依赖图，在单次规则分派 <10ms 开销内完成拓扑调度与冲突拦截',
+        '弥合「发现依赖」与「保障真实执行正确」之间的工程鸿沟'
+      ],
+      contributionNote: 'RuleFlow-TapSync-ASCP 研究闭环执行层'
+    },
+    en: {
+      title: 'TapSync · Consistency Enforcement Middleware',
+      subtitle: 'Research Track · Sub-10ms Topological Scheduling for Concurrent TAP Rules',
+      summary: 'The runtime counterpart to RuleFlow: intercepts concurrent rule dispatches, computes dependency-respecting topological execution schedules, and prevents write-after-read races with <10ms overhead.',
+      highlights: [
+        'Real-time conflict prevention & topological ordering in <10ms per dispatch',
+        'Closes the loop between static dependency discovery and live execution safety'
+      ],
+      contributionNote: 'Execution-layer research system paired with RuleFlow'
+    }
+  },
+  {
+    id: 'agent-re',
+    name: 'Agent Reverse Engineering',
+    fullName: 'Research Track · Agent Reverse Engineering',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: false,
+    language: 'Research',
+    stars: 0,
+    commits: 0,
+    updated: '2026-04',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Ghidra', 'IDA', 'MCP', 'Code Graph', 'Behavioral Analysis'],
+    related: ['adrs', 'atr', 'agh-plugin-bughunter-code-review'],
+    zh: {
+      title: 'Agent 逆向工程与代码图分析',
+      subtitle: '探索研究 · 结合 Ghidra / IDA / MCP 解析智能体内部行为与结构',
+      summary: '将二进制逆向工具（Ghidra、IDA）与 MCP 智能体工作流交叉结合，通过代码图提取与行为追踪理解复杂软件与智能体运行时的底层机制。',
+      highlights: ['结合逆向分析工具与自动化代码图谱，打通系统底层理解与 Agent 安全架构设计'],
+      contributionNote: '前沿交叉探索方向'
+    },
+    en: {
+      title: 'Agent Reverse Engineering',
+      subtitle: 'Exploration Track · Binary & Behavioral Code-Graph Analysis via Ghidra/IDA/MCP',
+      summary: 'Applies reverse-engineering tooling (Ghidra, IDA) coupled with MCP agent workflows to extract code graphs and decode the internal mechanics of complex runtimes and agent binaries.',
+      highlights: ['Cross-pollinates binary analysis with automated code-graph and agent security research'],
+      contributionNote: 'Exploratory systems & security research track'
+    }
+  },
+  {
+    id: 'srtp-topology',
+    name: 'SRTP Network Topology & Config Distribution',
+    fullName: 'Private · Team SRTP (VLM Topology + Config Routing)',
+    owner: 'Team Private',
+    visibility: 'private',
+    role: 'contributor',
+    domain: 'research',
+    featured: false,
+    language: 'Python',
+    stars: 0,
+    commits: 2,
+    updated: '2026-08',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Python', 'VLM', 'YOLO', 'OCR', 'Semantic Graph', 'Config Distribution'],
+    related: ['nexus', 'icmr-experiments'],
+    zh: {
+      title: 'SRTP 网络拓扑理解与配置项分发',
+      subtitle: '团队科研私有仓（脱敏）· VLM + YOLO + OCR 物理拓扑图恢复与语义分发',
+      summary: '东南大学 SRTP 团队科研项目：融合原始拓扑图、YOLO 节点检测与 OCR 上下文，经 VLM 恢复物理连接输出 `topology_graph_v1`，并由 `nextgen_config_distribution_v07` 按确认拓扑语义路由配置项分发。',
+      highlights: [
+        '清晰双模块边界：raw_vlm + rich context 恢复 `semantic_graph_v2` → 稳定契约 `topology_graph_v1`',
+        '保留兼容适配器与历史配置基线对比，严格隔离实验室上下游边界'
+      ],
+      contributionNote: 'SRTP 科研团队协作提交（私有仓脱敏展示，2 commits）'
+    },
+    en: {
+      title: 'SRTP Network Topology & Config Distribution',
+      subtitle: 'Private Team Research (Redacted) · VLM + YOLO + OCR Physical Topology Recovery',
+      summary: 'SEU SRTP collaborative research pipeline recovering physical network topology graphs (`topology_graph_v1`) from raw diagrams, YOLO detections, and OCR via VLMs, driving semantic configuration-item routing (`v0.7`).',
+      highlights: [
+        'Two-stage architecture: multimodal VLM graph recovery → contract-bound semantic config routing',
+        'Maintains strict boundary adapters and reproducible baseline checkpoints'
+      ],
+      contributionNote: 'Team SRTP contributor (private repo redacted, 2 commits)'
+    }
+  },
+  {
+    id: 'icmr-experiments',
+    name: 'ICMR Four-Route Experiments',
+    fullName: 'Private · ICMR 2027 Multi-Route Evidence Suite',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'research',
+    featured: false,
+    language: 'Python',
+    stars: 0,
+    commits: 1,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Multimedia Retrieval', 'Literature Audit', 'Experimental Design', 'Reproducible Evidence'],
+    related: ['multi-conf-essay', 'adrs', 'agh-plugin-research-workflows'],
+    zh: {
+      title: 'ICMR 2027 四路线实验与文献证据库',
+      subtitle: '学术科研私有仓（脱敏）· 多媒体检索方向调研与四路线基线归档',
+      summary: '面向 ACM SIGMM ICMR 2027 的系统性文献调研、反证检索日志、BibTeX 证据库与四路线对照实验归档，强调可复现实验边界与原文溯源。',
+      highlights: ['整合检索日志、文献卡片、反证记录与阶段性实验归档（2026-12）'],
+      contributionNote: '私有科研仓库作者（脱敏展示）'
+    },
+    en: {
+      title: 'ICMR 2027 Four-Route Experiments',
+      subtitle: 'Private Research Archive (Redacted) · Multimedia Retrieval Literature & Baselines',
+      summary: 'Structured ACM SIGMM ICMR 2027 literature audit, falsification search logs, BibTeX provenance archive, and four-route experimental foundation.',
+      highlights: ['Combines evidence cards, counter-evidence search logs & reproducible baseline archives'],
+      contributionNote: 'Private research repo author (redacted showcase)'
+    }
+  },
+  {
+    id: 'multi-conf-essay',
+    name: 'Multi-Conference Research Synthesis',
+    fullName: 'Private · CSCWD / SECON / ICME / ICMR / COLT Workspace',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'research',
+    featured: false,
+    language: 'Python',
+    stars: 0,
+    commits: 6,
+    updated: '2026-03',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Academic Research', 'CSCWD', 'SECON', 'ICME', 'ICMR', 'COLT', 'Static Audit'],
+    related: ['icmr-experiments', 'ruleflow', 'ascp'],
+    zh: {
+      title: '多顶会科研调研与代码质量审计库',
+      subtitle: '学术科研私有仓（脱敏）· 覆盖 CSCWD / SECON / ICME / ICMR / COLT 五会议',
+      summary: '汇总多方向学术调研、论文实验代码与系统安全/稳定性修复（环检测、空指针防护、递归栈边界、JSON 安全与前端 XSS 防护）的综合科研工作库。',
+      highlights: ['跨越 CSCWD、SECON、ICME、ICMR、COLT 五大会议调研与实验脚本沉淀（6 commits）'],
+      contributionNote: '私有科研仓库作者（脱敏展示，6 commits）'
+    },
+    en: {
+      title: 'Multi-Conference Research Synthesis',
+      subtitle: 'Private Academic Workspace (Redacted) · CSCWD / SECON / ICME / ICMR / COLT',
+      summary: 'Unified research workspace spanning five academic venues with cross-conference survey reports, resource-coordination prototypes, and defensive code hardening (cycle detection, recursion bounds, XSS & JSON safety).',
+      highlights: ['Synthesizes literature & prototypes across CSCWD, SECON, ICME, ICMR & COLT (6 commits)'],
+      contributionNote: 'Private research repo author (redacted showcase, 6 commits)'
+    }
+  },
+
+  /* =========================================================================
+     6. SOFTWARE ARCHITECTURE & CS FOUNDATIONS
+     ========================================================================= */
+  {
+    id: 'qt-seu',
+    name: 'Qt',
+    fullName: 'wblxr408/Qt',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'foundations',
+    featured: false,
+    language: 'C++',
+    stars: 6,
+    commits: 6,
+    updated: '2026-09',
+    githubUrl: 'https://github.com/wblxr408/Qt',
+    demoUrl: null,
+    tech: ['C++', 'Qt', 'Desktop GUI', 'Signals & Slots'],
+    related: ['studio-cpp-seu', 'seu-sa-02'],
+    zh: {
+      title: 'SEU Qt C++ 桌面工程合集',
+      subtitle: '东南大学暑期 Qt 满分实践项目集（6★）',
+      summary: '东南大学 C++ / Qt 桌面应用课程实践合集，包含完整界面交互与事件驱动工程实现，在同学间收获 6★ 参考收藏。',
+      highlights: ['完整 Qt 信号槽架构与多窗体桌面实战，满分交付（6 commits，6★）'],
+      contributionNote: '独立完成（6 commits，6★）'
+    },
+    en: {
+      title: 'SEU Qt C++ Projects',
+      subtitle: 'Southeast University Qt Desktop Engineering Collection (6★)',
+      summary: 'Full-score C++/Qt desktop software projects built during Southeast University summer engineering labs, starred by 6 fellow students.',
+      highlights: ['Signals-and-slots desktop architecture & multi-window GUI workflows (6 commits, 6★)'],
+      contributionNote: 'Creator (6 commits, 6★)'
+    }
+  },
+  {
+    id: 'seu-sa-02',
+    name: 'SEU_SA_02',
+    fullName: 'wblxr408/SEU_SA_02',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'foundations',
+    featured: false,
+    language: 'Python',
+    stars: 1,
+    commits: 9,
+    updated: '2026-06',
+    githubUrl: 'https://github.com/wblxr408/SEU_SA_02',
+    demoUrl: null,
+    tech: ['Python', 'Software Architecture', 'Team Engineering', 'Design Patterns'],
+    related: ['seu-sa-wb', 'harmony-expense'],
+    zh: {
+      title: 'SEU Software Architecture · 团队大作业',
+      subtitle: '东南大学软件学院软件体系结构课程大型团队工程（9 commits）',
+      summary: '东南大学软件学院软件体系结构（SA）课程第二阶段五人团队项目，实践分层解耦、模块契约与架构演化文档。',
+      highlights: ['多成员协作架构设计与 Python 模块实现（9 commits）'],
+      contributionNote: '仓库维护与核心开发成员（9 commits）'
+    },
+    en: {
+      title: 'SEU Software Architecture · Team Project',
+      subtitle: 'SEU Software Architecture Course Major Team System (9 commits)',
+      summary: 'Five-member Southeast University Software Architecture course project practicing layered decoupling, module contracts, and architectural evolution.',
+      highlights: ['Collaborative architectural design & Python implementation (9 commits)'],
+      contributionNote: 'Repo maintainer & core developer (9 commits)'
+    }
+  },
+  {
+    id: 'seu-sa-wb',
+    name: 'SEU_SA_WB',
+    fullName: 'wblxr408/SEU_SA_WB',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'foundations',
+    featured: false,
+    language: 'Python',
+    stars: 1,
+    commits: 3,
+    updated: '2026-04',
+    githubUrl: 'https://github.com/wblxr408/SEU_SA_WB',
+    demoUrl: null,
+    tech: ['Python', 'Pipe-and-Filter', 'Event-Driven', 'Layered Architecture', 'OOP'],
+    related: ['seu-sa-02'],
+    zh: {
+      title: 'SEU SA · 多架构风格对比实验',
+      subtitle: '用不同软件体系结构风格重构同一小型系统的对照实验',
+      summary: '东南大学软件体系结构个人实验仓库：分别以主程序-子程序、面向对象、事件驱动、管道-过滤器等经典架构风格实现同一业务问题并横向剖析权衡。',
+      highlights: ['直观对比 4+ 经典架构风格的可扩展性与耦合差异（3 commits）'],
+      contributionNote: '独立实验仓库（3 commits）'
+    },
+    en: {
+      title: 'SEU SA · Multi-Style Architecture Labs',
+      subtitle: 'Comparative Software Architecture Style Implementations in Python',
+      summary: 'Individual Software Architecture lab implementing the same software problem across distinct architectural styles (Main-Subroutine, OOP, Event-Driven, Pipe-and-Filter) to compare trade-offs.',
+      highlights: ['Side-by-side structural comparison of classic architectural patterns (3 commits)'],
+      contributionNote: 'Creator (3 commits)'
+    }
+  },
+  {
+    id: 'studio-cpp-seu',
+    name: 'studio_cpp_seu',
+    fullName: 'wblxr408/studio_cpp_seu',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'foundations',
+    featured: false,
+    language: 'C++',
+    stars: 3,
+    commits: 2,
+    updated: '2025-09',
+    githubUrl: 'https://github.com/wblxr408/studio_cpp_seu',
+    demoUrl: null,
+    tech: ['C++', 'Algorithms', 'SEU Foundations'],
+    related: ['qt-seu', 'notes-and-papers-seu'],
+    zh: {
+      title: 'SEU C++ Studio',
+      subtitle: '东南大学 C++ 编程实践与语法特性实验库（3★）',
+      summary: '东南大学阶段沉淀的 C++ 编程练习、新特性探索与系统基础代码存档。',
+      highlights: ['C++ 核心特性实验与工程启蒙存档（3★）'],
+      contributionNote: '独立维护（2 commits，3★）'
+    },
+    en: {
+      title: 'SEU C++ Studio',
+      subtitle: 'Southeast University C++ Practice & Feature Lab (3★)',
+      summary: 'Foundational C++ programming exercises and modern language-feature explorations archived at Southeast University.',
+      highlights: ['Early C++ engineering foundations & practice archive (3★)'],
+      contributionNote: 'Creator (2 commits, 3★)'
+    }
+  },
+  {
+    id: 'notes-and-papers-seu',
+    name: 'notes-and-papers-of-SEUer-s-cs',
+    fullName: 'wblxr408/notes-and-papers-of-SEUer-s-cs',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'foundations',
+    featured: false,
+    language: 'Markdown',
+    stars: 1,
+    commits: 4,
+    updated: '2025-09',
+    githubUrl: 'https://github.com/wblxr408/notes-and-papers-of-SEUer-s-cs',
+    demoUrl: null,
+    tech: ['CS Notes', 'Academic Papers', 'SEU Open Knowledge'],
+    related: ['studio-ai-notes', 'llm-career-map'],
+    zh: {
+      title: 'SEU CS 笔记与论文存档',
+      subtitle: '东南大学计算机核心课程笔记与精读论文资料库',
+      summary: '整理归档东南大学计算机科学与软件工程阶段的核心课程笔记、复习脉络与论文资料。',
+      highlights: ['早期公开知识沉淀，后演化为 LLM Career Map 等系统化知识平台（4 commits）'],
+      contributionNote: '独立归档（4 commits）'
+    },
+    en: {
+      title: 'SEU CS Notes & Papers Archive',
+      subtitle: 'Southeast University Computer Science Study Notes & Paper Collection',
+      summary: 'Open archive of undergraduate computer science study notes, exam syntheses, and annotated papers from Southeast University.',
+      highlights: ['Early public knowledge archive that evolved into structured platforms like LLM Career Map'],
+      contributionNote: 'Creator (4 commits)'
+    }
+  },
+  {
+    id: 'studio-ai-notes',
+    name: 'studio_AI_notes',
+    fullName: 'wblxr408/studio_AI_notes',
+    owner: 'wblxr408',
+    visibility: 'public',
+    role: 'creator',
+    domain: 'foundations',
+    featured: false,
+    language: 'Markdown',
+    stars: 1,
+    commits: 1,
+    updated: '2025-09',
+    githubUrl: 'https://github.com/wblxr408/studio_AI_notes',
+    demoUrl: null,
+    tech: ['AI Intro', 'Optimization Theory', 'Probability Theory'],
+    related: ['notes-and-papers-seu', 'llm-career-map'],
+    zh: {
+      title: 'AI 数学与理论基础笔记',
+      subtitle: '人工智能导论、最优化方法与概率论系统笔记',
+      summary: '涵盖人工智能导论、凸优化与最优化方法、概率统计核心推导的开源学习笔记。',
+      highlights: ['夯实机器学习与智能体决策背后的数学基础'],
+      contributionNote: '独立归档'
+    },
+    en: {
+      title: 'AI Theory & Math Notes',
+      subtitle: 'Intro to AI, Optimization Methods & Probability Study Notes',
+      summary: 'Structured study notes covering Introduction to Artificial Intelligence, numerical optimization methods, and probability theory.',
+      highlights: ['Mathematical foundation underlying ML, RL & autonomous agent design'],
+      contributionNote: 'Creator'
+    }
+  }
+];
+
+export const TIMELINE = [
+  {
+    period: '2025.09 – 2026.03',
+    phase: { zh: 'PHASE 01 · CS 根基与移动/后端全栈起步', en: 'PHASE 01 · CS Foundations & Full-Stack Launch' },
+    desc: {
+      zh: '夯实 C++、Qt、AI 数学笔记与软件工程实践，完成鸿蒙/Java 双代记账应用 HarmonyExpense 与早期论文研究积累。',
+      en: 'Established C++, Qt, AI math archives and delivered the two-generation HarmonyOS/Java HarmonyExpense system alongside early research tracks.'
+    },
+    repos: ['studio-cpp-seu', 'notes-and-papers-seu', 'studio-ai-notes', 'harmony-expense', 'multi-conf-essay']
+  },
+  {
+    period: '2026.04 – 2026.07',
+    phase: { zh: 'PHASE 02 · 智能家居 RAG、全栈产品与自主研究萌芽', en: 'PHASE 02 · Smart Home RAG, Full-Stack Products & Research Agents' },
+    desc: {
+      zh: '集中交付 HausRAGen、HomeMind、EchoStar（12★）、EmotionHub、SubmitFlow（5★），并在外部协作仓 github-research-agent 落地多 Agent 调研底座。',
+      en: 'Shipped HausRAGen, HomeMind, EchoStar (12★), EmotionHub, SubmitFlow (5★) and co-architected the multi-agent github-research-agent.'
+    },
+    repos: ['hausragen', 'seu-sa-wb', 'seu-design-competition', 'emotionhub', 'github-research-agent', 'seu-sa-02', 'echostar', 'submitflow']
+  },
+  {
+    period: '2026.08 – 2026.10',
+    phase: { zh: 'PHASE 03 · 昇腾 CANN 算子、ROS2 无人机与知识基础设施', en: 'PHASE 03 · Huawei Ascend CANN, ROS2 UAV & Knowledge Platforms' },
+    desc: {
+      zh: '深入底层系统与边缘计算：向华为昇腾 hicann 三个官方仓提交 950PR Csyr2 等算子，构建 NEXUS 无人机定位、optiz-qwen、LLM Career Map、ATR 工具运行时与 WaterGuard 水力多 Agent 平台。',
+      en: 'Expanded into low-level systems and edge AI: merged Ascend 950PR Csyr2 kernels into Huawei hicann repos, built NEXUS ROS2 UAV, optiz-qwen, LLM Career Map, ATR runtime & WaterGuard.'
+    },
+    repos: ['srtp-topology', 'qt-seu', 'hicann-cann-outreach', 'nexus', 'optiz-qwen', 'hicann-ops-blas', 'llm-career-map', 'atr', '4c-2027-solar-terms', 'hicann-cann-ops-competitions', 'waterguard']
+  },
+  {
+    period: '2026.11 – 2026.12',
+    phase: { zh: 'PHASE 04 · Agnes 19 仓生态、AWR 虚拟化、AgentMonitor EDR 与 Skill-Lab V11', en: 'PHASE 04 · Agnes 19-Repo Ecosystem, AWR, AgentMonitor EDR & Skill-Lab V11' },
+    desc: {
+      zh: '爆发式构建完整 Agent 工程与治理体系：ADRS 推进至 219+ commits、向 AgnesAI-Labs 官方市场合并 18 个 PR 并开源 18 款插件、推出 ContextRail / Context Bridge / Skill Bookshelf（166 技能），并同步交付私有 Rust+WinFsp+IFC 工作区引擎 AWR、系统级行为监控 AgentMonitor、Skill-Lab V11（L0–L5 准入门禁）、ICT 挑战赛优化与 Godot 2.5D 游戏《灯影守望》。',
+      en: 'Built an end-to-end agent engineering & governance stack: ADRS, 18 PRs + 18 Agnes plugins, ContextRail, Context Bridge, Skill Bookshelf (166 skills), plus private Rust+WinFsp+IFC AWR, AgentMonitor EDR, Skill-Lab V11 (L0–L5 gate), ICT Challenge HPC & Godot 2.5D game Vigil by Lanternlight.'
+    },
+    repos: ['adrs', 'agh-plugin-market', 'agh-desktop-pet', 'agh-mountain-gate', 'adopt-your-virtul-pet', 'icmr-experiments', 'vigil-by-lanternlight', 'ascend-com', 'homemind', 'skill-bookshelf', 'context-rail', 'context-bridge', 'agent-workspace-runtime', 'agent-monitor', 'skill-lab', 'wang-bo-archive']
+  }
+];
+
+export const WRITING = [
+  {
+    id: 'w-agent-harness',
+    date: '2026 · 12',
+    tag: { zh: 'Agent 运行时', en: 'Agent Runtimes' },
+    title: {
+      zh: '从 Tool Calling 到可验证 Harness：为什么自治智能体需要状态机、硬预算与写隔离',
+      en: 'From Tool Calling to Verifiable Harnesses: State Machines, Hard Budgets & Write Isolation'
+    },
+    summary: {
+      zh: '结合 ADRS（219 commits）、ATR 与 AWR（Rust + WinFsp）的真实工程教训，拆解多智能体长任务崩溃恢复、MCP 最小权限代理与宿主独立验收的边界设计。',
+      en: 'Distilling engineering lessons from ADRS, ATR, and AWR (Rust + WinFsp) on crash-safe supervision, least-privilege MCP proxies, and independent acceptance gates.'
+    },
+    relatedRepo: 'adrs'
+  },
+  {
+    id: 'w-context-rail',
+    date: '2026 · 11',
+    tag: { zh: '上下文工程', en: 'Context Engineering' },
+    title: {
+      zh: '上下文最小重建：如何在不丢失字面证据的前提下实现跨会话任务交接',
+      en: 'Minimal Context Reconstruction: Cross-Session Handoffs Without Losing Verbatim Evidence'
+    },
+    summary: {
+      zh: '剖析 ContextRail 与 Context Bridge 的分层简报算法：Markdown 权威真相源、混合 BM25+向量检索与逐来源遗漏解释如何遏制长会话幻觉漂移。',
+      en: 'How ContextRail and Context Bridge pair Markdown sources of truth with layered brief assembly and omission logs to prevent context drift across Codex and Claude Code.'
+    },
+    relatedRepo: 'context-rail'
+  },
+  {
+    id: 'w-ascend-blas',
+    date: '2026 · 10',
+    tag: { zh: '算子与 HPC', en: 'Ascend CANN & HPC' },
+    title: {
+      zh: '昇腾 950PR BLAS 算子手记：Csyr2 / Chpr 分块调度与压缩矩阵访存优化',
+      en: 'Ascend 950PR BLAS Kernel Notes: Tiling & Packed-Matrix Memory Layout for Csyr2 / Chpr'
+    },
+    summary: {
+      zh: '复盘向华为昇腾 hicann 社区提交 Ascend C 算子与设计规范的底层细节：三级流水掩盖、复数对称更新切分以及 ICT 挑战赛 HPCG/CdistGrad 性能瓶颈分析。',
+      en: 'Technical notes from contributing Ascend C kernels (`Csyr2`, `Chpr`) to Huawei CANN and optimizing HPCG / CdistGrad memory access patterns.'
+    },
+    relatedRepo: 'hicann-ops-blas'
+  },
+  {
+    id: 'w-semantic-consistency',
+    date: '2026 · 05',
+    tag: { zh: '语义一致性科研', en: 'Semantic Consistency' },
+    title: {
+      zh: '隐式语义依赖：触发-动作规则系统（RuleFlow → TapSync → ASCP）的演化与守护',
+      en: 'Hidden Semantic Dependencies: From RuleFlow Discovery to TapSync & ASCP Adaptive Consistency'
+    },
+    summary: {
+      zh: '从 CSCWD 录用工作出发，讨论规则 A 隐式扰动规则 B 的静态图建模、亚 10ms 拓扑执行守护以及动态环境下的自适应一致性保持。',
+      en: 'Tracing the CSCWD research arc from static hidden-dependency discovery in TAP rules to sub-10ms runtime enforcement and adaptive consistency boundaries.'
+    },
+    relatedRepo: 'ascp'
+  }
+];
+
+export const ARCHIVE_STATS = (() => {
+  const pub = ENTRIES.filter(e => e.visibility === 'public');
+  const priv = ENTRIES.filter(e => e.visibility === 'private');
+  const res = ENTRIES.filter(e => e.visibility === 'research');
+  const ext = ENTRIES.filter(e => e.owner !== 'wblxr408' && e.visibility === 'public');
+  const totalStars = pub.reduce((s, e) => s + (e.stars || 0), 0);
+  const totalCommits = ENTRIES.reduce((s, e) => s + (e.commits || 0), 0);
+  return {
+    totalEntries: ENTRIES.length,        // 59
+    totalGitHubRepos: pub.length + priv.length, // 54
+    publicRepos: pub.length,             // 47
+    ownPublicRepos: pub.length - ext.length, // 40
+    externalPublicRepos: ext.length,     // 7
+    privateRepos: priv.length,           // 7
+    researchTracks: res.length,          // 5
+    agnesRepos: ENTRIES.filter(e => e.domain === 'agnes').length, // 19
+    totalStars,
+    totalCommits
+  };
+})();

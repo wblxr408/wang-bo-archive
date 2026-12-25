@@ -1,2775 +1,818 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wang Bo Archive</title>
-<meta name="description" content="Building Knowledge Systems — Exploring AI Systems, Knowledge Discovery, and Complex Architectures.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-<link href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" rel="stylesheet">
-<link href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" rel="stylesheet">
-<script id="mermaidScript" defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<style>
-/* ============================================================
-   Wang Bo Archive — Swiss International × Computational Aesthetic
-   Features: i18n ZH/EN, Dark/Light, Detail Modals, Research Atlas
-   ============================================================ */
-
-/* ---- Theme Variables ---- */
-:root,
-[data-theme="light"] {
-  --bg:            #FAFAF8;
-  --bg-alt:        #F2F2EE;
-  --bg-modal:      #FFFFFF;
-  --text:          #111111;
-  --text-dim:      #555555;
-  --text-faint:    #888888;
-  --accent:        #0047FF;
-  --accent-dim:    #0033B3;
-  --accent-ghost:  rgba(0,71,255,0.04);
-  --hairline:      #E0E0DC;
-  --hairline-light:#EBEBE6;
-  --hairline-dark: #CCCCC8;
-  --white:         #FFFFFF;
-  --shadow-sm:     0 1px 3px rgba(0,0,0,0.04);
-  --shadow-md:     0 4px 24px rgba(0,0,0,0.06);
-  --shadow-lg:     0 8px 48px rgba(0,0,0,0.08);
-  --overlay:       rgba(0,0,0,0.35);
-  --nav-bg:        rgba(250,250,248,0.88);
-  --hero-grid-op:  0.30;
-  --mf-font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
-  --mf-font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
-}
-
-[data-theme="dark"] {
-  --bg:            #0D0D0D;
-  --bg-alt:        #141414;
-  --bg-modal:      #1A1A1A;
-  --text:          #E8E8E8;
-  --text-dim:      #999999;
-  --text-faint:    #666666;
-  --accent:        #3B82F6;
-  --accent-dim:    #60A5FA;
-  --accent-ghost:  rgba(59,130,246,0.08);
-  --hairline:      #2A2A2A;
-  --hairline-light:#222222;
-  --hairline-dark: #333333;
-  --white:         #1A1A1A;
-  --shadow-sm:     0 1px 3px rgba(0,0,0,0.20);
-  --shadow-md:     0 4px 24px rgba(0,0,0,0.30);
-  --shadow-lg:     0 8px 48px rgba(0,0,0,0.40);
-  --overlay:       rgba(0,0,0,0.65);
-  --nav-bg:        rgba(13,13,13,0.88);
-  --hero-grid-op:  0.12;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-body {
-  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  letter-spacing: -0.011em;
-  overflow-x: hidden;
-  transition: background 0.35s, color 0.35s;
-}
-
-/* ---- Typography ---- */
-h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; }
-a { color: inherit; text-decoration: none; }
-
-/* ---- Progress Bar ---- */
-#progress {
-  position: fixed; top: 0; left: 0; height: 2px;
-  background: var(--accent); z-index: 1000;
-  transition: width 0.15s linear; width: 0%;
-  will-change: width;
-}
-
-/* ---- Navigation ---- */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; height: 4rem;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 4rem; z-index: 100;
-  background: var(--nav-bg);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--hairline);
-  transition: border-color 0.4s, background 0.35s;
-}
-nav.at-top { border-bottom-color: transparent; }
-nav .nav-left { display: flex; align-items: center; gap: 1.5rem; }
-nav .logo {
-  font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em;
-  text-transform: uppercase; color: var(--text);
-  display: flex; align-items: center; gap: 0.5rem;
-  text-decoration: none; line-height: 1;
-}
-nav .logo .logo-img {
-  height: 1.35rem; width: auto; display: block; flex-shrink: 0;
-}
-nav .logo .logo-text { display: flex; align-items: center; white-space: nowrap; }
-nav .logo .logo-text span { color: var(--accent); }
-nav .links { display: flex; gap: 2rem; list-style: none; }
-nav .links a {
-  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--text-dim); position: relative;
-  transition: color 0.25s;
-}
-nav .links a::after {
-  content: ''; position: absolute; bottom: -4px; left: 0;
-  width: 0; height: 1.5px; background: var(--accent);
-  transition: width 0.3s cubic-bezier(0.22,0.61,0.36,1);
-}
-nav .links a:hover, nav .links a.active { color: var(--text); }
-nav .links a:hover::after, nav .links a.active::after { width: 100%; }
-nav .nav-utils { display: flex; align-items: center; gap: 0.75rem; }
-nav .nav-utils button {
-  background: none; border: 1px solid var(--hairline); color: var(--text-dim);
-  padding: 0.35rem 0.65rem; border-radius: 4px; cursor: pointer;
-  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.05em;
-  font-family: inherit; transition: all 0.25s;
-}
-nav .nav-utils button:hover { border-color: var(--accent); color: var(--accent); }
-nav .nav-utils button.active-btn { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-/* ---- View Modes ---- */
-#mainframe-app {
-  display: none;
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: #fff;
-  color: #000;
-  font-family: var(--mf-font-body);
-}
-body.mode-mainframe {
-  overflow: hidden;
-  background: #fff;
-}
-body.mode-mainframe > *:not(#mainframe-app) {
-  display: none !important;
-}
-body.mode-mainframe #mainframe-app {
-  display: block;
-}
-
-#mainframe-app, #mainframe-app * {
-  box-sizing: border-box;
-}
-#mainframe-app a {
-  color: inherit;
-  text-decoration: none;
-}
-#mainframe-app button {
-  font: inherit;
-}
-#mainframe-app .mf-video {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 70% center;
-}
-#mainframe-app .mf-overlay-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.12));
-  pointer-events: none;
-}
-#mainframe-app .mf-nav {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 20px;
-  pointer-events: none;
-}
-#mainframe-app .mf-nav > * {
-  pointer-events: auto;
-}
-#mainframe-app .mf-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #000;
-  font-family: var(--mf-font-heading);
-  letter-spacing: -0.02em;
-}
-#mainframe-app .mf-brand-name {
-  font-size: clamp(21px, 2vw, 26px);
-  line-height: 1;
-  white-space: nowrap;
-}
-#mainframe-app .mf-brand-mark {
-  font-size: clamp(25px, 2.4vw, 30px);
-  line-height: 1;
-  user-select: none;
-  transform: translateY(1px);
-}
-#mainframe-app .mf-nav-links {
-  display: none;
-  align-items: center;
-  gap: 0;
-  color: #000;
-  font-family: var(--mf-font-body);
-  font-size: 23px;
-  line-height: 1;
-}
-#mainframe-app .mf-nav-links a {
-  transition: opacity 0.2s ease;
-}
-#mainframe-app .mf-nav-links a:hover,
-#mainframe-app .mf-cta:hover,
-#mainframe-app .mf-switch:hover {
-  opacity: 0.6;
-}
-#mainframe-app .mf-nav-cta {
-  display: none;
-  align-items: center;
-  gap: 18px;
-}
-#mainframe-app .mf-cta {
-  font-family: var(--mf-font-body);
-  font-size: 23px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  transition: opacity 0.2s ease;
-}
-#mainframe-app .mf-switch {
-  border: 1px solid rgba(0,0,0,0.12);
-  background: rgba(255,255,255,0.72);
-  color: #000;
-  border-radius: 999px;
-  padding: 0.55rem 0.85rem;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-#mainframe-app .mf-menu-toggle {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 5px;
-  width: 42px;
-  padding: 8px 6px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-#mainframe-app .mf-menu-toggle span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: #000;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  transform-origin: center;
-}
-#mainframe-app .mf-nav.is-menu-open .mf-menu-toggle span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-#mainframe-app .mf-nav.is-menu-open .mf-menu-toggle span:nth-child(2) {
-  opacity: 0;
-}
-#mainframe-app .mf-nav.is-menu-open .mf-menu-toggle span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-#mainframe-app .mf-menu {
-  position: fixed;
-  inset: 0;
-  z-index: 9;
-  background: rgba(255,255,255,0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 32px;
-  padding: 0 32px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-#mainframe-app .mf-menu.is-open {
-  opacity: 1;
-  pointer-events: auto;
-}
-#mainframe-app .mf-menu a,
-#mainframe-app .mf-menu button {
-  font-family: var(--mf-font-body);
-  color: #000;
-}
-#mainframe-app .mf-menu a {
-  font-size: clamp(28px, 6vw, 32px);
-  font-weight: 500;
-  line-height: 1;
-}
-#mainframe-app .mf-menu .mf-menu-cta {
-  font-size: 22px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  text-align: left;
-}
-#mainframe-app .mf-hero {
-  position: relative;
-  z-index: 2;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 20px 48px;
-  overflow: hidden;
-}
-#mainframe-app .mf-content {
-  position: relative;
-  z-index: 2;
-  max-width: 36rem;
-}
-#mainframe-app .mf-intro {
-  pointer-events: none;
-  user-select: none;
-  margin-bottom: 20px;
-  font-size: clamp(18px, 4vw, 26px);
-  line-height: 1.3;
-  font-weight: 400;
-  color: #000;
-  filter: blur(4px);
-  white-space: pre-line;
-}
-#mainframe-app .mf-typewriter {
-  margin: 0 0 20px;
-  min-height: 54px;
-  font-size: clamp(18px, 4vw, 26px);
-  line-height: 1.35;
-  font-weight: 400;
-  color: #000;
-}
-#mainframe-app .mf-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.1em;
-  margin-left: 2px;
-  background: #000;
-  vertical-align: middle;
-  animation: blink 1s step-end infinite;
-}
-#mainframe-app .mf-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 0;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-#mainframe-app .mf-actions.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-#mainframe-app .mf-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #fff;
-  color: #000;
-  border: 1px solid rgba(0,0,0,0.1);
-  border-radius: 999px;
-  font-size: 13px;
-  line-height: 1;
-  padding: 0.3em 1em;
-  margin: 0 0.2em 0.4em;
-  white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-#mainframe-app .mf-pill:hover {
-  background: #000;
-  color: #fff;
-}
-#mainframe-app .mf-pill-outline {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255,255,255,0.95);
-}
-#mainframe-app .mf-pill-outline:hover {
-  background: #fff;
-  color: #000;
-}
-#mainframe-app .mf-pill .mf-copy {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 auto;
-}
-#mainframe-app .mf-pill .mf-email {
-  text-decoration: underline;
-  text-underline-offset: 1px;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-@media (min-width: 768px) {
-  #mainframe-app .mf-nav {
-    padding: 20px 32px;
-  }
-  #mainframe-app .mf-nav-links {
-    display: flex;
-  }
-  #mainframe-app .mf-nav-cta {
-    display: flex;
-  }
-  #mainframe-app .mf-menu-toggle {
-    display: none;
-  }
-  #mainframe-app .mf-menu {
-    display: none;
-  }
-  #mainframe-app .mf-hero {
-    justify-content: center;
-    padding: 0 40px;
-  }
-}
-
-@media (max-width: 767px) {
-  #mainframe-app .mf-nav-links,
-  #mainframe-app .mf-nav-cta {
-    display: none;
-  }
-}
-
-/* ---- Section ---- */
-section {
-  padding: 7rem 4rem; max-width: min(90rem, 100%); margin: 0 auto;
-}
-section > :not(.sec-watermark) { position: relative; z-index: 1; }
-section.full-bleed { max-width: 100%; padding-left: 0; padding-right: 0; }
-.section-label {
-  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
-  opacity: 1; transform: translateY(0);
-  transition: opacity 0.7s cubic-bezier(0.22,0.61,0.36,1), transform 0.7s cubic-bezier(0.22,0.61,0.36,1);
-}
-html.reveal-ready .section-label { opacity: 0; transform: translateY(12px); }
-.section-label.visible { opacity: 1; transform: translateY(0); }
-
-/* ---- Section Watermark ---- */
-section { position: relative; }
-section .sec-watermark {
-  position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
-}
-section .sec-watermark img {
-  width: auto; height: auto;
-  max-width: 60%; max-height: 60%;
-  opacity: 0.08;
-  filter: grayscale(1);
-  transition: opacity 0.35s, filter 0.35s;
-  object-fit: contain;
-  will-change: opacity;
-}
-[data-theme="dark"] section .sec-watermark img {
-  opacity: 0.11;
-  filter: grayscale(1) invert(1) brightness(2.2);
-}
-section.full-bleed .sec-watermark { padding: 0; }
-
-/* ---- Hero ---- */
-/* ---- Hero ---- */
-#hero {
-  min-height: 100vh; display: flex; align-items: center;
-  padding-top: 4rem; position: relative; overflow: hidden;
-}
-#hero .grid-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  opacity: var(--hero-grid-op);
-  background-image:
-    linear-gradient(var(--hairline) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 28% 50%, black 28%, transparent 68%);
-  mask-image: radial-gradient(ellipse 60% 55% at 28% 50%, black 28%, transparent 68%);
-}
-#hero .hero-inner {
-  position: relative; z-index: 1;
-  max-width: min(90rem, 100%); margin: 0 auto; padding: 0 4rem;
-  width: 100%;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(2rem, 6vw, 6rem); align-items: center;
-}
-#hero .hero-main { max-width: 42rem; padding-left: 2rem; }
-#hero .hero-tag {
-  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
-  opacity: 0; transform: translateY(20px);
-  animation: fadeUp 0.9s 0.15s cubic-bezier(0.22,0.61,0.36,1) forwards;
-}
-#hero h1 {
-  font-size: clamp(3.2rem, 8.5vw, 7.5rem); font-weight: 900;
-  line-height: 0.90; letter-spacing: -0.03em; color: var(--text);
-  margin-bottom: 1.5rem;
-  opacity: 0; transform: translateY(30px);
-  animation: fadeUp 1s 0.3s cubic-bezier(0.22,0.61,0.36,1) forwards;
-}
-#hero h1 .line { display: block; }
-#hero h1 .line.accent { color: var(--accent); }
-#hero .hero-sub {
-  font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 400;
-  color: var(--text-dim); max-width: 34rem; line-height: 1.55;
-  letter-spacing: -0.008em; margin-bottom: 1.8rem;
-  opacity: 0; transform: translateY(20px);
-  animation: fadeUp 0.9s 0.55s cubic-bezier(0.22,0.61,0.36,1) forwards;
-}
-#hero .hero-meta {
-  display: flex; gap: 1.5rem; flex-wrap: wrap;
-  opacity: 0; transform: translateY(20px);
-  animation: fadeUp 0.9s 0.7s cubic-bezier(0.22,0.61,0.36,1) forwards;
-}
-#hero .hero-meta span {
-  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-faint);
-}
-#hero .hero-meta span:not(:last-child)::after {
-  content: '\00B7'; margin-left: 1rem; color: var(--hairline);
-}
-/* Hero right: sketch portrait + quick project links */
-#hero .hero-visual {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 1.8rem;
-  max-width: 340px; flex-shrink: 0;
-  opacity: 0; transform: translateX(20px);
-  animation: fadeInRight 1s 0.8s cubic-bezier(0.22,0.61,0.36,1) forwards;
-}
-#hero .hero-portrait {
-  width: 100%; max-width: 340px;
-}
-#hero .portrait-frame {
-  position: relative;
-  border: 1px solid var(--hairline);
-  padding: 0.5rem;
-  background: var(--bg);
-  transition: border-color 0.35s, background 0.35s;
-}
-#hero .portrait-frame::after {
-  content: '';
-  position: absolute; inset: 0.5rem;
-  border: 1px solid var(--hairline);
-  pointer-events: none;
-  transition: border-color 0.35s;
-}
-#hero .portrait-img {
-  display: block; width: 100%; height: auto;
-  filter: grayscale(0.15) contrast(1.04);
-  transition: filter 0.35s;
-}
-[data-theme="dark"] #hero .portrait-img {
-  filter: grayscale(0.25) contrast(1.06) brightness(0.92);
-}
-#hero .portrait-cap {
-  margin-top: 0.75rem;
-  font-size: 0.6875rem; font-weight: 500;
-  letter-spacing: 0.06em; color: var(--text-faint);
-  text-align: center;
-}
-#hero .hero-quick-links {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 0.4rem;
-  max-width: 340px;
-}
-#hero .hql-label {
-  font-size: 0.625rem; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-faint);
-  margin-right: 0.5rem;
-}
-#hero .hql-item {
-  font-size: 0.75rem; font-weight: 500; color: var(--text-dim);
-  cursor: pointer; transition: color 0.25s;
-}
-#hero .hql-item:hover { color: var(--accent); }
-#hero .hql-sep {
-  font-size: 0.6875rem; color: var(--hairline-dark);
-  user-select: none;
-}
-
-#hero .scroll-hint {
-  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  opacity: 0;
-  animation: fadeUp 0.9s 1.1s cubic-bezier(0.22,0.61,0.36,1) forwards;
-}
-#hero .scroll-hint span {
-  font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint);
-}
-#hero .scroll-hint .s-arrow {
-  width: 10px; height: 22px;
-  animation: arrowBounce 2s ease-in-out infinite;
-}
-#hero .scroll-hint .s-arrow svg {
-  display: block; width: 100%; height: 100%;
-  stroke: var(--text-faint); fill: none;
-}
-
-@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeInRight { to { opacity: 1; transform: translateX(0); } }
-@keyframes arrowBounce {
-  0%, 100% { opacity: 0.25; transform: translateY(0); }
-  50% { opacity: 0.7; transform: translateY(8px); }
-}
-
-/* ---- About ---- */
-#about .about-grid {
-  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; position: relative;
-}
-#about .about-grid::before {
-  content: ''; position: absolute; top: 0; bottom: 0; left: 33.333%;
-  width: 1px; background: var(--hairline);
-}
-#about .about-grid::after {
-  content: ''; position: absolute; top: 0; bottom: 0; right: 33.333%;
-  width: 1px; background: var(--hairline);
-}
-#about .about-col { position: relative; z-index: 1; }
-#about .about-col h3 {
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.13em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem; border-bottom: 1px solid var(--hairline);
-}
-#about .about-col .big-text {
-  font-size: 1.25rem; font-weight: 500; line-height: 1.45;
-  letter-spacing: -0.012em; color: var(--text); margin-bottom: 1.5rem;
-}
-#about .about-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
-#about .about-col ul li {
-  font-size: 0.9rem; color: var(--text-dim); line-height: 1.5;
-  padding-left: 1rem; border-left: 1.5px solid var(--hairline);
-  transition: border-color 0.3s, color 0.3s;
-}
-#about .about-col ul li:hover { border-left-color: var(--accent); color: var(--text); }
-#about .phrase {
-  grid-column: 1 / -1; margin-top: 5rem; padding-top: 3rem;
-  border-top: 1px solid var(--hairline);
-  font-size: clamp(1.2rem, 2.3vw, 1.8rem); font-weight: 500;
-  line-height: 1.4; letter-spacing: -0.015em; color: var(--text);
-  text-align: center; max-width: 42rem; margin-left: auto; margin-right: auto;
-}
-#about .phrase::before { content: '\201C '; color: var(--accent); }
-#about .phrase::after { content: ' \201D'; color: var(--accent); }
-
-/* ---- Keywords ---- */
-#keywords { padding-top: 2rem; padding-bottom: 6rem; }
-#keywords .kw-cloud {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; justify-content: center;
-  max-width: 48rem; margin: 0 auto;
-}
-#keywords .kw-cloud .kw {
-  font-size: 0.8125rem; font-weight: 500; color: var(--text-dim);
-  letter-spacing: 0.02em; padding: 0.3rem 0; cursor: pointer;
-  position: relative; transition: color 0.25s; background: none; border: none;
-  font-family: inherit;
-}
-#keywords .kw-cloud .kw::after {
-  content: ''; position: absolute; bottom: 0; left: 0;
-  width: 100%; height: 1px; background: var(--hairline);
-  transition: background 0.25s, height 0.25s;
-}
-#keywords .kw-cloud .kw:hover { color: var(--accent); }
-#keywords .kw-cloud .kw:hover::after { background: var(--accent); height: 2px; }
-
-/* ---- Projects ---- */
-#projects .project-row {
-  display: grid; grid-template-columns: 1fr 3fr 1fr; align-items: baseline;
-  padding: 2rem 0; border-bottom: 1px solid var(--hairline);
-  transition: background 0.3s; cursor: pointer;
-}
-#projects .project-row:first-of-type { border-top: 1px solid var(--hairline); }
-#projects .project-row:hover { background: var(--accent-ghost); }
-#projects .project-row .p-year {
-  font-size: 0.75rem; font-weight: 500; color: var(--text-faint);
-  letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
-}
-#projects .project-row .p-name {
-  font-size: clamp(1.8rem, 4vw, 3.5rem); font-weight: 800;
-  letter-spacing: -0.025em; line-height: 1; color: var(--text);
-  transition: color 0.3s;
-}
-#projects .project-row:hover .p-name { color: var(--accent); }
-#projects .project-row .p-tagline {
-  font-size: 0.8125rem; color: var(--text-dim); font-weight: 400;
-  letter-spacing: 0.01em; margin-top: 0.3rem;
-}
-#projects .project-row .p-domain {
-  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--accent); text-align: right;
-}
-#projects .project-themes {
-  display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem;
-  border-top: 1px solid var(--hairline);
-}
-#projects .theme-group h4 {
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.8rem;
-}
-#projects .theme-group .t-item {
-  font-size: 0.9rem; color: var(--text-dim); padding: 0.25rem 0;
-  transition: color 0.25s; cursor: pointer;
-}
-#projects .theme-group .t-item:hover { color: var(--accent); }
-
-/* ---- Atlas ---- */
-#atlas { padding-top: 3rem; padding-bottom: 7rem; }
-#atlas .atlas-container { width: 100%; height: 540px; margin: 2rem 0; }
-#atlas svg { width: 100%; height: 100%; }
-#atlas .atlas-node { cursor: pointer; }
-#atlas .atlas-node circle {
-  transition: stroke 0.3s, stroke-width 0.3s, r 0.35s cubic-bezier(0.22,0.61,0.36,1);
-}
-#atlas .atlas-node:hover circle { stroke: #3B82F6 !important; stroke-width: 2.5; }
-[data-theme="light"] #atlas .atlas-node:hover circle { stroke: #0047FF !important; }
-#atlas .atlas-node text {
-  font-family: 'Inter', 'Noto Sans SC', sans-serif;
-  font-size: 13px; font-weight: 600; fill: #111;
-  letter-spacing: 0.01em; transition: fill 0.3s;
-}
-[data-theme="dark"] #atlas .atlas-node text { fill: #E8E8E8; }
-[data-theme="dark"] #atlas .atlas-node:hover text { fill: #3B82F6; }
-[data-theme="light"] #atlas .atlas-node:hover text { fill: #0047FF; }
-#atlas .atlas-edge { stroke: #E0E0DC; stroke-width: 1; transition: stroke 0.4s, stroke-width 0.4s; }
-[data-theme="dark"] #atlas .atlas-edge { stroke: #2A2A2A; }
-#atlas .atlas-edge.highlight { stroke: #0047FF; stroke-width: 1.8; }
-[data-theme="dark"] #atlas .atlas-edge.highlight { stroke: #3B82F6; }
-#atlas .atlas-label { font-size: 11px; fill: #999; letter-spacing: 0.04em; }
-[data-theme="dark"] #atlas .atlas-label { fill: #666; }
-
-/* ---- Writing ---- */
-#writing .essay-list {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-  border-top: 1px solid var(--hairline);
-}
-#writing .essay-item {
-  padding: 2rem; border-bottom: 1px solid var(--hairline);
-  transition: background 0.3s; display: block;
-}
-#writing .essay-item:nth-child(odd) { border-right: 1px solid var(--hairline); }
-#writing .essay-item:hover { background: var(--accent-ghost); }
-#writing .essay-item .e-tag {
-  font-size: 0.625rem; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem;
-}
-#writing .essay-item .e-title {
-  font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em;
-  line-height: 1.3; margin-bottom: 0.3rem;
-}
-#writing .essay-item .e-date { font-size: 0.75rem; color: var(--text-faint); }
-
-/* ---- Footer ---- */
-footer {
-  padding: 3rem 4rem 5rem; max-width: min(90rem, 100%); margin: 0 auto;
-  text-align: center; border-top: 1px solid var(--hairline);
-}
-footer .ft-name { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.5rem; }
-footer .ft-name span { color: var(--accent); }
-footer .ft-links { display: flex; gap: 2rem; justify-content: center; list-style: none; margin-top: 1rem; }
-footer .ft-links a { font-size: 0.75rem; color: var(--text-faint); letter-spacing: 0.04em; transition: color 0.25s; }
-footer .ft-links a:hover { color: var(--accent); }
-footer .ft-copy { font-size: 0.6875rem; color: var(--text-faint); margin-top: 1.5rem; letter-spacing: 0.04em; }
-
-/* ---- Modal / Detail Page ---- */
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 200;
-  background: var(--overlay);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.35s cubic-bezier(0.22,0.61,0.36,1);
-  padding: 2rem;
-}
-.modal-overlay.open { opacity: 1; pointer-events: auto; }
-.modal-overlay.closing { opacity: 0; pointer-events: none; }
-.modal {
-  background: var(--bg-modal); max-width: 48rem; width: 100%; max-height: 85vh;
-  overflow-y: auto; padding: 3rem 3rem; position: relative;
-  border: 1px solid var(--hairline);
-  transform: translateY(24px); opacity: 0;
-  transition: transform 0.4s cubic-bezier(0.22,0.61,0.36,1), opacity 0.4s cubic-bezier(0.22,0.61,0.36,1);
-  box-shadow: var(--shadow-lg);
-}
-.modal-overlay.open .modal { transform: translateY(0); opacity: 1; }
-.modal-overlay.closing .modal { transform: translateY(24px); opacity: 0; }
-.modal .modal-close {
-  position: sticky; top: 0; float: right; z-index: 1;
-  width: 2rem; height: 2rem; display: flex; align-items: center;
-  justify-content: center; border: 1px solid var(--hairline);
-  background: var(--bg-modal); cursor: pointer; font-size: 1rem;
-  color: var(--text-faint); transition: all 0.25s;
-}
-.modal .modal-close:hover { border-color: var(--accent); color: var(--accent); }
-.modal .modal-tag {
-  font-size: 0.625rem; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
-}
-.modal .modal-title {
-  font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800;
-  letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem;
-}
-.modal .modal-subtitle {
-  font-size: 1rem; color: var(--text-dim); margin-bottom: 2rem;
-}
-.modal .modal-section { margin-bottom: 2rem; }
-.modal .modal-section h4 {
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
-  padding-bottom: 0.4rem; border-bottom: 1px solid var(--hairline);
-}
-.modal .modal-section p { font-size: 0.9375rem; color: var(--text-dim); line-height: 1.65; margin-bottom: 0.75rem; }
-.modal .modal-highlights { margin-top: 0.5rem; }
-.modal .modal-highlights .hl-point {
-  margin-bottom: 1.2rem; padding-left: 1rem;
-  border-left: 2px solid var(--hairline);
-  transition: border-color 0.3s;
-}
-.modal .modal-highlights .hl-point:hover { border-left-color: var(--accent); }
-.modal .modal-highlights .hl-point-header {
-  display: block; margin-bottom: 0.35rem;
-  font-size: 0.8125rem; font-weight: 700; color: var(--text);
-  letter-spacing: 0.01em;
-}
-.modal .modal-highlights .hl-point-body {
-  font-size: 0.875rem; color: var(--text-dim); line-height: 1.65;
-}
-.modal .modal-highlights .hl-code {
-  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-  font-size: 0.8rem; font-weight: 600; color: var(--accent);
-  background: var(--accent-ghost); padding: 0.1rem 0.35rem;
-  border-radius: 3px;
-}
-.modal .modal-github-link {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  margin-bottom: 2rem; padding: 0.4rem 0.8rem;
-  border: 1px solid var(--hairline); font-size: 0.75rem;
-  font-weight: 500; color: var(--text-dim); text-decoration: none;
-  transition: all 0.25s;
-}
-.modal .modal-github-link:hover { border-color: var(--accent); color: var(--accent); }
-.modal .modal-github-link svg { width: 14px; height: 14px; }
-.modal .modal-section .tech-tags {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
-}
-.modal .modal-section .tech-tags span {
-  font-size: 0.75rem; padding: 0.25rem 0.6rem;
-  border: 1px solid var(--hairline); color: var(--text-dim);
-  font-weight: 500; transition: all 0.25s;
-}
-.modal .modal-section .tech-tags span:hover { border-color: var(--accent); color: var(--accent); }
-.modal .mermaid-container {
-  margin: 1.5rem 0; padding: 1rem 0.5rem;
-  border: 1px solid var(--hairline); background: var(--bg-alt);
-  overflow-x: auto; overflow-y: visible;
-  display: flex; justify-content: center;
-  transition: background 0.35s, border-color 0.35s;
-}
-.modal .mermaid-container .mermaid {
-  display: flex; justify-content: center;
-  width: 100%; min-width: max-content;
-}
-.modal .mermaid-container .mermaid svg {
-  max-width: 100%; height: auto;
-}
-
-/* ---- Reveal ---- */
-.reveal {
-  opacity: 1; transform: translateY(0);
-  transition: opacity 0.8s cubic-bezier(0.22,0.61,0.36,1), transform 0.8s cubic-bezier(0.22,0.61,0.36,1);
-}
-html.reveal-ready .reveal { opacity: 0; transform: translateY(24px); }
-html.reveal-ready .reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.05s; }
-.reveal-delay-2 { transition-delay: 0.10s; }
-.reveal-delay-3 { transition-delay: 0.15s; }
-.reveal-delay-4 { transition-delay: 0.20s; }
-.reveal-delay-5 { transition-delay: 0.25s; }
-
-/* ---- Body scroll lock ---- */
-body.modal-open { overflow: hidden; }
-
-/* ---- Responsive ---- */
-@media (max-width: 960px) {
-  nav { padding: 0 1.5rem; }
-  nav .links { gap: 1rem; }
-  section { padding-left: 1.5rem; padding-right: 1.5rem; }
-  #hero .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding: 0 1.5rem; }
-  #hero .hero-main { padding-left: 0; }
-  #hero .hero-visual .v-block { max-width: 100%; }
-  #about .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  #about .about-grid::before, #about .about-grid::after { display: none; }
-  #projects .project-row { grid-template-columns: 1fr; gap: 0.3rem; }
-  #projects .project-row .p-domain { text-align: left; }
-  #projects .project-themes { flex-direction: column; gap: 2rem; }
-  #writing .essay-list { grid-template-columns: 1fr; }
-  #writing .essay-item:nth-child(odd) { border-right: none; }
-  #atlas .atlas-container { height: 360px; }
-  .modal { padding: 2rem 1.5rem; max-width: 95vw; }
-}
-
-@media (max-width: 520px) {
-  :root { font-size: 15px; }
-  #hero .hero-inner { grid-template-columns: 1fr; padding: 0 1rem; }
-  #hero .hero-main { padding-left: 0; }
-  nav { padding: 0 1rem; }
-  nav .links { gap: 0.6rem; }
-  nav .links a { font-size: 0.68rem; letter-spacing: 0.03em; }
-  nav .nav-utils { gap: 0.4rem; }
-  nav .nav-utils button { padding: 0.3rem 0.5rem; font-size: 0.625rem; }
-  #hero h1 { font-size: clamp(2.2rem, 10vw, 3.5rem); }
-  #hero .hero-meta { flex-wrap: wrap; gap: 0.5rem; }
-  #hero .hero-visual { max-width: 280px; margin: 0 auto; }
-  #hero .hero-portrait { max-width: 260px; }
-  #keywords .kw-cloud { gap: 0.35rem 0.7rem; }
-  #keywords .kw-cloud .kw { font-size: 0.72rem; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WANG BO. — Personal Archive &amp; Systems Portfolio</title>
+  <meta name="description" content="Wang Bo (wblxr408) — Building Knowledge Systems, Autonomous Agent Runtimes, Huawei Ascend CANN Operators & 54 Contributed GitHub Repositories." />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles/cindy.css" />
 </head>
 <body>
+  <!-- TOP 3PX RED-WARM SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-<div id="mainframe-app" aria-hidden="true">
-  <video
-    id="mainframeVideo"
-    class="mf-video"
-    muted
-    playsinline
-    preload="auto"
-    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260530_042513_df96a13b-6155-4f6e-8b93-c9dee66fba08.mp4"
-  ></video>
-  <div class="mf-overlay-scrim"></div>
+  <!-- DUAL CONTINUOUS INFINITE VERTICAL SCROLLING SIDE RAILS -->
+  <aside class="side-rail left" aria-hidden="true">
+    <div class="side-rail-track">
+      <div class="side-rail-group">
+        <span>WANG BO ARCHIVE</span><em>◆</em>
+        <span>AGENTMONITOR EDR</span><em>◆</em>
+        <span>SKILL-LAB V11</span><em>◆</em>
+        <span>AWR RUST + WINFSP</span><em>◆</em>
+        <span>LANGGRAPH ADRS</span><em>◆</em>
+        <span>CONTEXTRAIL MCP</span><em>◆</em>
+        <span>HUAWEI ASCEND 950PR</span><em>◆</em>
+      </div>
+      <div class="side-rail-group">
+        <span>WANG BO ARCHIVE</span><em>◆</em>
+        <span>AGENTMONITOR EDR</span><em>◆</em>
+        <span>SKILL-LAB V11</span><em>◆</em>
+        <span>AWR RUST + WINFSP</span><em>◆</em>
+        <span>LANGGRAPH ADRS</span><em>◆</em>
+        <span>CONTEXTRAIL MCP</span><em>◆</em>
+        <span>HUAWEI ASCEND 950PR</span><em>◆</em>
+      </div>
+    </div>
+  </aside>
 
-  <nav class="mf-nav" aria-label="Mainframe navigation">
-    <a href="#" class="mf-brand" data-mf-switch>
-      <span class="mf-brand-name">Mainframe<span class="mf-reg">®</span></span>
-      <span class="mf-brand-mark">✳︎</span>
-    </a>
-    <div class="mf-nav-links" aria-label="Mainframe links">
-      <a href="#">Labs</a><span>, </span>
-      <a href="#">Studio</a><span>, </span>
-      <a href="#">Openings</a><span>, </span>
-      <a href="#">Shop</a>
+  <aside class="side-rail right" aria-hidden="true">
+    <div class="side-rail-track">
+      <div class="side-rail-group">
+        <span>SOUTHEAST UNIVERSITY</span><em>◆</em>
+        <span>56 VERIFIED REPOS</span><em>◆</em>
+        <span>19 AGNES PLUGINS</span><em>◆</em>
+        <span>KNOWLEDGE DISCOVERY</span><em>◆</em>
+        <span>SEMANTIC CONSISTENCY</span><em>◆</em>
+        <span>CONSIDER IT BUILT</span><em>◆</em>
+      </div>
+      <div class="side-rail-group">
+        <span>SOUTHEAST UNIVERSITY</span><em>◆</em>
+        <span>56 VERIFIED REPOS</span><em>◆</em>
+        <span>19 AGNES PLUGINS</span><em>◆</em>
+        <span>KNOWLEDGE DISCOVERY</span><em>◆</em>
+        <span>SEMANTIC CONSISTENCY</span><em>◆</em>
+        <span>CONSIDER IT BUILT</span><em>◆</em>
+      </div>
     </div>
-    <div class="mf-nav-cta">
-      <a class="mf-cta" href="mailto:hello@mainframe.co">Get in touch</a>
-      <button class="mf-switch" type="button" data-mode-toggle>Archive</button>
+  </aside>
+
+  <!-- FIXED TOP NAVIGATION (.nav-overlay -> .nav-solid + auto-hide) -->
+  <nav class="nav-overlay" id="topNav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#heroPin" class="nav-brand">
+        <span>WANG BO</span><span class="nav-brand-cursor" aria-hidden="true"></span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#flagship">代表工程</a></li>
+          <li><a href="#agents">Agent 架构</a></li>
+          <li><a href="#systems">系统与算子</a></li>
+          <li><a href="#repos">全量 61 仓</a></li>
+          <li><a href="#research">科研主线</a></li>
+          <li><a href="#timeline">演化历程</a></li>
+          <li><a href="#writing">手记与问答</a></li>
+        </ul>
+
+        <div class="nav-tools">
+          <button type="button" class="nav-cmd-btn" data-open-palette title="Command Search (⌘K / /)">⌘K</button>
+          <button type="button" class="locale-trigger" id="localeTrigger" aria-label="Switch Language">
+            <span id="localeLabel">中文</span> ▾
+          </button>
+          <div class="locale-rail" id="localeRail" role="menu">
+            <button type="button" data-set-lang="zh" class="active">简体中文</button>
+            <button type="button" data-set-lang="en">English</button>
+          </div>
+          <button type="button" class="nav-cta" id="navCtaBtn">检索 56 仓库</button>
+        </div>
+      </div>
     </div>
-    <button class="mf-menu-toggle" type="button" aria-label="Open menu" data-mf-menu-toggle>
-      <span></span><span></span><span></span>
-    </button>
   </nav>
 
-  <div class="mf-menu" data-mf-menu>
-    <a href="#">Labs</a>
-    <a href="#">Studio</a>
-    <a href="#">Openings</a>
-    <a href="#">Shop</a>
-    <a href="mailto:hello@mainframe.co">Get in touch</a>
-    <button class="mf-menu-cta" type="button" data-mode-toggle>Back to Archive</button>
+  <!-- ========================================================================
+       HERO PIN STAGE (100svh + 96vh sticky hold) + 4-LAYER RIBBON PORTAL SPLIT
+       ======================================================================== -->
+  <div class="hero-pin" id="heroPin">
+    <section class="hero" id="heroStage" aria-label="Wang Bo Archive Hero">
+      <div class="hero-watermark" aria-hidden="true">WANG BO</div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-edge-fx" aria-hidden="true"></div>
+
+      <!-- RIGHT SIDE: WANG BO STYLIZED DARK-STUDIO HERO PORTRAIT (Click to Glitch Swap!) -->
+      <div class="hero-chara">
+        <div class="chara-depth">
+          <div class="chara-stage" id="charaStage" title="Click to trigger glitch alter-ego swap">
+            <span class="cross tl" aria-hidden="true">+</span>
+            <span class="cross br" aria-hidden="true">+</span>
+            <div class="chara-img-wrap">
+              <img src="./assets/hero-wangbo.jpg" alt="Wang Bo Portrait" class="chara-img" id="charaImg" />
+            </div>
+            <div class="chara-scanline" aria-hidden="true"></div>
+            <div class="chara-tag">
+              <span id="charaTagText">WANG BO // READY</span><span class="caret">_</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEFT COPY COLUMN -->
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-tag" id="heroTag">CONSIDER IT BUILT · SOUTHEAST UNIVERSITY</div>
+
+          <!-- BESPOKE CONDENSED VECTOR WORDMARK: WANG > BO . (Staggered drop-in + red chevron + Portal Origin Cursor!) -->
+          <div class="hero-brand" aria-label="WANG BO.">
+            <svg class="logo-hero" viewBox="0 0 8500 2050" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WANG BO.">
+              <!-- W -->
+              <g class="lh-letter lh-l1">
+                <path d="M60 150H425L550 1320L705 460H1005L1160 1320L1285 150H1645L1385 1900H1020L855 1060L690 1900H325L60 150Z" fill="#F3EDE2"/>
+              </g>
+              <!-- A -->
+              <g class="lh-letter lh-l2">
+                <path d="M1960 150H2410L2720 1900H2335L2282 1555H2088L2035 1900H1665L1960 150ZM2125 1240H2245L2185 730L2125 1240Z" fill="#F3EDE2"/>
+              </g>
+              <!-- N -->
+              <g class="lh-letter lh-l3">
+                <path d="M2860 150H3235L3545 1135V150H3905V1900H3540L3220 875V1900H2860V150Z" fill="#F3EDE2"/>
+              </g>
+              <!-- G (with red signature chevron > embedded cleanly into G's crossbar!) -->
+              <g class="lh-letter lh-l4">
+                <path d="M4095 570C4095 250 4285 120 4615 120C4930 120 5105 250 5105 565V735H4730V555C4730 465 4690 425 4610 425C4525 425 4480 465 4480 555V1495C4480 1585 4525 1625 4610 1625C4695 1625 4740 1585 4740 1495V1215H4600V930H5115V1470C5115 1795 4930 1930 4610 1930C4285 1930 4095 1795 4095 1470V570Z" fill="#F3EDE2"/>
+              </g>
+              <!-- Signature Cindy Red Chevron > separator between WANG and BO -->
+              <g class="lh-chevron">
+                <polygon points="5280,680 5640,1025 5280,1370 5280,1155 5425,1025 5280,895" fill="#F43D3F"/>
+              </g>
+              <!-- B -->
+              <g class="lh-letter lh-l5">
+                <path d="M5780 150H6355C6635 150 6785 320 6785 620C6785 815 6700 935 6550 990C6735 1050 6830 1195 6830 1425C6830 1735 6650 1900 6355 1900H5780V150ZM6145 460V855H6305C6395 855 6435 800 6435 655C6435 515 6395 460 6305 460H6145ZM6145 1165V1585H6320C6420 1585 6468 1525 6468 1375C6468 1225 6420 1165 6320 1165H6145Z" fill="#F3EDE2"/>
+              </g>
+              <!-- O -->
+              <g class="lh-letter lh-l6">
+                <path d="M6975 580C6975 255 7160 120 7475 120C7790 120 7975 255 7975 580V1470C7975 1795 7790 1930 7475 1930C7160 1930 6975 1795 6975 1470V580ZM7350 565V1485C7350 1575 7390 1620 7475 1620C7560 1620 7600 1575 7600 1485V565C7600 475 7560 430 7475 430C7390 430 7350 475 7350 565Z" fill="#F3EDE2"/>
+              </g>
+              <!-- RED PORTAL LAUNCH ORIGIN CURSOR (exact geometric seed of .hero-portal!) -->
+              <rect id="heroLogoCursor" class="logo-cursor" x="8110" y="1590" width="350" height="310" fill="#F43D3F"/>
+            </svg>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">
+            探索知识，构建<span class="accent glitch" data-text="智能系统。">智能系统。</span>
+          </h1>
+          <p class="hero-lead" id="heroLead"></p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn-red" id="heroCtaPrimary" data-magnetic>向下拉开档案 · 探索 54 仓库</button>
+            <a class="btn-line" id="heroCtaGh" href="https://github.com/wblxr408" target="_blank" rel="noopener" data-magnetic>GitHub ☆ 69 · 552+ Commits</a>
+          </div>
+          <button type="button" class="hero-sublink" id="heroSublink" data-open-palette>⌘K 极速检索全量 59 项工程与科研档案 →</button>
+
+          <div class="hero-meta">
+            <span>47 PUBLIC REPOS</span>
+            <span>7 EXTERNAL OSS</span>
+            <span>9 PRIVATE REDACTED</span>
+            <span>5 RESEARCH TRACKS</span>
+            <span>SOUTHEAST UNIVERSITY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM SCROLL CUE -->
+      <button type="button" class="hero-scroll-cue" id="heroScrollCue" aria-label="Scroll into ribbon portal transition">
+        <span>SCROLL</span>
+        <div class="scroll-track"></div>
+      </button>
+
+      <!-- ====================================================================
+           4-LAYER CHAMFERED RIBBON-SPLIT PORTAL TRANSITION (.hero-portal)
+           Exact cindy.app clip-path expansion from #heroLogoCursor!
+           ==================================================================== -->
+      <div class="hero-portal" id="heroPortal" aria-hidden="true">
+        <div class="portal-layer portal-shadow"></div>
+        <div class="portal-layer portal-frame"></div>
+        <div class="portal-layer portal-rim"></div>
+        <div class="portal-layer portal-world">
+          <div class="portal-halftone"></div>
+
+          <!-- Phase A: Horizontal ribbon text rushing inside the expanding red band -->
+          <div class="portal-band">
+            BUILDING KNOWLEDGE SYSTEMS ◆ 56 REPOS ◆ AGENTMONITOR EDR ◆ SKILL-LAB V11 ◆ LANGGRAPH DAG ◆ HUAWEI ASCEND CANN ◆ 19 AGNES PLUGINS ◆ RUST + WINFSP ◆
+          </div>
+
+          <!-- Phase B: 7 tilted counter-sliding kinetic background rows -->
+          <div class="portal-rows">
+            <div class="portal-row solid" style="--dir:-1">THINK DEEP · THINK DEEP · THINK DEEP · THINK DEEP · THINK DEEP</div>
+            <div class="portal-row outline" style="--dir:1">CONSIDER IT BUILT · CONSIDER IT BUILT · CONSIDER IT BUILT · CONSIDER IT BUILT</div>
+            <div class="portal-row solid" style="--dir:-1">56 REPOS · AGENTMONITOR · SKILL-LAB V11 · 56 REPOS · AGENTMONITOR</div>
+            <div class="portal-row outline" style="--dir:1">AI SYSTEMS · KNOWLEDGE DISCOVERY · ASCEND CANN · AI SYSTEMS · KNOWLEDGE</div>
+            <div class="portal-row solid" style="--dir:-1">AGENT RUNTIMES · CONTEXT RAIL · AGNES HARNESS · AGENT RUNTIMES</div>
+            <div class="portal-row outline" style="--dir:1">CONSIDER IT BUILT · CONSIDER IT BUILT · CONSIDER IT BUILT · CONSIDER IT BUILT</div>
+            <div class="portal-row solid" style="--dir:-1">SOUTHEAST UNIVERSITY · WANG BO ARCHIVE · SOUTHEAST UNIVERSITY</div>
+          </div>
+
+          <!-- Phase B: 4-corner Tactical HUD -->
+          <div class="portal-hud">
+            <div class="ph-tl">WANG BO // ARCHIVE LOADED</div>
+            <div class="ph-tr" id="portalExecPct">EXEC 000%</div>
+            <div class="ph-bl">SEU — WANG BO ARCHIVE</div>
+            <div class="ph-br"><span>56_REPOS_READY</span><span class="ph-sq"></span></div>
+          </div>
+
+          <!-- Phase B: Scroll-typed prompt + Slamming Stamp -->
+          <div class="portal-lockup">
+            <div class="portal-typed"><span class="pt-gt">&gt;</span><span id="portalTypedText"></span></div>
+            <div class="portal-stamp">
+              <span class="ps-solid" id="portalStampTop">WANG BO</span>
+              <span class="ps-outline" id="portalStampBot">ARCHIVE<span class="ps-caret">_</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <section class="mf-hero" aria-label="Mainframe hero">
-    <div class="mf-content">
-      <p class="mf-intro">Hey there, meet A.R.I.A,
-Mainframe's Adaptive Response Interface Agent</p>
-      <p class="mf-typewriter"><span data-mf-typewriter></span><span class="mf-cursor" data-mf-cursor></span></p>
-      <div class="mf-actions" data-mf-actions>
-        <a class="mf-pill" href="#">Pitch us an idea</a>
-        <a class="mf-pill" href="#">Come work here</a>
-        <a class="mf-pill" href="#">Send a brief hello</a>
-        <a class="mf-pill" href="#">See how we operate</a>
-        <button class="mf-pill mf-pill-outline" type="button" data-copy-email>
-          <span>Reach us: <span class="mf-email">hello@mainframe.co</span></span>
-          <svg class="mf-copy" viewBox="0 0 12 12" aria-hidden="true">
-            <rect x="3" y="1.5" width="7" height="8" fill="none" stroke="currentColor" stroke-width="1"></rect>
-            <rect x="1.5" y="3.5" width="7" height="8" fill="none" stroke="currentColor" stroke-width="1"></rect>
-          </svg>
-        </button>
+  <!-- DIAGONAL VELOCITY-SKEWED RED MARQUEE RIBBON 1 -->
+  <div class="ticker-wrap" data-velocity aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>56 VERIFIED REPOS</span><span class="ticker-sep">◆</span>
+        <span>AGENTMONITOR EDR</span><span class="ticker-sep">◆</span>
+        <span>SKILL-LAB V11</span><span class="ticker-sep">◆</span>
+        <span>AGENTIC DEEP RESEARCH</span><span class="ticker-sep">◆</span>
+        <span>19 AGNES PLUGINS</span><span class="ticker-sep">◆</span>
+        <span>HUAWEI ASCEND 950PR CANN</span><span class="ticker-sep">◆</span>
+        <span>RUST + WINFSP AWR</span><span class="ticker-sep">◆</span>
+      </div>
+      <div class="ticker-group">
+        <span>56 VERIFIED REPOS</span><span class="ticker-sep">◆</span>
+        <span>AGENTMONITOR EDR</span><span class="ticker-sep">◆</span>
+        <span>SKILL-LAB V11</span><span class="ticker-sep">◆</span>
+        <span>AGENTIC DEEP RESEARCH</span><span class="ticker-sep">◆</span>
+        <span>19 AGNES PLUGINS</span><span class="ticker-sep">◆</span>
+        <span>HUAWEI ASCEND 950PR CANN</span><span class="ticker-sep">◆</span>
+        <span>RUST + WINFSP AWR</span><span class="ticker-sep">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       01. FLAGSHIP INTERACTIVE SHOWCASE (CREAM + HALFTONE)
+       ======================================================================== -->
+  <section id="flagship" class="sec-band section-cream">
+    <div class="chapter-mark" data-scrub aria-hidden="true">01</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 01</span>
+        <span class="sec-name" id="s01Name">FLAGSHIP SHOWCASE</span>
+        <span class="sec-rule"></span>
+      </div>
+
+      <div class="experience-heading" data-reveal>
+        <h2 class="h-cn" id="s01Title"></h2>
+        <p id="s01Lead"></p>
+      </div>
+
+      <div class="device-showcase" data-tilt data-reveal>
+        <div class="device-stage-inner" id="deviceShowcaseInner"></div>
+      </div>
+
+      <div class="experience-benefits" id="experienceBenefits"></div>
+      <div class="experience-ownership" id="experienceOwnership" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TRANSITION 01 -> 02: CAMERA APERTURE IRIS BLOOM (8 ROTATING LENS BLADES)
+       ======================================================================== -->
+  <div class="cin-pin" id="cinIris">
+    <div class="cin-stage cin-iris" data-cin="iris" aria-hidden="true">
+      <div class="iris-backdrop-reveal"></div>
+
+      <!-- 8-Blade Mechanical Camera Aperture Lens (cream petals bloom radially open!) -->
+      <svg class="iris-svg" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bladeA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f3ede2"/>
+            <stop offset="100%" stop-color="#e3d8c5"/>
+          </linearGradient>
+          <linearGradient id="bladeB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ece4d4"/>
+            <stop offset="100%" stop-color="#d8ccb6"/>
+          </linearGradient>
+        </defs>
+        <g id="irisBlades">
+          <!-- True 8-blade Leica-style interlocking aperture: each blade spans 0°->52° & pivots around outer pin (500, -20) -->
+          <g class="iris-blade" transform="rotate(0, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeA)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+          <g class="iris-blade" transform="rotate(45, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeB)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+          <g class="iris-blade" transform="rotate(90, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeA)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+          <g class="iris-blade" transform="rotate(135, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeB)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+          <g class="iris-blade" transform="rotate(180, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeA)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+          <g class="iris-blade" transform="rotate(225, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeB)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+          <g class="iris-blade" transform="rotate(270, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeA)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+          <g class="iris-blade" transform="rotate(315, 500, 500)">
+            <polygon points="500,545 500,-360 1120,-360 1050,55" fill="url(#bladeB)" stroke="#0f0e15" stroke-width="2.5"/>
+            <line x1="502" y1="545" x2="502" y2="-360" stroke="#f43d3f" stroke-width="2.4" opacity="0.9"/>
+          </g>
+        </g>
+        <!-- Precision Crimson Aperture Ring synced mathematically to R_pin * sin(alpha) -->
+        <circle data-iris-ring cx="500" cy="500" r="14" stroke="#f43d3f" stroke-width="5" fill="none" opacity="0"/>
+        <circle cx="500" cy="500" r="240" stroke="rgba(244,61,63,0.38)" stroke-width="1.5" stroke-dasharray="10 8" fill="none"/>
+      </svg>
+
+      <div class="iris-reticle"></div>
+
+      <div class="cin-hud">
+        <div class="cin-hud-row">
+          <span>LENS 01→02 // APERTURE IRIS BLOOM</span>
+          <span data-fstop>f/16.0</span>
+        </div>
+        <div class="cin-hud-row">
+          <span>50MM PRIME · 8-BLADE SHUTTER</span>
+          <span data-cin-pct>000%</span>
+        </div>
+      </div>
+
+      <div class="cin-title-box">
+        <div class="cin-kicker">// CHAPTER 02 · APERTURE OPEN</div>
+        <div class="cin-giant">AGENT INFRA</div>
+        <div class="cin-sub">性能 PERFORMANCE · 安全 SECURITY · 成本 COST · 自进化 SELF-EVOLUTION</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       02. AGENT ARCHITECTURE — 5 FANNED CARDS + 4 PILLARS + ORCA (INK)
+       ======================================================================== -->
+  <section id="agents" class="sec-band section-ink">
+    <div class="chapter-mark" data-scrub aria-hidden="true">02</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 02</span>
+        <span class="sec-name" id="s02Name">AGENT ARCHITECTURE</span>
+        <span class="sec-rule"></span>
+      </div>
+
+      <div class="harness-grid">
+        <div class="harness-copy" data-reveal>
+          <h2 class="h-cn" id="s02Title"></h2>
+          <p id="s02Lead"></p>
+        </div>
+
+        <div class="harness-table" data-reveal>
+          <div class="harness-token" id="harnessToken">WANG BO ◆</div>
+          <div class="harness-deck" id="harnessDeck"></div>
+          <div class="harness-core">
+            <span>4 PILLARS // PERFORMANCE · SECURITY · COST · SELF-EVOLUTION</span>
+            <span style="color:var(--red)">ACTIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 CORE ENGINEERING PILLARS MATRIX (INTERACTIVE CROSS-HIGHLIGHT WITH DECK ABOVE!) -->
+      <div class="four-pillars" id="fourPillars" data-reveal></div>
+
+      <div class="orca-pipeline" data-reveal>
+        <div class="orca-kicker">// MULTI-AGENT EXECUTION PIPELINE — CLICK WORKER TO INSPECT</div>
+        <div class="orca-stages" id="orcaStages"></div>
       </div>
     </div>
   </section>
-</div>
 
-<div id="progress"></div>
+  <!-- ========================================================================
+       TRANSITION 02 -> 03: DIAGONAL TWIN-BLADE LASER SHEAR WIPE
+       ======================================================================== -->
+  <div class="cin-pin" id="cinShear">
+    <div class="cin-stage cin-shear" data-cin="shear" aria-hidden="true">
+      <div class="shear-half shear-top"></div>
+      <div class="shear-half shear-bot"></div>
+      <div class="shear-seam"></div>
 
-<!-- NAVIGATION -->
-<nav id="nav" class="at-top">
-  <div class="nav-left">
-    <a href="#hero" class="logo"><img src="logo.png" alt="Wang Bo" class="logo-img"><span class="logo-text">Wang<span>Bo</span></span></a>
-    <ul class="links">
-      <li><a href="#about" data-section="about" data-i18n="nav.about">About</a></li>
-      <li><a href="#projects" data-section="projects" data-i18n="nav.projects">Projects</a></li>
-      <li><a href="#atlas" data-section="atlas" data-i18n="nav.atlas">Atlas</a></li>
-      <li><a href="#writing" data-section="writing" data-i18n="nav.writing">Writing</a></li>
-    </ul>
+      <div class="cin-hud">
+        <div class="cin-hud-row">
+          <span>CUT 02→03 // DIAGONAL TWIN-BLADE SHEAR</span>
+          <span>16.5° SLASH</span>
+        </div>
+        <div class="cin-hud-row">
+          <span>KERNEL LAYER HANDOFF</span>
+          <span data-cin-pct>000%</span>
+        </div>
+      </div>
+
+      <div class="cin-title-box">
+        <div class="cin-kicker">// CHAPTER 03 · SYSTEMS &amp; KERNELS</div>
+        <div class="cin-giant">ASCEND &amp; EDGE</div>
+        <div class="cin-sub">HUAWEI 950PR Csyr2 · KUNPENG HPCG · ROS2 UAV · FULL-STACK PRODUCTS</div>
+      </div>
+    </div>
   </div>
-  <div class="nav-utils">
-    <button id="btnLang" type="button" title="Switch Language">中文</button>
-    <button id="btnTheme" type="button" title="Toggle Theme">◐</button>
-    <button id="btnMode" type="button" title="Switch Style" data-mode-toggle>Mainframe</button>
-  </div>
-</nav>
 
-<!-- HERO -->
-<section id="hero" class="full-bleed">
-  <div class="grid-bg"></div>
-  <div class="hero-inner">
-    <div class="hero-main">
-      <div class="hero-content">
-        <p class="hero-tag" data-i18n="hero.tag">Wang Bo Archive</p>
-        <h1>
-          <span class="line">BUILDING</span>
-          <span class="line">KNOWLEDGE</span>
-          <span class="line accent">SYSTEMS</span>
-        </h1>
-        <p class="hero-sub" data-i18n="hero.sub">
-          Exploring AI Systems, Knowledge Discovery, and Complex Architectures.
-          Research-driven builder focused on how knowledge is organized, discovered, and utilized.
-        </p>
-        <div class="hero-meta">
-          <span data-i18n="hero.uni">Southeast University</span>
-          <span>Software · AI · Systems · Knowledge Discovery</span>
+  <!-- ========================================================================
+       03. SYSTEMS, ASCEND CANN & ASYMMETRIC BENTO (CREAM + HALFTONE)
+       ======================================================================== -->
+  <section id="systems" class="sec-band section-cream">
+    <div class="chapter-mark" data-scrub aria-hidden="true">03</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 03</span>
+        <span class="sec-name" id="s03Name">SYSTEMS &amp; PRODUCTS</span>
+        <span class="sec-rule"></span>
+      </div>
+
+      <div class="ready-intro" data-reveal>
+        <div>
+          <h2 class="h-cn" id="s03Title"></h2>
+          <p style="margin-top:16px;color:var(--muted-cream);font-size:15.5px;line-height:1.78" id="s03Lead"></p>
+          <div class="ready-note" id="s03Note"></div>
+        </div>
+        <div class="access-options" id="accessOptions"></div>
+      </div>
+
+      <div class="tool-groups" id="toolGroups"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TRANSITION 03 -> 04: 6-SLAT VENETIAN CINEMA SHUTTERS
+       ======================================================================== -->
+  <div class="cin-pin" id="cinSlats">
+    <div class="cin-stage cin-slats" data-cin="slats" aria-hidden="true">
+      <div class="slats-layer">
+        <div class="slat-bar"><span>01</span></div>
+        <div class="slat-bar"><span>02</span></div>
+        <div class="slat-bar"><span>03</span></div>
+        <div class="slat-bar"><span>04</span></div>
+        <div class="slat-bar"><span>05</span></div>
+        <div class="slat-bar"><span>06</span></div>
+      </div>
+
+      <div class="cin-hud">
+        <div class="cin-hud-row">
+          <span>CUT 03→04 // VENETIAN CINEMA SHUTTERS</span>
+          <span>6-BLADE FOLD</span>
+        </div>
+        <div class="cin-hud-row">
+          <span>COMPLETE INDEX MATRIX</span>
+          <span data-cin-pct>000%</span>
+        </div>
+      </div>
+
+      <div class="cin-title-box">
+        <div class="cin-kicker">// CHAPTER 04 · COMPLETE ARCHIVE</div>
+        <div class="cin-giant">ALL 61 WORKS</div>
+        <div class="cin-sub">47 PUBLIC · 7 EXTERNAL OSS · 9 PRIVATE REDACTED · 5 RESEARCH TRACKS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       04. COMPLETE 61-ITEM REPO ARCHIVE & AGNES 19-REPO ECOSYSTEM (INK)
+       ======================================================================== -->
+  <section id="repos" class="sec-band section-ink">
+    <div class="chapter-mark" data-scrub aria-hidden="true">04</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 04</span>
+        <span class="sec-name" id="s04Name">ALL 59 REPOSITORIES</span>
+        <span class="sec-rule"></span>
+      </div>
+
+      <h2 class="h-cn" id="s04Title" data-reveal></h2>
+      <p style="margin-top:14px;color:var(--muted-ink);max-width:740px" id="s04Lead" data-reveal></p>
+
+      <div class="oss-strip" id="ossStrip" data-reveal></div>
+      <div class="companion-block" id="companionBlock" data-reveal></div>
+
+      <!-- FULL SEARCHABLE / FILTERABLE 59-ITEM WORKBENCH -->
+      <div class="repo-workbench" data-reveal>
+        <div class="rw-controls">
+          <div class="rw-search-line">
+            <label class="rw-search">
+              <span style="color:var(--red)">⌕</span>
+              <input id="rwSearch" type="search" autocomplete="off" />
+            </label>
+            <select id="rwSort" class="rw-sort" aria-label="Sort repositories"></select>
+          </div>
+          <div class="rw-pills" id="rwDomainPills"></div>
+          <div class="rw-pills" id="rwVisPills"></div>
+        </div>
+
+        <div class="rw-table-head">
+          <span>REPOSITORY / TRACK</span>
+          <span>DOMAIN</span>
+          <span>LANG</span>
+          <span class="rw-right">COMMITS / ★</span>
+          <span class="rw-right">ACTIVE</span>
+        </div>
+        <div class="rw-rows" id="rwRows"></div>
+      </div>
+
+      <!-- AGNES HARNESS 19-REPO ECOSYSTEM -->
+      <div class="ecosystem-layout" data-reveal>
+        <div class="market-preview">
+          <div class="mp-head">
+            <span>AGNES HARNESS // 19-REPO PLUGIN ECOSYSTEM</span>
+            <a href="https://github.com/AgnesAI-Labs/agh-plugin-market" target="_blank" rel="noopener" style="color:var(--red)">OFFICIAL MARKET ↗</a>
+          </div>
+          <div class="mp-grid" id="marketGrid"></div>
+        </div>
+        <div>
+          <div id="agnesAccordions"></div>
+          <div style="margin-top:22px">
+            <a class="btn-red" href="https://github.com/wblxr408?tab=repositories" target="_blank" rel="noopener" data-magnetic>View All on GitHub @wblxr408 ↗</a>
+          </div>
         </div>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-portrait">
-        <div class="portrait-frame">
-          <img src="portrait.png" alt="Wang Bo" class="portrait-img">
+  </section>
+
+  <!-- ========================================================================
+       TRANSITION 04 -> 05: 3-LAYER DIAMOND PRISM EXPANSION
+       ======================================================================== -->
+  <div class="cin-pin" id="cinDiamond">
+    <div class="cin-stage cin-diamond" data-cin="diamond" aria-hidden="true">
+      <div class="dia-layer dia-red"></div>
+      <div class="dia-layer dia-cream"></div>
+
+      <div class="cin-hud">
+        <div class="cin-hud-row">
+          <span>CUT 04→05 // DIAMOND PRISM EXPANSION</span>
+          <span>DUAL RHOMBUS</span>
         </div>
-        <p class="portrait-cap" data-i18n="hero.portrait">Wang Bo · Southeast University</p>
+        <div class="cin-hud-row">
+          <span>KNOWLEDGE &amp; SEMANTIC CONSISTENCY</span>
+          <span data-cin-pct>000%</span>
+        </div>
       </div>
-      <div class="hero-quick-links">
-        <span class="hql-label" data-i18n="hero.projects">Featured Projects</span>
-        <span class="hql-item" data-project="graphsci">GraphSci</span>
-        <span class="hql-sep">/</span>
-        <span class="hql-item" data-project="homemind">HomeMind</span>
-        <span class="hql-sep">/</span>
-        <span class="hql-item" data-project="ascp">ASCP</span>
-        <span class="hql-sep">/</span>
-        <span class="hql-item" data-project="hausragen">HausRAGen</span>
-        <span class="hql-sep">/</span>
-        <span class="hql-item" data-project="submitflow">SubmitFlow</span>
-        <span class="hql-sep">/</span>
-        <span class="hql-item" data-project="deepintel">DeepIntel</span>
+
+      <div class="cin-title-box">
+        <div class="cin-kicker">// CHAPTER 05 · RESEARCH TRACKS</div>
+        <div class="cin-giant">FIRST PRINCIPLES</div>
+        <div class="cin-sub">GRAPHSCI · ASCP · RULEFLOW · TAPSYNC · AGENT REVERSE ENGINEERING</div>
       </div>
     </div>
   </div>
-  <div class="scroll-hint">
-    <span data-i18n="hero.scroll">Scroll</span>
-    <div class="s-arrow"><svg viewBox="0 0 10 22" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="0" x2="5" y2="14" stroke-width="1.2"/><polyline points="1,10 5,16 9,10" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <p class="section-label" data-i18n="about.label">About</p>
-  <div class="about-grid">
-    <div class="about-col reveal reveal-delay-1">
-      <h3 data-i18n="about.philosophy.title">Philosophy</h3>
-      <p class="big-text" data-i18n="about.philosophy.desc">
-        I ask <em>why</em> systems are designed the way they are — not just how to use them.
-      </p>
-      <ul>
-        <li data-i18n="about.philosophy.1">First Principles thinking</li>
-        <li data-i18n="about.philosophy.2">System-level perspective</li>
-        <li data-i18n="about.philosophy.3">Continuous deep exploration</li>
-        <li data-i18n="about.philosophy.4">Mechanism over surface</li>
-      </ul>
-    </div>
-    <div class="about-col reveal reveal-delay-2">
-      <h3 data-i18n="about.research.title">Research Interests</h3>
-      <ul>
-        <li data-i18n="about.research.1">Agent Architecture &amp; Workflow</li>
-        <li data-i18n="about.research.2">Multi-Agent Collaboration</li>
-        <li data-i18n="about.research.3">Knowledge Organization &amp; Discovery</li>
-        <li data-i18n="about.research.4">Semantic Consistency &amp; Dependency</li>
-        <li data-i18n="about.research.5">Complex Systems Evolution</li>
-        <li data-i18n="about.research.6">Human–AI Collaboration</li>
-      </ul>
-    </div>
-    <div class="about-col reveal reveal-delay-3">
-      <h3 data-i18n="about.explore.title">Current Explorations</h3>
-      <ul>
-        <li data-i18n="about.explore.1">AI Native Systems</li>
-        <li data-i18n="about.explore.2">Knowledge Discovery Platforms</li>
-        <li data-i18n="about.explore.3">Semantic Dependency Modeling</li>
-        <li data-i18n="about.explore.4">Research Infrastructure</li>
-        <li data-i18n="about.explore.5">Agent-based Software Engineering</li>
-      </ul>
-    </div>
-  </div>
-  <p class="phrase reveal reveal-delay-4" data-i18n="about.phrase">
-    I focus on how knowledge is organized, discovered, and utilized — and how agent systems continuously collaborate within complex environments.
-  </p>
-</section>
+  <!-- ========================================================================
+       05. RESEARCH TRACKS — NUMBERED HOVER-FILL ROWS (CREAM)
+       ======================================================================== -->
+  <section id="research" class="sec-band section-cream">
+    <div class="chapter-mark" data-scrub aria-hidden="true">05</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 05</span>
+        <span class="sec-name" id="s05Name">RESEARCH TRACKS</span>
+        <span class="sec-rule"></span>
+      </div>
 
-<!-- KEYWORDS -->
-<section id="keywords">
-  <div class="kw-cloud reveal" id="kwCloud">
-    <!-- generated by JS -->
-  </div>
-</section>
+      <div class="trust-layout">
+        <div class="trust-sticky" data-reveal>
+          <h2 class="h-cn" id="s05Title"></h2>
+          <p id="s05Lead"></p>
+        </div>
+        <div class="trust-list" id="researchList" data-reveal></div>
+      </div>
+    </div>
+  </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <p class="section-label" data-i18n="projects.label">Featured Projects</p>
+  <!-- ========================================================================
+       FULL-BLEED RED MANIFESTO + SCROLL-MORPHING SVG ARCHITECTURE DIAGRAM
+       ======================================================================== -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto-texture" aria-hidden="true"></div>
+    <div class="container">
+      <div class="manifesto-head" data-reveal>
+        <div class="mf-kicker" id="mfKicker">ENGINEERING MANIFESTO // FIRST PRINCIPLES</div>
+        <h2 id="mfTitle">从现象追到机制，从模型落到可复现工程。</h2>
+      </div>
 
-  <div class="project-row reveal reveal-delay-1" data-project="graphsci">
-    <span class="p-year">2025</span>
-    <div>
-      <div class="p-name">GraphSci</div>
-      <div class="p-tagline" data-i18n="projects.graphsci.tagline">Research Discovery Operating System — Knowledge graph, research pathfinding, academic relationship exploration</div>
-    </div>
-    <span class="p-domain" data-i18n="projects.graphsci.domain">Knowledge Discovery</span>
-  </div>
+      <!-- Exact Cindy-style scroll-scrubbed serial-to-hub morphing SVG -->
+      <svg class="mf-diagram" viewBox="0 0 1200 264" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture evolution diagram">
+        <!-- Serial Pipeline (visible early in scroll, morphs out as --mf -> 1) -->
+        <g class="mf-serial">
+          <path id="serPath" d="M 110 132 L 1090 132" stroke="#0f0e15" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle r="6" fill="#faf6ee"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#serPath"/></animateMotion></circle>
+          <circle r="4" fill="#faf6ee" opacity="0.7"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#serPath"/></animateMotion></circle>
+          <g transform="translate(110,132)"><rect x="-78" y="-26" width="156" height="52" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="13" font-weight="700">PHENOMENON</text></g>
+          <g transform="translate(436,132)"><rect x="-78" y="-26" width="156" height="52" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="13" font-weight="700">MECHANISM</text></g>
+          <g transform="translate(762,132)"><rect x="-78" y="-26" width="156" height="52" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="13" font-weight="700">FORMAL MODEL</text></g>
+          <g transform="translate(1090,132)"><rect x="-78" y="-26" width="156" height="52" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f43d3f" font-family="monospace" font-size="13" font-weight="700">REAL SYSTEM</text></g>
+        </g>
 
-  <div class="project-row reveal reveal-delay-2" data-project="homemind">
-    <span class="p-year">2025</span>
-    <div>
-      <div class="p-name">HomeMind</div>
-      <div class="p-tagline" data-i18n="projects.homemind.tagline">AI Native Smart Home OS — LangGraph, RAG, BSR multi-route recall, agent decision, cloud-edge coordination</div>
-    </div>
-    <span class="p-domain" data-i18n="projects.homemind.domain">AI Systems</span>
-  </div>
+        <!-- Central Hub Constellation (morphs in as --mf -> 1) -->
+        <g class="mf-hub">
+          <path d="M600 132 L170 58 M600 132 L1030 58 M600 132 L170 206 M600 132 L1030 206" stroke="#0f0e15" stroke-width="2" stroke-dasharray="6 5"/>
+          <circle cx="600" cy="132" r="72" stroke="#0f0e15" stroke-width="2" stroke-dasharray="10 6" class="mf-hub-ring"/>
+          <circle cx="600" cy="132" r="46" fill="#0f0e15"/>
+          <text x="600" y="128" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="12" font-weight="700">WANG BO</text>
+          <text x="600" y="145" text-anchor="middle" fill="#f43d3f" font-family="monospace" font-size="10" font-weight="700">56 REPOS</text>
 
-  <div class="project-row reveal reveal-delay-3" data-project="ascp">
-    <span class="p-year">2025</span>
-    <div>
-      <div class="p-name">ASCP</div>
-      <div class="p-tagline" data-i18n="projects.ascp.tagline">Adaptive Semantic Consistency Preservation — Dynamic dependency modeling, constrained execution, adaptive evolution</div>
-    </div>
-    <span class="p-domain" data-i18n="projects.ascp.domain">Research</span>
-  </div>
+          <g transform="translate(170,58)"><rect x="-86" y="-20" width="172" height="40" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="12">AI AGENTS &amp; MCP</text></g>
+          <g transform="translate(1030,58)"><rect x="-86" y="-20" width="172" height="40" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="12">ASCEND CANN / HPC</text></g>
+          <g transform="translate(170,206)"><rect x="-86" y="-20" width="172" height="40" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="12">KNOWLEDGE GRAPH</text></g>
+          <g transform="translate(1030,206)"><rect x="-86" y="-20" width="172" height="40" fill="#0f0e15"/><text x="0" y="5" text-anchor="middle" fill="#f3ede2" font-family="monospace" font-size="12">SEMANTIC CONSIST.</text></g>
+        </g>
+      </svg>
 
-  <div class="project-row reveal reveal-delay-4" data-project="hausragen">
-    <span class="p-year">2025</span>
-    <div>
-      <div class="p-name">HausRAGen</div>
-      <div class="p-tagline" data-i18n="projects.hausragen.tagline">Semantic RAG Engine for Smart Home Automation — Code retrieval, semantic clustering, multi-provider AI TAP rule generation</div>
+      <div class="mf-grid" id="mfGrid" data-reveal></div>
     </div>
-    <span class="p-domain" data-i18n="projects.hausragen.domain">AI Systems</span>
-  </div>
+  </section>
 
-  <div class="project-row reveal reveal-delay-5" data-project="submitflow">
-    <span class="p-year">2025</span>
-    <div>
-      <div class="p-name">SubmitFlow</div>
-      <div class="p-tagline" data-i18n="projects.submitflow.tagline">CS/AI Student Job Aggregation &amp; Application Tracking — 500+ companies, AI recommendation engine, automated tracking</div>
-    </div>
-    <span class="p-domain" data-i18n="projects.submitflow.domain">Full-Stack Product</span>
-  </div>
+  <!-- ========================================================================
+       TRANSITION 05/MANIFESTO -> 06: ANAMORPHIC 2.39:1 FILM SPROCKET GATE
+       ======================================================================== -->
+  <div class="cin-pin" id="cinGate">
+    <div class="cin-stage cin-gate" data-cin="gate" aria-hidden="true">
+      <div class="gate-bar gate-top">
+        <span>REEL 06 // ANAMORPHIC 2.39:1 FILM GATE</span>
+        <div class="gate-sprockets"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span>24FPS CHRONICLE</span>
+      </div>
+      <div class="gate-bar gate-bot">
+        <span>SEU 2025 → 2026</span>
+        <div class="gate-sprockets"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span>GATE OPENING</span>
+      </div>
 
-  <div class="project-row reveal reveal-delay-5" data-project="deepintel">
-    <span class="p-year">2024</span>
-    <div>
-      <div class="p-name">DeepIntel</div>
-      <div class="p-tagline" data-i18n="projects.deepintel.tagline">Hallucination-Resistant Research Assistant — Multi-route retrieval, query routing, evidence aggregation, knowledge verification</div>
-    </div>
-    <span class="p-domain" data-i18n="projects.deepintel.domain">AI Systems</span>
-  </div>
+      <div class="cin-hud">
+        <div class="cin-hud-row">
+          <span>CUT 05→06 // ANAMORPHIC FILM GATE</span>
+          <span data-cin-pct>000%</span>
+        </div>
+        <div class="cin-hud-row">
+          <span>EVOLUTION CHRONICLE</span>
+          <span>REEL 06</span>
+        </div>
+      </div>
 
-  <div class="project-themes reveal">
-    <div class="theme-group">
-      <h4 data-i18n="themes.ai">AI Systems</h4>
-      <div class="t-item" data-project="homemind">HomeMind</div>
-      <div class="t-item" data-project="hausragen">HausRAGen</div>
-      <div class="t-item" data-project="deepintel">DeepIntel</div>
-      <div class="t-item" data-project="submitflow">SubmitFlow</div>
-    </div>
-    <div class="theme-group">
-      <h4 data-i18n="themes.knowledge">Knowledge Discovery</h4>
-      <div class="t-item" data-project="graphsci">GraphSci</div>
-    </div>
-    <div class="theme-group">
-      <h4 data-i18n="themes.research">Research</h4>
-      <div class="t-item" data-project="ruleflow">RuleFlow</div>
-      <div class="t-item" data-project="tapsync">TapSync</div>
-      <div class="t-item" data-project="ascp">ASCP</div>
-    </div>
-    <div class="theme-group">
-      <h4 data-i18n="themes.explore">Exploration</h4>
-      <div class="t-item" data-project="agent-re">Agent Reverse Engineering</div>
+      <div class="cin-title-box">
+        <div class="cin-kicker">// CHAPTER 06 · EVOLUTION 2025–2026</div>
+        <div class="cin-giant">2025 → 2026</div>
+        <div class="cin-sub">CS FOUNDATIONS → RAG &amp; FULL-STACK → ASCEND CANN → AGENT EDR &amp; V11 FLYWHEEL</div>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- RESEARCH ATLAS -->
-<section id="atlas">
-  <p class="section-label" data-i18n="atlas.label">Research Atlas</p>
-  <div class="atlas-container reveal" id="atlasContainer">
-    <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" id="atlasSvg">
-      <g id="atlasEdges"></g>
-      <g id="atlasNodes"></g>
-      <text x="450" y="498" text-anchor="middle" class="atlas-label" data-i18n="atlas.footer">Knowledge Systems · Research Topics · Semantic Relationships</text>
-    </svg>
+  <!-- ========================================================================
+       06. CHRONOLOGY TIMELINE (CREAM)
+       ======================================================================== -->
+  <section id="timeline" class="sec-band section-cream">
+    <div class="chapter-mark" data-scrub aria-hidden="true">06</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 06</span>
+        <span class="sec-name" id="s06Name">EVOLUTION 2025–2026</span>
+        <span class="sec-rule"></span>
+      </div>
+
+      <div class="team-intro">
+        <div data-reveal>
+          <h2 class="h-cn" id="s06Title"></h2>
+          <p style="margin-top:16px;color:var(--muted-cream);font-size:15.5px;line-height:1.78" id="s06Lead"></p>
+          <div style="margin-top:24px">
+            <button type="button" class="btn-cream-outline" data-open-palette>⌘K 检索任意历史节点 →</button>
+          </div>
+        </div>
+        <div class="team-list" id="timelineList" data-reveal></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       07. ENGINEERING MONOGRAPHS — 4-COL SHEEN CARDS (INK)
+       ======================================================================== -->
+  <section id="writing" class="sec-band section-ink">
+    <div class="chapter-mark" data-scrub aria-hidden="true">07</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 07</span>
+        <span class="sec-name" id="s07Name">FIELD NOTES &amp; WRITING</span>
+        <span class="sec-rule"></span>
+      </div>
+
+      <h2 class="h-cn" id="s07Title" data-reveal></h2>
+      <p class="pricing-explainer" id="s07Lead" data-reveal></p>
+      <div class="pricing-grid" id="writingGrid" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- DIAGONAL DARK OUTLINED REVERSE MARQUEE RIBBON 2 -->
+  <div class="ticker-wrap reverse" data-velocity aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>WANG BO ARCHIVE</span><span class="ticker-sep">◆</span>
+        <span>SOUTHEAST UNIVERSITY</span><span class="ticker-sep">◆</span>
+        <span>47 PUBLIC REPOS</span><span class="ticker-sep">◆</span>
+        <span>7 EXTERNAL OSS</span><span class="ticker-sep">◆</span>
+        <span>9 PRIVATE REDACTED</span><span class="ticker-sep">◆</span>
+        <span>5 RESEARCH TRACKS</span><span class="ticker-sep">◆</span>
+      </div>
+      <div class="ticker-group">
+        <span>WANG BO ARCHIVE</span><span class="ticker-sep">◆</span>
+        <span>SOUTHEAST UNIVERSITY</span><span class="ticker-sep">◆</span>
+        <span>47 PUBLIC REPOS</span><span class="ticker-sep">◆</span>
+        <span>7 EXTERNAL OSS</span><span class="ticker-sep">◆</span>
+        <span>9 PRIVATE REDACTED</span><span class="ticker-sep">◆</span>
+        <span>5 RESEARCH TRACKS</span><span class="ticker-sep">◆</span>
+      </div>
+    </div>
   </div>
-</section>
 
-<!-- WRITING -->
-<section id="writing">
-  <p class="section-label" data-i18n="writing.label">Writing &amp; Notes</p>
-  <div class="essay-list reveal">
-    <a href="#" class="essay-item" data-tech="agent">
-      <div class="e-tag" data-i18n="writing.1.tag">Agent Systems</div>
-      <div class="e-title" data-i18n="writing.1.title">On Agent Architecture: From Tool Calling to Autonomous Workflows</div>
-      <div class="e-date">2025 · June</div>
-    </a>
-    <a href="#" class="essay-item" data-tech="knowledge-graph">
-      <div class="e-tag" data-i18n="writing.2.tag">Knowledge Discovery</div>
-      <div class="e-title" data-i18n="writing.2.title">Why Knowledge Graphs Matter for Research Navigation</div>
-      <div class="e-date">2025 · May</div>
-    </a>
-    <a href="#" class="essay-item" data-tech="concurrency">
-      <div class="e-tag" data-i18n="writing.3.tag">Systems</div>
-      <div class="e-title" data-i18n="writing.3.title">Concurrency Patterns in Multi-Agent Environments</div>
-      <div class="e-date">2025 · April</div>
-    </a>
-    <a href="#" class="essay-item" data-tech="semantic">
-      <div class="e-tag" data-i18n="writing.4.tag">Research</div>
-      <div class="e-title" data-i18n="writing.4.title">Semantic Dependency: The Hidden Structure in Rule Systems</div>
-      <div class="e-date">2025 · March</div>
-    </a>
+  <!-- FULL-BLEED RED CONNECT HIT (SCROLL-FILLING GIANT TYPOGRAPHY!) -->
+  <section class="download-hit" id="connect">
+    <div class="manifesto-texture" aria-hidden="true"></div>
+    <div class="container">
+      <div class="dh-giant">
+        <span class="dh-solid">EXPLORE</span>
+        <span class="dh-fill">WANG BO</span>
+      </div>
+      <p class="dh-lead" id="dhLead"></p>
+      <div class="dh-actions">
+        <a class="btn-ink" href="https://github.com/wblxr408" target="_blank" rel="noopener">GitHub @wblxr408 ↗</a>
+        <a class="btn-cream-outline" href="https://llm-master-web.vercel.app" target="_blank" rel="noopener">LLM Career Map ↗</a>
+        <a class="btn-cream-outline" href="https://bo-skill-bookshelf.vercel.app/" target="_blank" rel="noopener">Skill Bookshelf ↗</a>
+        <button type="button" class="btn-cream-outline" data-open-palette>⌘K Search All 61</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION (CREAM) -->
+  <section id="faq" class="sec-band section-cream">
+    <div class="container">
+      <div class="faq-layout">
+        <div class="faq-sticky" data-reveal>
+          <div class="sec-head" style="margin-bottom:18px">
+            <span class="sec-index">// FAQ</span>
+            <span class="sec-rule"></span>
+          </div>
+          <h2 class="h-cn" id="faqTitle"></h2>
+        </div>
+        <div id="faqList" data-reveal></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK INK FOOTER WITH OVERSIZED SCRUBBED OUTLINED WORDMARK -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-links">
+          <a href="https://github.com/wblxr408" target="_blank" rel="noopener">GitHub @wblxr408</a>
+          <a href="https://llm-master-web.vercel.app" target="_blank" rel="noopener">LLM Career Map</a>
+          <a href="https://bo-skill-bookshelf.vercel.app/" target="_blank" rel="noopener">Skill Bookshelf</a>
+          <a href="#repos">All 61 Works</a>
+          <a href="#heroPin">Back to Top ↑</a>
+        </div>
+        <div class="footer-copy">© 2026 Wang Bo · Southeast University · Building Knowledge Systems</div>
+      </div>
+    </div>
+    <div class="footer-giant" data-scrub aria-hidden="true">WANG BO</div>
+  </footer>
+
+  <!-- FLOATING CINEMATIC SCENE TELEMETRY / NEXT-LENS JUMPER -->
+  <button type="button" class="scene-pill" id="scenePill" title="Jump smoothly into next camera transition">
+    <span class="sp-dot"></span>
+    <span id="scenePillText">00 HERO → RIBBON SPLIT</span>
+    <span>▾</span>
+  </button>
+
+  <!-- CHAMFERED DARK DOSSIER DIALOG MODAL -->
+  <dialog class="cindy-modal" id="dossierDialog" aria-label="Project Dossier"></dialog>
+
+  <!-- ⌘K COMMAND PALETTE -->
+  <div class="pal-overlay" id="palOverlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="pal-box">
+      <div class="pal-top">
+        <span style="color:var(--red);font-weight:700">⌘</span>
+        <input id="palInput" type="text" autocomplete="off" spellcheck="false" />
+        <span class="pal-kbd">ESC</span>
+      </div>
+      <div class="pal-list" id="palList"></div>
+    </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="ft-name">Wang<span>Bo</span> Archive</div>
-  <ul class="ft-links">
-    <li><a href="https://github.com/wblxr" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="mailto:wangbo@example.com">Email</a></li>
-    <li><a href="#">Scholar</a></li>
-    <li><a href="#">LinkedIn</a></li>
-  </ul>
-  <p class="ft-copy">© 2025 Wang Bo · Southeast University · Building Knowledge Systems</p>
-</footer>
-
-<!-- MODAL OVERLAY (shared) -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal" id="modalContent"></div>
-</div>
-
-<!-- SCRIPTS -->
-<script>
-(function() {
-  'use strict';
-
-  /* ---- Mermaid Init ---- */
-  var mermaidDark = {
-    primaryColor: '#1A1A1A', primaryBorderColor: '#333333',
-    primaryTextColor: '#E8E8E8', lineColor: '#444444',
-    secondaryColor: '#141414', tertiaryColor: '#1A1A1A'
-  };
-  var mermaidLight = {
-    primaryColor: '#FAFAF8', primaryBorderColor: '#E0E0DC',
-    primaryTextColor: '#111111', lineColor: '#CCCCC8',
-    secondaryColor: '#F2F2EE', tertiaryColor: '#FAFAF8'
-  };
-  function hasMermaid() {
-    return typeof window.mermaid !== 'undefined';
-  }
-
-  function initMermaid(themeVars) {
-    if (!hasMermaid()) return;
-    try {
-      window.mermaid.initialize({
-        startOnLoad: false, theme: 'base', securityLevel: 'loose',
-        flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis', padding: 18, nodeSpacing: 42, rankSpacing: 48 },
-        themeVariables: themeVars
-      });
-    } catch(e) {
-      console.warn('Mermaid init failed:', e);
-    }
-  }
-
-  initMermaid(mermaidLight);
-  // Mermaid is an optional enhancement. Loading it with `defer` keeps the
-  // archive usable even when a static host cannot reach the CDN.
-  var mermaidScript = document.getElementById('mermaidScript');
-  if (mermaidScript) {
-    mermaidScript.addEventListener('load', function() {
-      initMermaid(currentTheme === 'dark' ? mermaidDark : mermaidLight);
-    });
-  }
-
-  /* ============================================================
-     i18n DATA
-     ============================================================ */
-  var I18N = {
-    zh: {
-      'nav.about': '关于',
-      'nav.projects': '项目',
-      'nav.atlas': '图谱',
-      'nav.writing': '写作',
-
-      'hero.tag': '王博档案',
-      'hero.sub': '探索 AI 系统、知识发现与复杂架构。以研究驱动的构建者，关注知识如何被组织、发现与利用。',
-      'hero.portrait': '王博 · 东南大学',
-      'hero.uni': '东南大学',
-      'hero.projects': '重点项⽬',
-      'hero.scroll': '向下浏览',
-
-      'about.label': '关于',
-      'about.philosophy.title': '哲学',
-      'about.philosophy.desc': '我问系统<em>为什么</em>这样设计——而不仅仅是怎样使用它们。',
-      'about.philosophy.1': '第一性原理思考',
-      'about.philosophy.2': '系统级视角',
-      'about.philosophy.3': '持续深度探索',
-      'about.philosophy.4': '机制优于表面',
-      'about.research.title': '研究兴趣',
-      'about.research.1': '智能体架构与工作流',
-      'about.research.2': '多智能体协作',
-      'about.research.3': '知识组织与发现',
-      'about.research.4': '语义一致性与依赖',
-      'about.research.5': '复杂系统演化',
-      'about.research.6': '人机协作',
-      'about.explore.title': '当前探索',
-      'about.explore.1': 'AI 原生系统',
-      'about.explore.2': '知识发现平台',
-      'about.explore.3': '语义依赖建模',
-      'about.explore.4': '研究基础设施',
-      'about.explore.5': '智能体软件工程',
-      'about.phrase': '我关注知识如何被组织、发现与利用——以及智能体系统如何在复杂环境中持续协作。',
-
-      'projects.label': '重点项目',
-      'projects.graphsci.tagline': '研究探索操作系统——知识图谱、研究路径发现、学术关系探索',
-      'projects.graphsci.domain': '知识发现',
-      'projects.homemind.tagline': 'AI 原生智能家居操作系统——LangGraph、RAG、BSR 多路召回、智能体决策、云边协同',
-      'projects.homemind.domain': 'AI 系统',
-      'projects.ascp.tagline': '自适应语义一致性保持——动态依赖建模、约束执行、自适应演化',
-      'projects.ascp.domain': '研究',
-      'projects.hausragen.tagline': '智能家居自动化语义 RAG 引擎——代码检索、语义聚类、多提供商 AI TAP 规则生成',
-      'projects.hausragen.domain': 'AI 系统',
-      'projects.submitflow.tagline': 'CS/AI 学生实习校招聚合与投递追踪平台——500+ 公司、AI 推荐引擎、自动追踪',
-      'projects.submitflow.domain': '全栈产品',
-      'projects.deepintel.tagline': '抗幻觉研究助手——多路检索、查询路由、证据聚合、知识验证',
-      'projects.deepintel.domain': 'AI 系统',
-
-      'themes.ai': 'AI 系统',
-      'themes.knowledge': '知识发现',
-      'themes.research': '研究',
-      'themes.explore': '探索',
-
-      'atlas.label': '研究图谱',
-      'atlas.footer': '知识系统 · 研究主题 · 语义关系',
-
-      'writing.label': '写作与笔记',
-      'writing.1.tag': '智能体系统',
-      'writing.1.title': '论智能体架构：从工具调用到自主工作流',
-      'writing.2.tag': '知识发现',
-      'writing.2.title': '知识图谱如何助力研究导航',
-      'writing.3.tag': '系统',
-      'writing.3.title': '多智能体环境中的并发模式',
-      'writing.4.tag': '研究',
-      'writing.4.title': '语义依赖：规则系统中隐藏的结构',
-
-      'modal.close': '关闭',
-      'modal.overview': '概述',
-      'modal.tech': '技术栈',
-      'modal.arch': '架构',
-      'modal.highlights': '亮点',
-      'modal.back': '返回首页',
-
-      'keywords': ['AI Agent','知识图谱','研究映射','RAG','LangGraph','MCP','系统','并发','语义一致性','发现','架构','设计','复杂系统','知识发现','人机协作']
-    },
-    en: {
-      'nav.about': 'About',
-      'nav.projects': 'Projects',
-      'nav.atlas': 'Atlas',
-      'nav.writing': 'Writing',
-
-      'hero.tag': 'Wang Bo Archive',
-      'hero.sub': 'Exploring AI Systems, Knowledge Discovery, and Complex Architectures. Research-driven builder focused on how knowledge is organized, discovered, and utilized.',
-      'hero.portrait': 'Wang Bo · Southeast University',
-      'hero.uni': 'Southeast University',
-      'hero.projects': 'Featured Projects',
-      'hero.scroll': 'Scroll',
-
-      'about.label': 'About',
-      'about.philosophy.title': 'Philosophy',
-      'about.philosophy.desc': 'I ask <em>why</em> systems are designed the way they are — not just how to use them.',
-      'about.philosophy.1': 'First Principles thinking',
-      'about.philosophy.2': 'System-level perspective',
-      'about.philosophy.3': 'Continuous deep exploration',
-      'about.philosophy.4': 'Mechanism over surface',
-      'about.research.title': 'Research Interests',
-      'about.research.1': 'Agent Architecture & Workflow',
-      'about.research.2': 'Multi-Agent Collaboration',
-      'about.research.3': 'Knowledge Organization & Discovery',
-      'about.research.4': 'Semantic Consistency & Dependency',
-      'about.research.5': 'Complex Systems Evolution',
-      'about.research.6': 'Human–AI Collaboration',
-      'about.explore.title': 'Current Explorations',
-      'about.explore.1': 'AI Native Systems',
-      'about.explore.2': 'Knowledge Discovery Platforms',
-      'about.explore.3': 'Semantic Dependency Modeling',
-      'about.explore.4': 'Research Infrastructure',
-      'about.explore.5': 'Agent-based Software Engineering',
-      'about.phrase': 'I focus on how knowledge is organized, discovered, and utilized — and how agent systems continuously collaborate within complex environments.',
-
-      'projects.label': 'Featured Projects',
-      'projects.graphsci.tagline': 'Research Discovery Operating System — Knowledge graph, research pathfinding, academic relationship exploration',
-      'projects.graphsci.domain': 'Knowledge Discovery',
-      'projects.homemind.tagline': 'AI Native Smart Home OS — LangGraph, RAG, BSR multi-route recall, agent decision, cloud-edge coordination',
-      'projects.homemind.domain': 'AI Systems',
-      'projects.ascp.tagline': 'Adaptive Semantic Consistency Preservation — Dynamic dependency modeling, constrained execution, adaptive evolution',
-      'projects.ascp.domain': 'Research',
-      'projects.hausragen.tagline': 'Semantic RAG Engine for Smart Home Automation — Code retrieval, semantic clustering, multi-provider AI TAP rule generation',
-      'projects.hausragen.domain': 'AI Systems',
-      'projects.submitflow.tagline': 'CS/AI Student Job Aggregation & Application Tracking — 500+ companies, AI recommendation engine, automated tracking',
-      'projects.submitflow.domain': 'Full-Stack Product',
-      'projects.deepintel.tagline': 'Hallucination-Resistant Research Assistant — Multi-route retrieval, query routing, evidence aggregation, knowledge verification',
-      'projects.deepintel.domain': 'AI Systems',
-
-      'themes.ai': 'AI Systems',
-      'themes.knowledge': 'Knowledge Discovery',
-      'themes.research': 'Research',
-      'themes.explore': 'Exploration',
-
-      'atlas.label': 'Research Atlas',
-      'atlas.footer': 'Knowledge Systems · Research Topics · Semantic Relationships',
-
-      'writing.label': 'Writing & Notes',
-      'writing.1.tag': 'Agent Systems',
-      'writing.1.title': 'On Agent Architecture: From Tool Calling to Autonomous Workflows',
-      'writing.2.tag': 'Knowledge Discovery',
-      'writing.2.title': 'Why Knowledge Graphs Matter for Research Navigation',
-      'writing.3.tag': 'Systems',
-      'writing.3.title': 'Concurrency Patterns in Multi-Agent Environments',
-      'writing.4.tag': 'Research',
-      'writing.4.title': 'Semantic Dependency: The Hidden Structure in Rule Systems',
-
-      'modal.close': 'Close',
-      'modal.overview': 'Overview',
-      'modal.tech': 'Tech Stack',
-      'modal.arch': 'Architecture',
-      'modal.highlights': 'Highlights',
-      'modal.back': 'Back to Home',
-
-      'keywords': ['AI Agent','Knowledge Graph','Research Mapping','RAG','LangGraph','MCP','Systems','Concurrency','Semantic Consistency','Discovery','Architecture','Design','Complex Systems','Knowledge Discovery','Human-AI Collaboration']
-    }
-  };
-
-  var currentLang = 'en';
-  var currentTheme = 'light';
-
-  function t(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || (I18N['en'][key]) || key;
-  }
-
-  function applyI18n() {
-    var els = document.querySelectorAll('[data-i18n]');
-    els.forEach(function(el) {
-      var key = el.getAttribute('data-i18n');
-      if (key === 'keywords') return; // handled separately
-      // For text that contains HTML (like <em>), use innerHTML
-      var val = t(key);
-      if (typeof val === 'string' && val.indexOf('<') >= 0) {
-        el.innerHTML = val;
-      } else {
-        el.textContent = val;
-      }
-    });
-    // Rebuild keyword cloud
-    buildKeywordCloud();
-    // Update lang button text
-    document.getElementById('btnLang').textContent = currentLang === 'zh' ? 'EN' : '中文';
-    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
-  }
-
-  /* ============================================================
-     THEME
-     ============================================================ */
-  function setTheme(theme) {
-    currentTheme = theme;
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('wb-theme', theme);
-    document.getElementById('btnTheme').textContent = theme === 'dark' ? '◑' : '◐';
-    // Update SVG colors
-    updateAtlasColors();
-  }
-
-  function updateMermaidTheme() {
-    var isDark = currentTheme === 'dark';
-    var vars = isDark ? mermaidDark : mermaidLight;
-    initMermaid(vars);
-  }
-  function toggleTheme() {
-    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    updateMermaidTheme();
-  }
-
-  /* ============================================================
-     LANGUAGE
-     ============================================================ */
-  function setLang(lang) {
-    currentLang = lang;
-    localStorage.setItem('wb-lang', lang);
-    applyI18n();
-  }
-
-  function toggleLang() {
-    setLang(currentLang === 'zh' ? 'en' : 'zh');
-  }
-
-  /* ============================================================
-     MAINFRAME MODE
-     ============================================================ */
-  var MODE_KEY = 'wb-mode';
-  var currentMode = 'archive';
-  var mainframeApp = document.getElementById('mainframe-app');
-  var body = document.body;
-  var allModeButtons = document.querySelectorAll('[data-mode-toggle]');
-  var modeButtons = Array.prototype.slice.call(allModeButtons).filter(function(btn) {
-    return !btn.closest('[data-mf-menu]');
-  });
-
-  function setMode(mode) {
-    currentMode = mode;
-    localStorage.setItem(MODE_KEY, mode);
-    body.classList.toggle('mode-mainframe', mode === 'mainframe');
-    if (mainframeApp) mainframeApp.setAttribute('aria-hidden', mode === 'mainframe' ? 'false' : 'true');
-    allModeButtons.forEach(function(btn) {
-      btn.textContent = mode === 'mainframe' ? 'Archive' : 'Mainframe';
-    });
-    if (mode === 'mainframe') {
-      window.scrollTo(0, 0);
-    }
-  }
-
-  function toggleMode() {
-    setMode(currentMode === 'mainframe' ? 'archive' : 'mainframe');
-  }
-
-  function useTypewriter(el, text, speed, startDelay, onDone) {
-    speed = speed || 38;
-    startDelay = startDelay || 600;
-    el.textContent = '';
-    var index = 0;
-    var done = false;
-    var timer = setTimeout(function() {
-      var interval = setInterval(function() {
-        index += 1;
-        el.textContent = text.slice(0, index);
-        if (index >= text.length) {
-          clearInterval(interval);
-          done = true;
-          if (onDone) onDone();
-        }
-      }, speed);
-    }, startDelay);
-    return function cleanup() {
-      clearTimeout(timer);
-      if (!done) el.textContent = text;
-    };
-  }
-
-  function initMainframeMode() {
-    var menu = document.querySelector('[data-mf-menu]');
-    var menuToggle = document.querySelector('[data-mf-menu-toggle]');
-    var typewriterEl = document.querySelector('[data-mf-typewriter]');
-    var actionsEl = document.querySelector('[data-mf-actions]');
-    var copyBtn = document.querySelector('[data-copy-email]');
-    var video = document.getElementById('mainframeVideo');
-    var cursor = document.querySelector('[data-mf-cursor]');
-    var videoReady = false;
-    var targetTime = 0;
-    var seeking = false;
-    var pendingSeek = false;
-    var prevX = null;
-    var typewriterCleanup = null;
-
-    if (menuToggle && menu) {
-      menuToggle.addEventListener('click', function() {
-        var open = menu.classList.toggle('is-open');
-        document.querySelector('.mf-nav').classList.toggle('is-menu-open', open);
-        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      });
-      menu.querySelectorAll('[data-mode-toggle]').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          menu.classList.remove('is-open');
-          document.querySelector('.mf-nav').classList.remove('is-menu-open');
-          toggleMode();
-        });
-      });
-    }
-
-    modeButtons.forEach(function(btn) {
-      btn.addEventListener('click', toggleMode);
-    });
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function() {
-        navigator.clipboard.writeText('hello@mainframe.co');
-      });
-    }
-
-    if (typewriterEl) {
-      typewriterCleanup = useTypewriter(
-        typewriterEl,
-        "Glad you stopped in. Good taste tends to find us. Now, what are we building?",
-        38,
-        600
-      );
-    }
-
-    window.setTimeout(function() {
-      if (actionsEl) actionsEl.classList.add('is-visible');
-    }, 400);
-
-    if (video) {
-      video.addEventListener('loadedmetadata', function() {
-        videoReady = true;
-        targetTime = 0;
-      });
-      video.addEventListener('seeked', function() {
-        seeking = false;
-        if (pendingSeek && Math.abs(video.currentTime - targetTime) > 0.01) {
-          pendingSeek = false;
-          seeking = true;
-          video.currentTime = targetTime;
-        }
-      });
-      window.addEventListener('mousemove', function(e) {
-        if (currentMode !== 'mainframe' || !videoReady) return;
-        if (prevX === null) {
-          prevX = e.clientX;
-          return;
-        }
-        var delta = e.clientX - prevX;
-        prevX = e.clientX;
-        if (!delta) return;
-        var duration = video.duration || 0;
-        if (!duration) return;
-        targetTime = Math.max(0, Math.min(duration, targetTime + (delta / window.innerWidth) * 0.8 * duration));
-        if (!seeking) {
-          seeking = true;
-          video.currentTime = targetTime;
-        } else {
-          pendingSeek = true;
-        }
-      }, { passive: true });
-      window.addEventListener('mouseleave', function() {
-        prevX = null;
-      });
-    }
-
-    var enterMainframe = function() {
-      if (typewriterCleanup) typewriterCleanup();
-      if (cursor) cursor.style.display = 'inline-block';
-    };
-    enterMainframe();
-  }
-
-  /* ============================================================
-     KEYWORD CLOUD
-     ============================================================ */
-  function buildKeywordCloud() {
-    var cloud = document.getElementById('kwCloud');
-    if (!cloud) return;
-    var keywords = I18N[currentLang].keywords;
-    cloud.innerHTML = '';
-    keywords.forEach(function(kw) {
-      var span = document.createElement('span');
-      span.className = 'kw';
-      span.textContent = kw;
-      span.setAttribute('data-tech', normalizeTechKey(kw));
-      span.addEventListener('click', function() { openTechDetail(kw); });
-      cloud.appendChild(span);
-    });
-  }
-
-  /* ============================================================
-     MODAL SYSTEM
-     ============================================================ */
-  var overlay = document.getElementById('modalOverlay');
-  var modalContent = document.getElementById('modalContent');
-  var scrollY = 0;
-
-  function openModal(html) {
-    scrollY = window.scrollY;
-    document.body.classList.add('modal-open');
-    document.body.style.top = '-' + scrollY + 'px';
-    modalContent.innerHTML = html;
-    // Render Mermaid diagrams inside modal
-    setTimeout(function() {
-      if (!hasMermaid()) return;
-      try {
-        window.mermaid.run({
-          querySelector: '#modalContent .mermaid'
-        }).then(function() {
-          // Adjust SVG for dark/light
-          updateMermaidTheme();
-        }).catch(function(e) { console.warn('Mermaid render:', e); });
-      } catch(e) {}
-    }, 80);
-    overlay.classList.remove('closing');
-    overlay.classList.add('open');
-
-    // Close button
-    var closeBtn = modalContent.querySelector('.modal-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', closeModal);
-    }
-
-    // Attach tech-tag click handlers
-    var tags = modalContent.querySelectorAll('.tech-tags span');
-    tags.forEach(function(tag) {
-      tag.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var tech = tag.getAttribute('data-tech');
-        if (tech) openTechDetail(tech);
-      });
-    });
-  }
-
-  function closeModal() {
-    overlay.classList.add('closing');
-    overlay.classList.remove('open');
-    setTimeout(function() {
-      document.body.classList.remove('modal-open');
-      document.body.style.top = '';
-      window.scrollTo(0, scrollY);
-    }, 350);
-  }
-
-  overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) closeModal();
-  });
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
-  });
-
-  /* ============================================================
-     TECH DETAIL MODAL
-     ============================================================ */
-  var TECH_DETAILS = {
-    'ai-agent': {
-      en: {
-        title: 'AI Agent',
-        subtitle: 'Autonomous intelligent agents — reasoning, tool use, and multi-step task execution',
-        overview: 'AI Agents are autonomous systems that perceive their environment, reason about goals, select and invoke tools, and execute multi-step plans. They represent a paradigm shift from static models to dynamic, goal-driven systems.',
-        tech: ['LangGraph','MCP','Tool Calling','Memory','Planning','Reflection'],
-        arch: 'flowchart LR\n    P[Perception] --> Plan[Planning] --> Tool[Tool Select] --> Exec[Execution] --> Obs[Observation] --> Ref[Reflection] --> Plan',
-        highlights: 'Stateful agent workflows with checkpoint/resume; Tool-augmented reasoning with MCP protocol; Multi-agent orchestration patterns; Long-term memory and context management'
-      },
-      zh: {
-        title: 'AI Agent',
-        subtitle: '自主智能体——推理、工具使用与多步任务执行',
-        overview: 'AI Agent 是能够感知环境、推理目标、选择并调用工具、执行多步计划的自主系统。它们代表了从静态模型到动态目标驱动系统的范式转变。',
-        tech: ['LangGraph','MCP','Tool Calling','Memory','Planning','Reflection'],
-        arch: 'flowchart LR\n    P[感知] --> Plan[规划] --> Tool[工具选择] --> Exec[执行] --> Obs[观察] --> Ref[反思] --> Plan',
-        highlights: '带检查点/恢复的有状态智能体工作流；基于 MCP 协议的工具增强推理；多智能体编排模式；长期记忆与上下文管理'
-      }
-    },
-    'knowledge-graph': {
-      en: {
-        title: 'Knowledge Graph',
-        subtitle: 'Structured semantic networks connecting entities, concepts, and their relationships',
-        overview: 'Knowledge Graphs represent information as a network of entities and their interrelations, enabling semantic querying, reasoning, and discovery. They form the backbone of modern knowledge organization systems.',
-        tech: ['Graph Databases','Semantic Web','Ontology','Entity Resolution','Graph Neural Networks','SPARQL'],
-        arch: 'flowchart LR\n    EE[Entity Extraction] --> RE[Relation Extraction] --> ER[Entity Resolution] --> GC[Graph Construction] --> SE[Semantic Enrichment] --> QI[Query & Inference]',
-        highlights: 'Semantic relationship modeling beyond keyword matching; Multi-hop reasoning across knowledge domains; Dynamic graph evolution with new information; Integration with LLM for knowledge-grounded generation'
-      },
-      zh: {
-        title: '知识图谱',
-        subtitle: '连接实体、概念及其关系的结构化语义网络',
-        overview: '知识图谱将信息表示为实体及其相互关系的网络，支持语义查询、推理和发现。它们构成了现代知识组织系统的骨干。',
-        tech: ['图数据库','语义网','本体论','实体消歧','图神经网络','SPARQL'],
-        arch: 'flowchart LR\n    EE[实体抽取] --> RE[关系抽取] --> ER[实体消歧] --> GC[图谱构建] --> SE[语义增强] --> QI[查询与推理]',
-        highlights: '超越关键词匹配的语义关系建模；跨知识域的多跳推理；新信息驱动的动态图谱演化；与 LLM 集成实现知识增强生成'
-      }
-    },
-    'rag': {
-      en: {
-        title: 'RAG (Retrieval-Augmented Generation)',
-        subtitle: 'Grounding LLM outputs in retrieved evidence to reduce hallucination',
-        overview: 'RAG combines information retrieval with language generation. Instead of relying solely on model parameters, it retrieves relevant documents from a knowledge base and conditions generation on that evidence, dramatically reducing hallucination.',
-        tech: ['Vector DB','Embedding','BM25','Reranking','Hybrid Search','Chunking'],
-        arch: 'flowchart LR\n    Q[Query] --> QR[Query Reformulation] --> MRR[Multi-Route Retrieval] --> F[Fusion] --> R[Reranking] --> CA[Context Assembly] --> GG[Grounded Generation]',
-        highlights: 'BSR (Broad Semantic Recall) multi-path architecture; Hybrid dense+sparse retrieval; Evidence attribution and citation; Adaptive chunking strategies'
-      },
-      zh: {
-        title: 'RAG（检索增强生成）',
-        subtitle: '将 LLM 输出锚定在检索到的证据上，减少幻觉',
-        overview: 'RAG 将信息检索与语言生成相结合。它不单纯依赖模型参数，而是从知识库中检索相关文档，并以这些证据为条件进行生成，大幅减少幻觉。',
-        tech: ['向量数据库','Embedding','BM25','重排序','混合搜索','分块'],
-        arch: 'flowchart LR\n    Q[查询] --> QR[查询改写] --> MRR[多路召回] --> F[融合] --> R[重排序] --> CA[上下文组装] --> GG[证据增强生成]',
-        highlights: 'BSR（广度语义召回）多路径架构；混合稠密+稀疏检索；证据溯源与引用；自适应分块策略'
-      }
-    },
-    'langgraph': {
-      en: {
-        title: 'LangGraph',
-        subtitle: 'Stateful, graph-based agent orchestration framework',
-        overview: 'LangGraph models agent workflows as directed graphs where nodes represent computation steps and edges represent conditional transitions. It provides built-in support for state management, checkpointing, and human-in-the-loop patterns.',
-        tech: ['StateGraph','Checkpointing','Conditional Edges','Subgraphs','Streaming','Human-in-the-Loop'],
-        arch: 'flowchart TD\n    SD[State Definition] --> NI[Node Implementation] --> EL[Edge Logic] --> GC[Graph Compilation] --> ES[Execution + Streaming] --> CR[Checkpoint / Resume]',
-        highlights: 'Cyclical agent workflows beyond DAG; Time-travel debugging with checkpoint replay; Nested subgraph composition; SSE streaming for real-time progress'
-      },
-      zh: {
-        title: 'LangGraph',
-        subtitle: '有状态的图式智能体编排框架',
-        overview: 'LangGraph 将智能体工作流建模为有向图，节点代表计算步骤，边代表条件转移。它提供内置的状态管理、检查点和人机协同模式支持。',
-        tech: ['StateGraph','Checkpointing','条件边','子图','流式输出','人机协同'],
-        arch: 'flowchart TD\n    SD[状态定义] --> NI[节点实现] --> EL[边逻辑] --> GC[图编译] --> ES[流式执行] --> CR[检查点 / 恢复]',
-        highlights: '超越 DAG 的环形智能体工作流；检查点回放的时间旅行调试；嵌套子图组合；SSE 流式实时进度'
-      }
-    },
-    'mcp': {
-      en: {
-        title: 'MCP (Model Context Protocol)',
-        subtitle: 'Open protocol for connecting AI models to external tools and data sources',
-        overview: 'MCP standardizes how AI models discover and interact with external tools, data sources, and services. It defines a client-server architecture where models act as clients that connect to MCP servers exposing resources, tools, and prompt templates.',
-        tech: ['JSON-RPC','Tool Definition','Resource Exposure','Stdio/HTTP Transport','Server Composition'],
-        arch: 'flowchart LR\n    C[MCP Client] --> D[Discovery] --> L[Tool/Rsrc Listing] --> S[Selection] --> I[Invocation] --> R[Result] --> CI[Context Integration]',
-        highlights: 'Universal tool interface across model providers; Dynamic tool discovery without hardcoding; Server composition for complex tool chains; Standardized error handling and logging'
-      },
-      zh: {
-        title: 'MCP（模型上下文协议）',
-        subtitle: '连接 AI 模型与外部工具和数据源的开放协议',
-        overview: 'MCP 标准化了 AI 模型发现和与外部工具、数据源、服务交互的方式。它定义了客户端-服务器架构，模型作为客户端连接到暴露资源、工具和提示模板的 MCP 服务器。',
-        tech: ['JSON-RPC','工具定义','资源暴露','Stdio/HTTP 传输','服务组合'],
-        arch: 'flowchart LR\n    C[MCP Client] --> D[发现] --> L[工具/资源列表] --> S[选择] --> I[调用] --> R[结果] --> CI[上下文集成]',
-        highlights: '跨模型提供商的通用工具接口；无需硬编码的动态工具发现；复杂工具链的服务组合；标准化错误处理和日志'
-      }
-    },
-    'concurrency': {
-      en: {
-        title: 'Concurrency',
-        subtitle: 'Managing simultaneous execution flows in complex systems',
-        overview: 'Concurrency is the art of managing multiple simultaneous execution flows — threads, processes, async tasks, and distributed workers. In the context of agent systems, it governs how multiple agents coordinate without race conditions or deadlocks.',
-        tech: ['Async/Await','Threading','Multiprocessing','Lock-free Structures','Scheduling','Message Passing'],
-        arch: 'flowchart TD\n    TD[Task Decomposition] --> S[Scheduling] --> E[Execution] --> SY[Synchronization] --> RA[Result Aggregation]',
-        highlights: 'Agent-level concurrency patterns; Lock-free data structures for high-throughput; Priority-based agent scheduling; Distributed agent coordination'
-      },
-      zh: {
-        title: '并发',
-        subtitle: '管理复杂系统中同时执行的多个流程',
-        overview: '并发是管理多个同时执行流程——线程、进程、异步任务和分布式工作器的艺术。在智能体系统语境中，它决定了多个智能体如何协调而不出现竞态条件或死锁。',
-        tech: ['Async/Await','多线程','多进程','无锁结构','调度','消息传递'],
-        arch: 'flowchart TD\n    TD[任务分解] --> S[调度] --> E[执行] --> SY[同步] --> RA[结果聚合]',
-        highlights: '智能体级并发模式；高吞吐的无锁数据结构；基于优先级的智能体调度；分布式智能体协调'
-      }
-    },
-    'semantic': {
-      en: {
-        title: 'Semantic Consistency',
-        subtitle: 'Ensuring logical coherence across interdependent rule systems',
-        overview: 'Semantic Consistency addresses the challenge of maintaining logical coherence when rules, constraints, and dependencies evolve over time. In IoT, smart home, and distributed systems, hidden dependencies between rules can cause cascading failures.',
-        tech: ['Dependency Graph','Constraint Solving','Reactive Systems','Formal Verification','Temporal Logic'],
-        arch: 'flowchart TD\n    RR[Rule Registration] --> DD[Dependency Discovery] --> CD[Conflict Detection] --> CE[Consistency Enforcement] --> AE[Adaptive Evolution]',
-        highlights: 'Automatic hidden dependency discovery; Real-time constraint propagation; Adaptive consistency under rule changes; Cascading failure prevention'
-      },
-      zh: {
-        title: '语义一致性',
-        subtitle: '确保相互依赖的规则系统保持逻辑一致',
-        overview: '语义一致性解决规则、约束和依赖随时间演化时如何保持逻辑一致性的挑战。在物联网、智能家居和分布式系统中，规则之间的隐藏依赖可能导致级联故障。',
-        tech: ['依赖图','约束求解','响应式系统','形式化验证','时序逻辑'],
-        arch: 'flowchart TD\n    RR[规则注册] --> DD[依赖发现] --> CD[冲突检测] --> CE[一致性执行] --> AE[自适应演化]',
-        highlights: '自动隐藏依赖发现；实时约束传播；规则变更下的自适应一致性；级联故障预防'
-      }
-    },
-    'systems': {
-      en: {
-        title: 'Systems Design',
-        subtitle: 'Architecting complex software systems from first principles',
-        overview: 'Systems Design is the discipline of structuring complex software to meet functional and non-functional requirements. It spans operating systems, distributed systems, databases, and the architectural patterns that make them reliable, scalable, and maintainable.',
-        tech: ['OS Design','Distributed Systems','Scheduling','Memory Management','Networking','Fault Tolerance'],
-        highlights: 'First-principles approach to system architecture; Deep understanding of OS internals; Distributed consistency and consensus; Performance profiling and optimization'
-      },
-      zh: {
-        title: '系统设计',
-        subtitle: '从第一性原理构建复杂软件系统',
-        overview: '系统设计是构建复杂软件以满足功能和非功能需求的学科。它涵盖操作系统、分布式系统、数据库，以及使它们可靠、可扩展和可维护的架构模式。',
-        tech: ['操作系统设计','分布式系统','调度','内存管理','网络','容错'],
-        highlights: '第一性原理系统架构方法；深入理解操作系统内部机制；分布式一致性与共识；性能分析与优化'
-      }
-    }
-  };
-
-  var TECH_KEY_ALIASES = {
-    'ai agent': 'ai-agent',
-    'ai-agent': 'ai-agent',
-    '知识图谱': 'knowledge-graph',
-    'knowledge graph': 'knowledge-graph',
-    'knowledge-graph': 'knowledge-graph',
-    '研究映射': 'research-mapping',
-    'research mapping': 'research-mapping',
-    'research-mapping': 'research-mapping',
-    'rag': 'rag',
-    'langgraph': 'langgraph',
-    'mcp': 'mcp',
-    '系统': 'systems',
-    'systems': 'systems',
-    'system': 'systems',
-    '并发': 'concurrency',
-    'concurrency': 'concurrency',
-    '语义一致性': 'semantic',
-    'semantic consistency': 'semantic',
-    'semantic-consistency': 'semantic',
-    '发现': 'discovery',
-    'discovery': 'discovery',
-    '架构': 'architecture',
-    'architecture': 'architecture',
-    '设计': 'design',
-    'design': 'design',
-    '复杂系统': 'complex-systems',
-    'complex systems': 'complex-systems',
-    'complex-systems': 'complex-systems',
-    '知识发现': 'knowledge-discovery',
-    'knowledge discovery': 'knowledge-discovery',
-    'knowledge-discovery': 'knowledge-discovery',
-    '人机协作': 'human-ai-collaboration',
-    'human-ai collaboration': 'human-ai-collaboration',
-    'human-ai-collaboration': 'human-ai-collaboration'
-  };
-
-  function normalizeTechKey(techName) {
-    var raw = String(techName || '').trim();
-    var lower = raw.toLowerCase();
-    if (TECH_KEY_ALIASES[lower]) return TECH_KEY_ALIASES[lower];
-    var asciiKey = lower.replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-    return TECH_KEY_ALIASES[asciiKey] || asciiKey;
-  }
-
-  function formatHighlights(text) {
-    // Split on literal backslash-n backslash-n sequences (from JS string escapes)
-    var paras = text.split(/\n\n/);
-    return paras.map(function(p) {
-      p = p.trim();
-      if (!p) return '';
-      // Convert `code` spans
-      p = p.replace(/`([^`]+)`/g, '<code class="hl-code">$1</code>');
-      // Try to extract a header: text before the first colon followed by space
-      // Pattern: `Header`: rest of description
-      var headerMatch = p.match(/^<code class="hl-code">([^<]+)<\/code>:\s*(.*)/);
-      if (!headerMatch) {
-        // Try without code tag
-        headerMatch = p.match(/^`([^`]+)`:\s*(.*)/);
-        if (headerMatch) {
-          return '<div class="hl-point"><span class="hl-point-header"><code class="hl-code">' + headerMatch[1] + '</code></span><span class="hl-point-body">' + headerMatch[2] + '</span></div>';
-        }
-      } else {
-        return '<div class="hl-point"><span class="hl-point-header"><code class="hl-code">' + headerMatch[1] + '</code></span><span class="hl-point-body">' + headerMatch[2] + '</span></div>';
-      }
-      // Fallback: just render as body text
-      return '<div class="hl-point"><span class="hl-point-body">' + p + '</span></div>';
-    }).join('');
-  }
-
-  function openTechDetail(techName) {
-    var key = normalizeTechKey(techName);
-    if (!key) return;
-    // Try to match
-    var detail = TECH_DETAILS[key];
-    if (!detail) {
-      // fuzzy match
-      var keys = Object.keys(TECH_DETAILS);
-      for (var i = 0; i < keys.length; i++) {
-        if (keys[i].indexOf(key) >= 0 || key.indexOf(keys[i]) >= 0) {
-          detail = TECH_DETAILS[keys[i]];
-          break;
-        }
-      }
-    }
-    if (!detail) return;
-
-    var d = detail[currentLang] || detail['en'];
-    var techTags = d.tech.map(function(t) {
-      return '<span data-tech="' + normalizeTechKey(t) + '">' + t + '</span>';
-    }).join('');
-
-    var html = '<button class="modal-close">&times;</button>';
-    html += '<div class="modal-tag">' + t('nav.atlas') + ' · Tech</div>';
-    html += '<h2 class="modal-title">' + d.title + '</h2>';
-    html += '<p class="modal-subtitle">' + d.subtitle + '</p>';
-    html += '<div class="modal-section"><h4>' + t('modal.overview') + '</h4><p>' + d.overview + '</p></div>';
-    html += '<div class="modal-section"><h4>' + t('modal.tech') + '</h4><div class="tech-tags">' + techTags + '</div></div>';
-    if (d.arch) {
-      html += '<div class="modal-section"><h4>' + t('modal.arch') + '</h4><div class="mermaid-container"><div class="mermaid">' + d.arch + '</div></div></div>';
-    }
-    html += '<div class="modal-section"><h4>' + t('modal.highlights') + '</h4><div class="modal-highlights">' + formatHighlights(d.highlights) + '</div></div>';
-
-    openModal(html);
-  }
-
-  Object.assign(TECH_DETAILS, {
-    'research-mapping': {
-      en: { title:'Research Mapping', subtitle:'Turning scattered literature into navigable research terrain',
-        overview:'Research mapping organizes papers, concepts, methods, datasets, and open problems into a spatial and semantic structure. In GraphSci, it supports pathfinding across academic relationships instead of treating search results as a flat ranked list.',
-        tech:['Knowledge Graph', 'Citation Network', 'Topic Modeling', 'Research Pathfinding', 'Semantic Edges'],
-        arch:'flowchart LR\n    Papers[Papers] --> Extract[Concept Extraction]\n    Extract --> Map[Research Map]\n    Map --> Paths[Pathfinding]\n    Map --> Gaps[Gap Discovery]',
-        highlights:'Maps papers to concepts and methods; Exposes adjacent research paths; Helps identify missing links and research gaps; Turns literature review into an exploratory workflow' },
-      zh: { title:'研究映射', subtitle:'把分散文献转化为可导航的研究地形',
-        overview:'研究映射不是简单罗列论文，而是把论文、概念、方法、数据集和开放问题组织成带语义关系的结构。在 GraphSci 中，它用于支持跨学术关系的路径发现，让研究者看到“从哪里来、往哪里去、哪里还有空白”。',
-        tech:['知识图谱', '引用网络', '主题建模', '研究路径发现', '语义边'],
-        arch:'flowchart LR\n    Papers[论文] --> Extract[概念抽取]\n    Extract --> Map[研究地图]\n    Map --> Paths[路径发现]\n    Map --> Gaps[空白识别]',
-        highlights:'将论文映射到概念、方法和问题；暴露相邻研究路径；帮助识别缺失连接和研究空白；把文献综述变成可探索的工作流' }
-    },
-    'discovery': {
-      en: { title:'Discovery', subtitle:'Finding non-obvious links, gaps, and next moves in knowledge spaces',
-        overview:'Discovery is the workflow layer that surfaces useful relationships which are not visible through keyword search alone: adjacent topics, weak signals, methodological bridges, and unexplored combinations.',
-        tech:['Graph Traversal', 'Hybrid Search', 'Reranking', 'Gap Analysis', 'Evidence Surfacing'],
-        arch:'flowchart LR\n    Query[Intent] --> Retrieve[Hybrid Retrieval]\n    Retrieve --> Link[Relation Mining]\n    Link --> Rank[Novelty Ranking]\n    Rank --> Insight[Discovery]',
-        highlights:'Combines retrieval with relationship mining; Prioritizes novelty and evidence; Supports research gap analysis; Connects search, graph traversal, and reasoning' },
-      zh: { title:'发现', subtitle:'在知识空间中找到非显而易见的连接、空白与下一步',
-        overview:'发现层关注关键词搜索看不到的关系：相邻主题、弱信号、方法迁移路径、尚未被充分探索的组合。它把检索结果进一步组织成可解释的线索，而不是只返回相似文本。',
-        tech:['图遍历', '混合检索', '重排序', '空白分析', '证据浮现'],
-        arch:'flowchart LR\n    Query[研究意图] --> Retrieve[混合检索]\n    Retrieve --> Link[关系挖掘]\n    Link --> Rank[新颖性排序]\n    Rank --> Insight[发现]',
-        highlights:'结合检索与关系挖掘；按新颖性和证据强度排序；支持研究空白分析；连接搜索、图遍历和推理流程' }
-    },
-    'architecture': {
-      en: { title:'Architecture', subtitle:'How system boundaries, data flow, and control flow are shaped',
-        overview:'Architecture describes the durable structure of a system: module boundaries, data ownership, control flow, failure handling, and integration surfaces. Across these projects, architecture is treated as a reasoning tool, not just a diagram.',
-        tech:['Bounded Contexts', 'BFF', 'Event Flow', 'Sagas', 'API Contracts', 'State Machines'],
-        arch:'flowchart TD\n    Goals[System Goals] --> Boundaries[Boundaries]\n    Boundaries --> Data[Data Ownership]\n    Boundaries --> Flow[Control Flow]\n    Flow --> Reliability[Reliability]',
-        highlights:'Clarifies ownership and change boundaries; Makes failure paths explicit; Separates frontend, BFF, AI services, and persistence; Uses contracts to keep modules evolvable' },
-      zh: { title:'架构', subtitle:'系统边界、数据流与控制流如何被塑形',
-        overview:'架构描述系统中长期稳定的结构：模块边界、数据归属、控制流、失败处理和集成接口。在这些项目里，架构不是装饰性的图，而是帮助判断复杂系统如何演化的推理工具。',
-        tech:['边界上下文', 'BFF', '事件流', 'Saga', 'API 契约', '状态机'],
-        arch:'flowchart TD\n    Goals[系统目标] --> Boundaries[边界]\n    Boundaries --> Data[数据归属]\n    Boundaries --> Flow[控制流]\n    Flow --> Reliability[可靠性]',
-        highlights:'明确所有权和变更边界；显式表达失败路径；分离前端、BFF、AI 服务和持久化；用契约保持模块可演化' }
-    },
-    'design': {
-      en: { title:'Design', subtitle:'Interaction, information structure, and product judgment for research tools',
-        overview:'Design here means more than visual styling. It covers how complex information is arranged, how users move between views, and how AI assistance stays legible, controllable, and useful inside dense workflows.',
-        tech:['Information Architecture', 'Workflow Design', 'Interaction States', 'Editorial UI', 'Human Control'],
-        arch:'flowchart LR\n    Need[User Need] --> IA[Information Architecture]\n    IA --> Flow[Workflow]\n    Flow --> UI[Interface]\n    UI --> Feedback[Feedback Loop]',
-        highlights:'Organizes dense research states for scanning; Keeps AI actions visible and reversible; Uses calm interaction patterns for repeated work; Treats layout as part of reasoning' },
-      zh: { title:'设计', subtitle:'研究工具中的交互、信息结构与产品判断',
-        overview:'这里的设计不只是视觉样式，而是复杂信息如何组织、用户如何在不同视图之间移动、AI 辅助如何保持可理解、可控制、可追溯。它服务于高密度研究工作流，而不是营销式展示。',
-        tech:['信息架构', '工作流设计', '交互状态', '编辑式 UI', '人类控制权'],
-        arch:'flowchart LR\n    Need[用户需求] --> IA[信息架构]\n    IA --> Flow[工作流]\n    Flow --> UI[界面]\n    UI --> Feedback[反馈闭环]',
-        highlights:'组织高密度研究状态便于扫描；让 AI 行为可见且可撤回；使用适合重复工作的安静交互；把布局作为推理的一部分' }
-    },
-    'complex-systems': {
-      en: { title:'Complex Systems', subtitle:'Many interacting parts, nonlinear effects, and evolving behavior',
-        overview:'Complex systems emerge when many components interact through feedback loops: agent workflows, rule engines, research graphs, and distributed services. The core challenge is not one component, but the behavior that appears between components.',
-        tech:['Feedback Loops', 'Dependency Graphs', 'Emergence', 'Simulation', 'Observability', 'Control'],
-        arch:'flowchart TD\n    Parts[Components] --> Interact[Interactions]\n    Interact --> Feedback[Feedback]\n    Feedback --> Behavior[Emergent Behavior]\n    Behavior --> Control[Control Strategy]',
-        highlights:'Models interactions rather than isolated modules; Tracks cascading effects and hidden dependencies; Uses observability to understand emergent behavior; Designs control points without over-centralizing' },
-      zh: { title:'复杂系统', subtitle:'多组件交互、非线性影响与持续演化的行为',
-        overview:'复杂系统来自大量组件通过反馈环相互作用：智能体工作流、规则引擎、研究图谱和分布式服务都属于这个范畴。真正的难点不是单个组件，而是组件之间涌现出的行为。',
-        tech:['反馈环', '依赖图', '涌现', '仿真', '可观测性', '控制策略'],
-        arch:'flowchart TD\n    Parts[组件] --> Interact[交互]\n    Interact --> Feedback[反馈]\n    Feedback --> Behavior[涌现行为]\n    Behavior --> Control[控制策略]',
-        highlights:'建模组件之间的相互作用；追踪级联影响和隐藏依赖；用可观测性理解涌现行为；设计控制点但避免过度中心化' }
-    },
-    'knowledge-discovery': {
-      en: { title:'Knowledge Discovery', subtitle:'Extracting structure, evidence, and insight from large knowledge spaces',
-        overview:'Knowledge discovery combines retrieval, graph modeling, semantic enrichment, and human judgment to transform large corpora into usable research insight. It is broader than search: the goal is to expose structure and direction.',
-        tech:['Retrieval', 'Knowledge Graph', 'Entity Linking', 'Semantic Search', 'Evidence Aggregation'],
-        arch:'flowchart LR\n    Corpus[Corpus] --> Extract[Extraction]\n    Extract --> Graph[Knowledge Graph]\n    Graph --> Search[Semantic Search]\n    Search --> Insight[Insight]',
-        highlights:'Turns unstructured corpora into navigable structures; Connects entities, methods, and claims; Supports evidence-grounded synthesis; Bridges RAG, graphs, and research workflows' },
-      zh: { title:'知识发现', subtitle:'从大规模知识空间中抽取结构、证据与洞察',
-        overview:'知识发现结合检索、图建模、语义增强和人的判断，把大规模语料转化为可使用的研究洞察。它比搜索更进一步：目标是暴露结构、关系和下一步方向。',
-        tech:['检索', '知识图谱', '实体链接', '语义搜索', '证据聚合'],
-        arch:'flowchart LR\n    Corpus[语料] --> Extract[抽取]\n    Extract --> Graph[知识图谱]\n    Graph --> Search[语义搜索]\n    Search --> Insight[洞察]',
-        highlights:'把非结构语料转成可导航结构；连接实体、方法和主张；支持基于证据的综合；桥接 RAG、图谱和研究工作流' }
-    },
-    'human-ai-collaboration': {
-      en: { title:'Human-AI Collaboration', subtitle:'Keeping people in control while AI expands the working surface',
-        overview:'Human-AI collaboration focuses on division of labor: AI proposes, retrieves, summarizes, and checks; humans set intent, judge quality, resolve ambiguity, and decide. Good collaboration makes AI actions inspectable rather than magical.',
-        tech:['Human-in-the-Loop', 'Review Workflows', 'Provenance', 'Explainability', 'Control Surfaces'],
-        arch:'flowchart LR\n    Human[Human Intent] --> AI[AI Assistance]\n    AI --> Evidence[Evidence]\n    Evidence --> Review[Human Review]\n    Review --> Decision[Decision]',
-        highlights:'Preserves human judgment at decision points; Shows evidence and provenance; Supports review, correction, and rollback; Treats AI as a collaborator inside the workflow' },
-      zh: { title:'人机协作', subtitle:'让 AI 扩展工作面，同时保留人的控制权',
-        overview:'人机协作关注分工：AI 负责提出候选、检索、总结和校验；人负责设定意图、判断质量、处理歧义并做最终决定。好的协作不是让 AI 显得神秘，而是让它的行为可检查、可修正。',
-        tech:['人在回路', '评审工作流', '来源追踪', '可解释性', '控制界面'],
-        arch:'flowchart LR\n    Human[人的意图] --> AI[AI 辅助]\n    AI --> Evidence[证据]\n    Evidence --> Review[人工评审]\n    Review --> Decision[决策]',
-        highlights:'在关键决策点保留人的判断；展示证据和来源；支持评审、修正与回滚；把 AI 作为工作流中的协作者' }
-    },
-    'node.js': {
-      en: { title:'Node.js', subtitle:'JavaScript runtime for building fast, scalable network applications',
-        overview:'Node.js serves as the primary backend runtime in SubmitFlow (Next.js API routes + worker processes) and HausRAGen (Express API with 8-provider AI orchestration). Its event-driven, non-blocking I/O model excels at handling concurrent HTTP requests and real-time streaming.',
-        tech:['Express', 'Next.js', 'jose', 'node-cron', 'PM2', 'Event Loop'],
-        arch:'flowchart LR\n    Req[HTTP Request] --> EL[Event Loop]\n    EL --> Async[Async Handler]\n    Async --> DB[(Database)]\n    Async --> AI[AI Provider]\n    Async --> Res[Response]',
-        highlights:'Event-driven non-blocking I/O for high concurrency; Unified JS/TS across frontend and backend; jose-based Edge-compatible JWT verification; PM2 process management with zero-downtime reloads' },
-      zh: { title:'Node.js', subtitle:'构建快速、可扩展网络应用的 JavaScript 运行时',
-        overview:'Node.js 是 SubmitFlow（Next.js API 路由 + Worker 进程）和 HausRAGen（Express API + 8 提供商 AI 编排）的主要后端运行时。其事件驱动、非阻塞 I/O 模型在处理并发 HTTP 请求和实时流方面表现优异。',
-        tech:['Express', 'Next.js', 'jose', 'node-cron', 'PM2', 'Event Loop'],
-        arch:'flowchart LR\n    Req[HTTP 请求] --> EL[Event Loop]\n    EL --> Async[异步处理]\n    Async --> DB[(数据库)]\n    Async --> AI[AI 提供商]\n    Async --> Res[响应]',
-        highlights:'事件驱动非阻塞 I/O 实现高并发；前后端统一 JS/TS 语言栈；基于 jose 的 Edge 兼容 JWT 校验；PM2 进程管理支持零停机重载' }
-    },
-    'typescript': {
-      en: { title:'TypeScript', subtitle:'Typed superset of JavaScript for building robust, maintainable applications',
-        overview:'TypeScript is used across GraphSci (NestJS BFF + Next.js frontend), SubmitFlow (full-stack Next.js + edge middleware), and DeepIntel (React + Vite frontend). Static type checking catches entire classes of bugs at compile time and enables seamless API contract sharing between frontend and backend.',
-        tech:['Static Typing', 'Generics', 'Zod / Pydantic', 'tsc', 'ESLint', 'JSDoc'],
-        arch:'flowchart LR\n    TS[TypeScript Source] --> TSC[tsc Compiler]\n    TSC --> JS[JavaScript]\n    TS --> Types[Type Definitions]\n    Types --> API[API Contract Sharing]',
-        highlights:'End-to-end type safety from DB to UI; Shared API contract types across frontend/BFF; Compile-time error detection replacing runtime crashes; IDE autocompletion and refactoring at scale' },
-      zh: { title:'TypeScript', subtitle:'JavaScript 的类型超集，构建健壮、可维护的应用',
-        overview:'TypeScript 用于 GraphSci（NestJS BFF + Next.js 前端）、SubmitFlow（全栈 Next.js + Edge 中间件）和 DeepIntel（React + Vite 前端）。静态类型检查在编译时捕获整类 bug，并实现前后端 API 契约的无缝类型共享。',
-        tech:['静态类型', '泛型', 'Zod / Pydantic', 'tsc', 'ESLint', 'JSDoc'],
-        arch:'flowchart LR\n    TS[TypeScript 源码] --> TSC[tsc 编译]\n    TSC --> JS[JavaScript]\n    TS --> Types[类型定义]\n    Types --> API[API 契约共享]',
-        highlights:'从 DB 到 UI 的端到端类型安全；前后端 API 契约类型共享；编译时错误检测替代运行时崩溃；IDE 自动补全和大规模重构' }
-    },
-    'fastapi': {
-      en: { title:'FastAPI', subtitle:'High-performance Python web framework with automatic OpenAPI generation',
-        overview:'FastAPI powers DeepIntel\'s backend with async request handling, automatic OpenAPI schema generation, and SSE streaming endpoints. Its dependency injection system and Pydantic validation make it ideal for platforms requiring strict input/output contracts.',
-        tech:['ASGI', 'Pydantic', 'OpenAPI', 'SSE', 'Dependency Injection', 'uvicorn'],
-        arch:'flowchart TD\n    Req[Request] --> DI[Dependency Injection]\n    DI --> Validate[Pydantic Validation]\n    Validate --> Handler[Route Handler]\n    Handler --> SSE[SSE Stream]\n    Handler --> DB[(PostgreSQL)]',
-        highlights:'Automatic OpenAPI schema from Pydantic models; Native async/await with ASGI; Built-in SSE streaming for real-time research progress; Dependency injection for clean testability' },
-      zh: { title:'FastAPI', subtitle:'高性能 Python Web 框架，自动生成 OpenAPI',
-        overview:'FastAPI 驱动 DeepIntel 的后端，提供异步请求处理、自动 OpenAPI Schema 生成和 SSE 流式端点。其依赖注入系统和 Pydantic 校验使其成为需要严格输入/输出契约的研究平台的理想选择。',
-        tech:['ASGI', 'Pydantic', 'OpenAPI', 'SSE', '依赖注入', 'uvicorn'],
-        arch:'flowchart TD\n    Req[请求] --> DI[依赖注入]\n    DI --> Validate[Pydantic 校验]\n    Validate --> Handler[路由处理]\n    Handler --> SSE[SSE 流]\n    Handler --> DB[(PostgreSQL)]',
-        highlights:'Pydantic 模型自动生成 OpenAPI Schema；原生 async/await + ASGI；内置 SSE 流式输出实时研究进度；依赖注入便于测试' }
-    },
-    'flask': {
-      en: { title:'Flask', subtitle:'Lightweight Python WSGI micro-framework for APIs and microservices',
-        overview:'Flask serves as HausRAGen\'s ML microservice framework (port 5001), exposing semantic clustering and code retrieval endpoints with minimal overhead and lazy model loading.',
-        tech:['WSGI', 'flask-cors', 'Lazy Loading', 'JSON API', 'Blueprint', 'gunicorn'],
-        arch:'flowchart LR\n    Req[POST /semantic-cluster] --> Flask[Flask App]\n    Flask --> Lazy[Lazy Model Load]\n    Lazy --> ST[sentence-transformers]\n    ST --> Result[JSON Response]',
-        highlights:'Minimal overhead for ML microservices; Lazy model loading minimizes cold-start latency; Clean separation from Node.js API layer; Flask-CORS for cross-origin access' },
-      zh: { title:'Flask', subtitle:'轻量级 Python WSGI 微框架，用于 API 和微服务',
-        overview:'Flask 是 HausRAGen 的 ML 微服务框架（端口 5001），暴露语义聚类和代码检索端点，具有最小化开销和延迟加载模式。',
-        tech:['WSGI', 'flask-cors', '延迟加载', 'JSON API', 'Blueprint', 'gunicorn'],
-        arch:'flowchart LR\n    Req[POST /semantic-cluster] --> Flask[Flask App]\n    Flask --> Lazy[延迟加载模型]\n    Lazy --> ST[sentence-transformers]\n    ST --> Result[JSON 响应]',
-        highlights:'ML 微服务的最小化开销；延迟模型加载最小化冷启动延迟；与 Node.js API 层干净分离；Flask-CORS 跨域访问' }
-    },
-    'nestjs': {
-      en: { title:'NestJS', subtitle:'Progressive Node.js framework for building scalable server-side applications',
-        overview:'NestJS serves as GraphSci\'s BFF gateway with Module/Guard/Interceptor/Pipe architecture for auth, authorization, Problem Details, ETag, idempotency, audit logging, and SSE task streaming.',
-        tech:['Modules', 'Guards', 'Interceptors', 'Pipes', 'OpenAPI', 'SSE', 'Prisma'],
-        arch:'flowchart TD\n    Req[Request] --> Guard[Auth Guard]\n    Guard --> Pipe[Validation Pipe]\n    Pipe --> Interceptor[Logging Interceptor]\n    Interceptor --> Ctrl[Controller]\n    Ctrl --> Svc[Service Layer]\n    Svc --> DB[(PostgreSQL)]',
-        highlights:'Module-based architecture for clean BFF separation; Guards for object-level authorization; Interceptors for audit trail and ETag; Pipes for automatic request validation; Prisma ORM integration with type-safe queries' },
-      zh: { title:'NestJS', subtitle:'渐进式 Node.js 框架，构建可扩展的服务端应用',
-        overview:'NestJS 是 GraphSci 的 BFF 网关，具有 Module/Guard/Interceptor/Pipe 架构，用于认证、授权、Problem Details、ETag、幂等、审计日志和 SSE 任务流。',
-        tech:['模块', '守卫', '拦截器', '管道', 'OpenAPI', 'SSE', 'Prisma'],
-        arch:'flowchart TD\n    Req[请求] --> Guard[认证守卫]\n    Guard --> Pipe[校验管道]\n    Pipe --> Interceptor[日志拦截器]\n    Interceptor --> Ctrl[控制器]\n    Ctrl --> Svc[服务层]\n    Svc --> DB[(PostgreSQL)]',
-        highlights:'模块化架构实现 BFF 干净分离；守卫实现对象级授权；拦截器实现审计追踪和 ETag；管道自动请求校验；Prisma ORM 类型安全查询' }
-    },
-    'express': {
-      en: { title:'Express', subtitle:'Fast, unopinionated Node.js web framework',
-        overview:'Express powers HausRAGen\'s API layer (port 3000) with multi-provider AI orchestration, multer file uploads, and CORS endpoints.',
-        tech:['Middleware', 'multer', 'CORS', 'axios', 'dotenv', 'Routing'],
-        arch:'flowchart LR\n    Req[Request] --> CORS[CORS]\n    CORS --> MW[Middleware]\n    MW --> Route[Route Handler]\n    Route --> AI[AI Provider]\n    Route --> FS[File Upload]',
-        highlights:'Minimal middleware stack for low overhead; Multi-provider AI orchestration via axios; Multer-based file upload handling; Environment-aware configuration via dotenv' },
-      zh: { title:'Express', subtitle:'快速、无预设的 Node.js Web 框架',
-        overview:'Express 驱动 HausRAGen 的 API 层（端口 3000），提供多提供商 AI 编排、multer 文件上传处理和 CORS 端点。',
-        tech:['中间件', 'multer', 'CORS', 'axios', 'dotenv', '路由'],
-        arch:'flowchart LR\n    Req[请求] --> CORS[CORS]\n    CORS --> MW[中间件]\n    MW --> Route[路由处理]\n    Route --> AI[AI 提供商]\n    Route --> FS[文件上传]',
-        highlights:'最小中间件栈低开销；基于 axios 的多提供商 AI 编排；Multer 文件上传处理；dotenv 环境感知配置' }
-    },
-    'react': {
-      en: { title:'React', subtitle:'Component-based UI library for building interactive user interfaces',
-        overview:'React powers GraphSci, SubmitFlow, and DeepIntel frontends with component composition, hooks, and concurrent rendering for complex research workbench UIs.',
-        tech:['Hooks', 'Server Components', 'TanStack Query', 'Radix Primitives', 'Zustand', 'Concurrent Rendering'],
-        arch:'flowchart TD\n    Comp[Component Tree] --> Hooks[Hooks]\n    Hooks --> State[State]\n    State --> Query[TanStack Query]\n    Query --> API[API Client]\n    API --> BFF[NestJS / Next.js BFF]',
-        highlights:'Server Components for zero-JS content; TanStack Query for server-state caching; Radix Primitives for accessible UI components; Zustand for lightweight client state' },
-      zh: { title:'React', subtitle:'基于组件的 UI 库，构建交互式用户界面',
-        overview:'React 驱动 GraphSci、SubmitFlow 和 DeepIntel 的前端，组件组合、Hooks 和并发渲染使复杂研究工作台 UI 成为可能。',
-        tech:['Hooks', 'Server Components', 'TanStack Query', 'Radix Primitives', 'Zustand', '并发渲染'],
-        arch:'flowchart TD\n    Comp[组件树] --> Hooks[Hooks]\n    Hooks --> State[状态]\n    State --> Query[TanStack Query]\n    Query --> API[API Client]\n    API --> BFF[NestJS / Next.js BFF]',
-        highlights:'Server Components 实现零 JS 内容；TanStack Query 服务端状态缓存；Radix Primitives 可访问 UI 组件；Zustand 轻量客户端状态' }
-    },
-    'next.js': {
-      en: { title:'Next.js', subtitle:'React framework with hybrid static & server rendering',
-        overview:'Next.js 14 App Router serves GraphSci and SubmitFlow with layouts, streaming, Server Components, Edge middleware, and Route Handlers.',
-        tech:['App Router', 'Server Components', 'Edge Runtime', 'Route Handlers', 'Middleware', 'SSR/SSG'],
-        arch:'flowchart TD\n    Req[Request] --> MW[Edge Middleware]\n    MW --> Router[App Router]\n    Router --> SC[Server Component]\n    Router --> CC[Client Component]\n    SC --> DB[(Database)]\n    CC --> API[Route Handler]',
-        highlights:'App Router with nested layouts for workbench UI; Edge Runtime for sub-millisecond auth middleware; Server Components reduce client JS bundle; Route Handlers replace traditional API routes' },
-      zh: { title:'Next.js', subtitle:'React 框架，混合静态和服务端渲染',
-        overview:'Next.js 14 App Router 是 GraphSci 和 SubmitFlow 的全栈基础，提供布局、流式输出、Server Components、Edge 中间件和 Route Handlers。',
-        tech:['App Router', 'Server Components', 'Edge Runtime', 'Route Handlers', '中间件', 'SSR/SSG'],
-        arch:'flowchart TD\n    Req[请求] --> MW[Edge 中间件]\n    MW --> Router[App Router]\n    Router --> SC[Server Component]\n    Router --> CC[Client Component]\n    SC --> DB[(数据库)]\n    CC --> API[Route Handler]',
-        highlights:'App Router 嵌套布局实现工作台 UI；Edge Runtime 亚毫秒认证中间件；Server Components 减少客户端 JS；Route Handlers 替代传统 API 路由' }
-    },
-    'tailwind-css': {
-      en: { title:'Tailwind CSS', subtitle:'Utility-first CSS framework for rapidly building custom designs',
-        overview:'Tailwind CSS provides the design system foundation for GraphSci (editorial research UI) and SubmitFlow (high-contrast job board).',
-        tech:['Utility Classes', 'JIT Compiler', 'Design Tokens', 'Responsive', 'Dark Mode', '@apply'],
-        arch:'flowchart LR\n    Classes[Utility Classes] --> JIT[JIT Compiler]\n    JIT --> CSS[Minimal CSS]\n    CSS --> Design[Design System]',
-        highlights:'JIT compiler generates only used CSS; Design tokens enforce Swiss editorial consistency; Built-in dark mode with class strategy; Responsive prefixes for all breakpoints' },
-      zh: { title:'Tailwind CSS', subtitle:'实用优先的 CSS 框架，快速构建自定义设计',
-        overview:'Tailwind CSS 为 GraphSci（编辑级研究 UI）和 SubmitFlow（高对比度职位面板）提供设计系统基础。',
-        tech:['实用类', 'JIT 编译器', 'Design Tokens', '响应式', '深色模式', '@apply'],
-        arch:'flowchart LR\n    Classes[实用类] --> JIT[JIT 编译器]\n    JIT --> CSS[最小化 CSS]\n    CSS --> Design[设计系统]',
-        highlights:'JIT 编译器仅生成使用的 CSS；Design Token 强制 Swiss 编辑一致性；内置 class 策略深色模式；所有断点的响应式前缀' }
-    },
-    'postgresql': {
-      en: { title:'PostgreSQL', subtitle:'Advanced open-source relational database with powerful extensions',
-        overview:'PostgreSQL serves as the primary database across GraphSci, DeepIntel, and SubmitFlow with pgvector, full-text search, JSONB, CTE queries, and row-level security.',
-        tech:['pgvector', 'Full-Text Search', 'JSONB', 'CTE', 'ACID', 'Row-Level Security'],
-        arch:'flowchart TD\n    App[Application] --> Pool[Connection Pool]\n    Pool --> PG[(PostgreSQL)]\n    PG --> Vector[pgvector Index]\n    PG --> FTS[Full-Text Search]\n    PG --> JSON[JSONB Metadata]',
-        highlights:'pgvector unifies vector + relational queries in one DB; Full-text search for paper/company discovery; JSONB for flexible metadata without schema migration; Row-level security for multi-tenant isolation; CTE-based complex recommendation queries' },
-      zh: { title:'PostgreSQL', subtitle:'先进的开源关系型数据库，强大的扩展生态',
-        overview:'PostgreSQL 是 GraphSci、DeepIntel 和 SubmitFlow 的主数据库，具有 pgvector、全文搜索、JSONB、CTE 查询和行级安全。',
-        tech:['pgvector', '全文搜索', 'JSONB', 'CTE', 'ACID', '行级安全'],
-        arch:'flowchart TD\n    App[应用] --> Pool[连接池]\n    Pool --> PG[(PostgreSQL)]\n    PG --> Vector[pgvector 索引]\n    PG --> FTS[全文搜索]\n    PG --> JSON[JSONB 元数据]',
-        highlights:'pgvector 统一向量+关系查询；全文搜索论文/公司发现；JSONB 灵活元数据无需 Schema 迁移；行级安全多租户隔离；CTE 复杂推荐查询' }
-    },
-    'pgvector': {
-      en: { title:'pgvector', subtitle:'Open-source vector similarity search extension for PostgreSQL',
-        overview:'pgvector extends PostgreSQL with ANN indexing, powering RAG retrieval in GraphSci and DeepIntel with co-located vectors and business data.',
-        tech:['IVFFlat', 'HNSW', 'Cosine Distance', 'L2 Distance', 'Inner Product', 'Hybrid Search'],
-        arch:'flowchart LR\n    Query[Query Embedding] --> Index[pgvector Index]\n    Index --> ANN[ANN Search]\n    ANN --> Filter[JOIN Business Data]\n    Filter --> Results[Ranked Results]',
-        highlights:'Co-located vectors with business data in one DB; IVFFlat and HNSW index types; Cosine/L2/inner product distance metrics; Single SQL query combines vector search + relational filters' },
-      zh: { title:'pgvector', subtitle:'PostgreSQL 的开源向量相似度搜索扩展',
-        overview:'pgvector 扩展 PostgreSQL 以支持 ANN 索引，驱动 GraphSci 和 DeepIntel 的 RAG 检索，向量与业务数据共存一处。',
-        tech:['IVFFlat', 'HNSW', '余弦距离', 'L2 距离', '内积', '混合搜索'],
-        arch:'flowchart LR\n    Query[查询嵌入] --> Index[pgvector 索引]\n    Index --> ANN[ANN 搜索]\n    ANN --> Filter[JOIN 业务数据]\n    Filter --> Results[排序结果]',
-        highlights:'向量与业务数据共存同一数据库；IVFFlat 和 HNSW 索引类型；余弦/L2/内积距离度量；单 SQL 查询组合向量搜索+关系过滤' }
-    },
-  });
-
-  /* ============================================================
-     PROJECT DETAIL MODAL
-     ============================================================ */
-
-  var PROJECT_DETAILS = {
-    graphsci: {
-      github: 'https://github.com/wblxr408',
-      en: {
-        title: 'GraphSci',
-        subtitle: 'Research Discovery Operating System',
-        overview: 'GraphSci is a knowledge discovery platform that transforms how researchers navigate academic literature. Unlike traditional paper search tools, GraphSci uses knowledge graphs, infinite canvas, and semantic relationship modeling to enable true research pathfinding.',
-        tech: ['Next.js','React','TypeScript','NestJS','PostgreSQL','LangGraph','Knowledge Graph','OpenAPI','SSE','Temporal'],
-        arch: 'flowchart TD\n    Paper[Papers] --> KG[Knowledge Graph]\n    Authors[Authors] --> KG\n    Methods[Methods] --> KG\n    KG --> Canvas[Infinite Canvas]\n    KG --> Explore[Semantic Exploration]\n    Canvas --> Path[Research Pathfinding]\n    Explore --> Path\n    Path --> Disc[Discovery]',
-        highlights: '`8 Research Spaces`: Explore (infinite canvas + knowledge graph), Reasoning (argument DAG with logical edges), Create (idea seeds → expand/merge/send-to-critique), Critique (multi-lens manuscript review with evidence requests), Validate (reproducibility plans with step-level evidence), Consensus (topics → candidates → viewpoints → voting), Memory Forest (branching memory trees with merge/diff), AI Everywhere (context-aware AI layer with privacy boundaries)\\n\\n`Data Architecture`: PostgreSQL + pgvector + Prisma unified data layer — 136 OpenAPI contracts, short-transaction + outbox/inbox + Temporal saga, `If-Match` optimistic concurrency on every `DELETE`, aggregate-root-aligned lock ordering\\n\\n`BFF Separation`: NestJS TypeScript BFF (auth, authorization, Problem Details, ETag, idempotency, audit, SSE task streaming) cleanly separated from Python AI/RAG internal services — frontend never touches A2A/MCP/LangGraph directly\\n\\n`Context-Aware AI`: Automatic context recognition per research space, privacy boundary enforcement for private manuscripts, granular knowledge layer gating (Personal/Project/Team), redaction-controlled external search for draft papers\\n\\n`Task Engine`: Temporal for durable long-task execution with retry/cancel/resume/human checkpoint, BullMQ for low-risk short jobs, SSE event stream for frontend progress — BFF projects Temporal events into product-semantic task views',
-      },
-      zh: {
-        title: 'GraphSci',
-        subtitle: '研究探索操作系统',
-        overview: 'GraphSci 是一个知识发现平台，彻底改变了研究者导航学术文献的方式。不同于传统的论文搜索工具，GraphSci 使用知识图谱、无限画布和语义关系建模来实现真正的研究路径发现。',
-        tech: ['Next.js','React','TypeScript','NestJS','PostgreSQL','LangGraph','知识图谱','OpenAPI','SSE','Temporal'],
-        arch: 'flowchart TD\n    Paper[论文] --> KG[知识图谱]\n    Authors[作者] --> KG\n    Methods[方法] --> KG\n    KG --> Canvas[无限画布]\n    KG --> Explore[语义探索]\n    Canvas --> Path[研究路径发现]\n    Explore --> Path\n    Path --> Disc[发现]',
-        highlights: '`8 个研究空间`: Explore（无限画布+知识图谱）、Reasoning（论证 DAG + 逻辑边）、Create（idea seeds → 展开/合并/送入审判）、Critique（多维手稿评审+证据请求）、Validate（可复现性计划+步骤级证据）、Consensus（议题→候选→观点→投票）、Memory Forest（分支记忆树+合并/差异对比）、AI Everywhere（上下文感知 AI 层+隐私边界）\\n\\n`数据架构`: PostgreSQL + pgvector + Prisma 统一数据层——136 个 OpenAPI 契约、短事务+outbox/inbox+Temporal saga、所有 `DELETE` 强制 `If-Match` 乐观并发、按 aggregate root 对齐锁顺序\\n\\n`BFF 分离`: NestJS TypeScript BFF（认证、对象级授权、Problem Details、ETag、幂等、审计、SSE 任务流）与 Python AI/RAG 内部服务干净分离——前端绝不直连 A2A/MCP/LangGraph\\n\\n`Context-Aware AI`: 按研究空间自动识别上下文、私有稿件隐私边界强制、知识层级精细门控（个人/项目/团队）、草稿脱敏控制外部检索\\n\\n`任务引擎`: Temporal 承载可恢复长任务（重试/取消/恢复/人机检查点）、BullMQ 处理低风险短任务、SSE 事件流驱动前端进度——BFF 将 Temporal 事件投影为产品语义任务视图',
-      }
-    },
-    homemind: {
-      github: 'https://github.com/wblxr408/HomeMind',
-      en: {
-        title: 'HomeMind',
-        subtitle: 'AI Native Smart Home Operating System',
-        overview: 'HomeMind is an edge-first, optionally cloud-collaborative smart home agent. It understands fuzzy natural language, retains context and user preferences, invokes the cloud only when necessary while keeping execution authority on the edge, and progressively introduces automation rules.',
-        tech: ['LangGraph','RAG','Vector DB','MCP','Tool Calling','Policy Engine','Vosk','DQN','Python'],
-        arch: 'flowchart TD\n    Input[Voice / Text Input] --> Norm[Language Normalizer]\n    Norm --> BSR[BSR Recall]\n    BSR --> LSR[LSR Rerank]\n    LSR --> Router[Inference Router]\n    Router --> Privacy[Privacy Redactor]\n    Privacy --> LLM[LLM Decider]\n    LLM --> Val[Command Validator]\n    Val --> Dev[Device Controller]\n    Dev --> Store[Session / Preference Store]',
-        highlights: '`BSR + LSR + LLM Pipeline`: Broad Semantic Recall (multi-strategy candidate retrieval) → Lightweight Semantic Rerank (local fast scoring) → LLM final decision — progressive filtering minimizes cloud LLM calls\\n\\n`Edge-First Architecture`: `InferenceRouter` with 4 paths: local (Vosk/on-device LLM), cloud (redacted), clarify (ask user), fallback (safe default). `PrivacyRedactor` strips PII before any cloud upload, uploads only the minimum necessary context\\n\\n`TAP Rule Engine + NL Automation`: `tap_engine.py` with `nl_to_tap.py` — users describe automation intent in natural language, system generates executable TAP rules. `tap_rules.py` manages scheduling, conflict detection, and automatic rule activation\\n\\n`Local RAG Memory Loop`: `SessionStore` + `PreferenceStore` persist structured user context. `KnowledgeBase` with vector retrieval surfaces relevant preferences during inference. Closed-loop learning — each interaction writes back to preference models\\n\\n`DQN Active Recommendation`: Deep Q-Network proactively suggests scenes/routines based on time, sensor context, and interaction history — not just reactive command execution\\n\\n`Multi-Agent Protocol`: `coordinator.py` orchestrates `specialist.py` agents via `protocols/a2a.py` (Agent-to-Agent) and `protocols/admin.py`. `bus.py` provides message-passing backbone with agent discovery',
-      },
-      zh: {
-        title: 'HomeMind',
-        subtitle: 'AI 原生智能家居操作系统',
-        overview: 'HomeMind 是一个端侧优先、可选端云协同的智能家居智能体。它能理解模糊的自然语言表达，保留上下文和用户偏好，在需要时调用云端但始终由端侧掌握执行权，并逐步引入自动化规则。',
-        tech: ['LangGraph','RAG','向量数据库','MCP','Tool Calling','策略引擎','Vosk','DQN','Python'],
-        arch: 'flowchart TD\n    Input[语音 / 文本输入] --> Norm[语言归一化]\n    Norm --> BSR[BSR 候选召回]\n    BSR --> LSR[LSR 精排]\n    LSR --> Router[推理路由]\n    Router --> Privacy[隐私脱敏]\n    Privacy --> LLM[LLM 决策]\n    LLM --> Val[指令校验]\n    Val --> Dev[设备控制]\n    Dev --> Store[会话 / 偏好存储]',
-        highlights: '`BSR + LSR + LLM 管线`: 广度语义召回（多策略候选检索）→ 轻量语义重排（本地快速打分）→ LLM 最终决策——逐级过滤最大限度减少云端 LLM 调用\\n\\n`端侧优先架构`: `InferenceRouter` 四路径：本地（Vosk/端侧 LLM）、云端（脱敏后）、澄清（反问用户）、兜底（安全默认值）。`PrivacyRedactor` 在上传云端前剥离所有 PII，仅上传最小必要上下文\\n\\n`TAP 规则引擎 + 自然语言自动化`: `tap_engine.py` + `nl_to_tap.py`——用户用自然语言描述自动化意图，系统生成可执行 TAP 规则。`tap_rules.py` 管理调度、冲突检测和自动规则激活\\n\\n`本地 RAG 记忆闭环`: `SessionStore` + `PreferenceStore` 持久化结构化用户上下文。`KnowledgeBase` 向量检索在推理时召回相关偏好。闭环学习——每次交互写回偏好模型\\n\\n`DQN 主动推荐`: 深度 Q 网络根据时间、传感器上下文和交互历史主动推荐场景/例程——不仅是响应式命令执行\\n\\n`多智能体协议`: `coordinator.py` 通过 `protocols/a2a.py`（Agent-to-Agent）和 `protocols/admin.py` 编排 `specialist.py` Agent。`bus.py` 提供消息传递骨干+Agent 发现',
-      }
-    },
-    ascp: {
-      github: 'https://github.com/wblxr408',
-      en: {
-        title: 'ASCP',
-        subtitle: 'Adaptive Semantic Consistency Preservation',
-        overview: 'ASCP is a research framework addressing a fundamental gap: existing work detects conflicts, but ASCP models how dynamic semantic dependencies continuously maintain consistency. Built upon RuleFlow (dependency discovery) and TapSync (consistency enforcement), ASCP adds adaptive evolution — the ability to self-adjust when the rule environment changes.',
-        tech: ['Dependency Modeling','Constraint Solving','Reactive Systems','Temporal Logic','Graph Theory','Formal Methods'],
-        arch: 'flowchart TD\n    RF[RuleFlow: Dependency Discovery] --> TS[TapSync: Consistency Enforcement]\n    TS --> ASCP[ASCP: Adaptive Evolution]\n    subgraph Layers[Three-Layer Architecture]\n        direction LR\n        DM[Dependency Modeling] --> CE[Constrained Execution] --> AE[Adaptive Evolution]\n    end',
-        highlights: '`Three-Layer Architecture`: RuleFlow (dependency discovery via static rule analysis) → TapSync (real-time constraint enforcement at execution time) → ASCP (adaptive evolution — self-adjusting consistency model when rule topology changes)\\n\\n`Hidden Dependency Discovery`: Rule A can silently affect Rule B without developer awareness. RuleFlow performs static analysis on TAP rule sets, constructs a dependency graph, and surfaces hidden couplings before they cause cascading failures\\n\\n`Execution-Time Enforcement`: TapSync consumes the RuleFlow dependency graph, plans execution order respecting all discovered constraints, and prevents conflict patterns (write-after-read, concurrent modification) during live rule execution\\n\\n`Adaptive Evolution`: When new rules are added or existing rules modified, ASCP re-evaluates the dependency model and adjusts consistency boundaries — the system degrades gracefully rather than failing\\n\\n`Bridging Domains`: Connects IoT middleware theory with formal methods (temporal logic, constraint solving) and practical smart home/distributed systems engineering — published at CSCWD conference',
-      },
-      zh: {
-        title: 'ASCP',
-        subtitle: '自适应语义一致性保持',
-        overview: 'ASCP 是一个研究框架，解决了一个根本性的缺口：现有研究检测冲突，而 ASCP 建模动态语义依赖如何持续保持一致性。ASCP 构建于 RuleFlow（依赖发现）和 TapSync（一致性执行）之上，增加了自适应演化——规则环境变化时的自我调整能力。',
-        tech: ['依赖建模','约束求解','响应式系统','时序逻辑','图论','形式化方法'],
-        arch: 'flowchart TD\n    RF[RuleFlow: 依赖发现] --> TS[TapSync: 一致性执行]\n    TS --> ASCP[ASCP: 自适应演化]\n    subgraph Layers[三层架构]\n        direction LR\n        DM[依赖建模] --> CE[约束执行] --> AE[自适应演化]\n    end',
-        highlights: '三层架构：发现、执行、适应；动态语义依赖追踪；规则变更下的持续一致性；强论⽂发表潜⼒；桥接物联网、智能家居和分布式系统理论'
-      }
-    },
-  
-  hausragen: {
-    github: 'https://github.com/wblxr408/HausRAGen_JSPY',
-    en: {
-      title: 'HausRAGen',
-      subtitle: 'Semantic RAG Engine for Smart Home Automation Code Generation',
-      overview: 'HausRAGen is a dual-service smart home RAG engine that semantically retrieves automation rule code and generates new TAP (Trigger-Action Programming) rules. It combines a Node.js Express backend (multi-provider AI orchestration supporting 8+ LLM services) with a Python Flask ML microservice (semantic clustering, BSR/LSR similarity, code retrieval via sentence-transformers).',
-      tech: ['Node.js','Express','Python','Flask','Sentence-Transformers','Semantic Clustering','BSR/LSR','TAP Rules','PM2','Docker','Multi-Provider AI'],
-      arch: 'flowchart TD\n    Query[User Query] --> API[Express API :3000]\n    API --> ML[Flask ML :5001]\n    ML --> SC[Semantic Clustering]\n    ML --> CR[Code Retrieval]\n    API --> AI[Multi-Provider AI]\n    AI --> Gen[TAP Rule Generation]\n    SC --> Sim[BSR/LSR Similarity Matrix]\n    CR --> Corpus[TAP Corpus]\n    Gen --> Output[Generated Automation Rules]',
-      highlights: '`Dual-Service Architecture`: Node.js Express API (port 3000) + Python Flask ML microservice (port 5001) — clean separation of concerns with lazy-loaded heavy models (torch, transformers, sentence-transformers) to minimize cold-start latency\n\n`Multi-Provider AI Orchestration`: Unified abstraction over 8+ AI service providers (Claude/PoloAPI, DeepSeek, MiniMax, GLM/Zhipu, Qwen, Kimi, OpenAI-compatible) with automatic provider failover, placeholder API key detection, and per-provider model selection\n\n`Semantic Clustering Engine`: BSR (Broad Semantic Recall) and LSR (Lightweight Semantic Rerank) similarity computation — sentence-transformers (all-MiniLM-L6-v2) embeddings with cosine similarity clustering to group semantically related automation codes\n\n`TAP Rule Generation`: Enhanced TAP.txt corpus with applet YAML + Python script extraction — system retrieves semantically similar existing rules and generates new Trigger-Action Programming rules using LLM reasoning\n\n`Code Retrieval Pipeline`: parse_corpus_file extracts structured entries from Enhanced TAP format (regex-based parser for non-standard JSON-like syntax), computes embeddings, and retrieves top-k candidates by semantic relevance\n\n`Production-Grade Deployment`: PM2 process management (ecosystem.config.js), Docker containerization, deploy.ps1 with dependency checking, health-check endpoints, and automated restart scripts'
-    },
-    zh: {
-      title: 'HausRAGen',
-      subtitle: '面向智能家居自动化代码生成的语义 RAG 引擎',
-      overview: 'HausRAGen 是一个双服务智能家居 RAG 引擎，语义检索自动化规则代码并生成新的 TAP（触发-动作编程）规则。它结合了 Node.js Express 后端（多提供商 AI 编排，支持 8+ LLM 服务）和 Python Flask ML 微服务（语义聚类、BSR/LSR 相似度、基于 sentence-transformers 的代码检索）。',
-      tech: ['Node.js','Express','Python','Flask','Sentence-Transformers','语义聚类','BSR/LSR','TAP 规则','PM2','Docker','多提供商 AI'],
-      arch: 'flowchart TD\n    Query[用户查询] --> API[Express API :3000]\n    API --> ML[Flask ML :5001]\n    ML --> SC[语义聚类]\n    ML --> CR[代码检索]\n    API --> AI[多提供商 AI]\n    AI --> Gen[TAP 规则生成]\n    SC --> Sim[BSR/LSR 相似度矩阵]\n    CR --> Corpus[TAP 语料库]\n    Gen --> Output[生成的自动化规则]',
-      highlights: '`双服务架构`: Node.js Express API（端口 3000）+ Python Flask ML 微服务（端口 5001）——关注点干净分离，重型模型（torch、transformers、sentence-transformers）延迟加载以最小化冷启动延迟\n\n`多提供商 AI 编排`: 统一抽象层覆盖 8+ AI 服务提供商（Claude/PoloAPI、DeepSeek、MiniMax、GLM/智谱、Qwen、Kimi、OpenAI 兼容），自动 Provider 降级、占位符 API Key 检测、按 Provider 模型选择\n\n`语义聚类引擎`: BSR（广度语义召回）与 LSR（轻量语义重排）相似度计算——sentence-transformers（all-MiniLM-L6-v2）嵌入 + 余弦相似度聚类，将语义相似的自动化代码分组\n\n`TAP 规则生成`: 增强型 TAP.txt 语料库，含 applet YAML + Python 脚本提取——系统检索语义相似的已有规则，使用 LLM 推理生成新的触发-动作编程规则\n\n`代码检索管线`: parse_corpus_file 从增强型 TAP 格式中提取结构化条目（基于正则的非标准 JSON 语法解析器），计算嵌入向量，按语义相关性检索 top-k 候选\n\n`生产级部署`: PM2 进程管理（ecosystem.config.js）、Docker 容器化、deploy.ps1 依赖检查、health-check 端点、自动重启脚本'
-    }
-  },
-    submitflow: {
-      github: 'https://github.com/wblxr408/SubmitFlow',
-      en: {
-        title: 'SubmitFlow',
-        subtitle: 'CS/AI Student Internship & Job Application Aggregation Platform',
-        overview: 'SubmitFlow is a full-stack platform designed for CS/AI students aggregating internship and campus recruitment opportunities. It features 500+ companies, 1000+ job listings, a six-dimensional AI recommendation engine, city-aware matching, and automated application tracking — all powered by a Next.js + PostgreSQL + AI orchestration stack.',
-        tech: ['Next.js 14','TypeScript','Tailwind CSS','React Query','PostgreSQL 16','Playwright','AI Orchestration','Docker','JWT Auth'],
-        arch: 'flowchart LR\n    Pool[Company Pool 500+] --> Score[AI Scoring 6-dim] --> City[City Matching] --> Rec[Recommendations] --> Track[Application Tracking] --> Pipe[Status Pipeline]',
-        highlights: '`Edge-Compatible JWT Auth`: Custom `jose`-based HS256 verification in Next.js middleware — no Node.js `crypto`, no `bcrypt`, zero polyfill dependencies. Runs in Edge Runtime for per-request auth gating with sub-millisecond overhead\\n\\n`6-Dimension AI Scoring Engine`: Prestige (company tier) × Match (skill alignment) × City (tiered interop: Tier-1 ↔ Tier-1, New-Tier-1 ↔ New-Tier-1, same-region) × Urgency (deadline proximity) × Conversion Rate (historical offer data) × Freshness (listing age decay) → weighted composite ranking\\n\\n`Docker Compose 3-Container Architecture`: `web` (Next.js, request handling only), `worker` (Playwright browser automation + cron scheduling + AI batch processing), `postgres` (persistent volume) — no Redis dependency for v1, Redis interfaces pre-reserved for horizontal scaling\\n\\n`AI Orchestrator`: Unified provider abstraction supporting 8 AI service vendors with structured output validation, provider fallback chains, and per-provider cost/token tracking\\n\\n`Playwright in Container`: Worker container based on `playwright/playwright` image, headless Chromium for job scraping, browser instance managed via queue with concurrency control\\n\\n`React Query Frontend`: Optimistic UI updates, automatic background refetching, stale-while-revalidate caching — 500+ company listings load with instant filter/sort without spinner jank',
-      },
-      zh: {
-        title: 'SubmitFlow',
-        subtitle: 'CS/AI 学生实习校招信息聚合与投递追踪平台',
-        overview: 'SubmitFlow 是一个面向 CS/AI 学生的全栈平台，聚合实习和校园招聘机会。拥有 500+ 家公司、1000+ 岗位、六维 AI 推荐引擎、城市智能匹配和自动投递追踪——全部基于 Next.js + PostgreSQL + AI 编排技术栈。',
-        tech: ['Next.js 14','TypeScript','Tailwind CSS','React Query','PostgreSQL 16','Playwright','AI 编排','Docker','JWT 认证'],
-        arch: 'flowchart LR\n    Pool[公司池 500+] --> Score[AI 六维评分] --> City[城市匹配] --> Rec[智能推荐] --> Track[投递追踪] --> Pipe[状态流水线]',
-        highlights: '`Edge 兼容 JWT 认证`: 基于 `jose` 库的 HS256 签名校验，运行在 Next.js Edge Runtime 中——零 Node.js `crypto` 依赖、零 `bcrypt` 依赖、零 polyfill。每次请求鉴权亚毫秒级开销\\n\\n`六维 AI 评分引擎`: 知名度（公司档次）× 匹配度（技能对齐）× 城市（分级互通：一线↔一线、新一线↔新一线、同区域）× 紧迫性（截止日期临近）× 转正率（历史 offer 数据）× 新鲜度（发布时间衰减）→ 加权综合排名\\n\\n`Docker Compose 三容器架构`: `web`（Next.js，仅处理请求）、`worker`（Playwright 浏览器自动化+定时调度+AI 批处理）、`postgres`（持久化卷）——v1 无 Redis 依赖，Redis 接口预留给水平扩展\\n\\n`AI 编排层`: 统一 Provider 抽象，支持 8 家 AI 服务商，结构化输出校验、Provider 降级链、按 Provider 的成本/Token 追踪\\n\\n`Playwright 容器化`: Worker 容器基于 `playwright/playwright` 镜像，headless Chromium 执行职位抓取，浏览器实例通过队列+并发控制管理\\n\\n`React Query 前端`: 乐观更新、后台自动重新获取、stale-while-revalidate 缓存——500+ 公司列表即时筛选排序无 spinner 卡顿',
-      }
-    },
-    deepintel: {
-      github: 'https://github.com/wblxr408/Agentic-Deep-Research-System',
-      en: {
-        title: 'DeepIntel',
-        subtitle: 'Agentic Deep Research System — Hallucination-Resistant Research Assistant',
-        overview: 'DeepIntel (ADRS) is a LangGraph-based autonomous research agent platform. Its core pipeline: User Input → Planner generates DAG → Parallel Search/Browse/RAG collection → Analyst synthesis → Reflection verification → Report output. Designed to demonstrate Agent Engineering capabilities with executable DAGs, multi-agent collaboration, SSE streaming, and evidence-driven generation.',
-        tech: ['LangGraph','FastAPI','React','TypeScript','PostgreSQL','pgvector','BM25','Playwright','Redis','SSE'],
-        arch: 'flowchart TD\n    Input[User Input] --> Planner[Planner]\n    Planner --> DAG[DAG Generation]\n    DAG --> Search[Search]\n    DAG --> Browse[Browse]\n    DAG --> Rag[RAG]\n    Search --> Analyst[Analyst Synthesis]\n    Browse --> Analyst\n    Rag --> Analyst\n    Analyst --> Refl[Reflection Verify]\n    Refl --> Report[Report Output]',
-        highlights: '`HarnessSupervisor`: Crash-safe task state machine with atomic writes (tmp+rename), automatic backup recovery, stale lock detection & eviction, and DFS-based dependency cycle detection preventing cascading failures\\n\\n`RuntimePersistence`: Full audit trail — every tool call, its args hash, result hash, token cost, server fingerprint, and safety metadata are immutably persisted to `tool_call_audit`. Approval requests tracked with risk level and resolution status\\n\\n`McpPolicyProxy`: Defense-in-depth MCP gateway — server allowlist enforcement, trust-status gating, JSON Schema input/output validation, secret redaction (api_key/token/password), read-only-default with auto-escalation to human approval for writes\\n\\n`GuardrailDecision`: Intent classification (search_compare/fact_lookup/doc_answer/analysis), risk level assessment (low/medium/high), prompt profile routing, evidence gate with confidence scoring, and structured output validation\\n\\n`Research Budgets`: Three-tier enforcement (short/medium/long) with hard caps on tokens, cost (USD), tool calls, wall-clock seconds, and retries — `harness.py` enforces at the supervisor level, not advisor\\n\\n`LangGraph DAG`: Planner generates executable research DAG → parallel Search/Browse/RAG agents → Analyst synthesis → Reflection verification with auto-replan on low confidence',
-      },
-      zh: {
-        title: 'DeepIntel',
-        subtitle: '智能深度研究系统——抗幻觉研究助手',
-        overview: 'DeepIntel（ADRS）是一个基于 LangGraph 的自主研究智能体平台。其核心链路：用户输入 → Planner 生成 DAG → 并行搜索/浏览/RAG 采集 → Analyst 综合 → Reflection 校验 → Report 输出。旨在展示智能体工程能力，具有可执行 DAG、多智能体协作、SSE 流式输出和证据驱动生成。',
-        tech: ['LangGraph','FastAPI','React','TypeScript','PostgreSQL','pgvector','BM25','Playwright','Redis','SSE'],
-        arch: 'flowchart TD\n    Input[用户输入] --> Planner[Planner]\n    Planner --> DAG[DAG 生成]\n    DAG --> Search[搜索]\n    DAG --> Browse[浏览]\n    DAG --> Rag[RAG]\n    Search --> Analyst[Analyst 分析]\n    Browse --> Analyst\n    Rag --> Analyst\n    Analyst --> Refl[Reflection 反思]\n    Refl --> Report[Report 输出]',
-        highlights: '`HarnessSupervisor`: 崩溃安全的任务状态机——原子写入（tmp+rename）、自动备份恢复、过期锁检测与清理、基于 DFS 的依赖环检测防止级联故障\\n\\n`RuntimePersistence`: 全链路审计——每个工具调用的参数哈希、结果哈希、Token 成本、服务器指纹和安全元数据均不可篡改地持久化到 `tool_call_audit` 表。审批请求带风险等级和解决状态追踪\\n\\n`McpPolicyProxy`: 纵深防御 MCP 网关——服务白名单强制、信任状态门控、JSON Schema 输入/输出校验、密钥脱敏（api_key/token/password）、只读默认+写操作自动升级人工审批\\n\\n`GuardrailDecision`: 意图分类（搜索比较/事实查询/文档问答/分析）、风险评级（低/中/高）、Prompt 模板路由、证据门槛置信度评分、结构化输出校验\\n\\n`Research Budgets`: 三级硬约束（短/中/长）——Token 上限、美元成本上限、工具调用次数上限、挂钟时间上限、重试次数上限——由 `harness.py` 在 supervisor 层强制执行，非建议\\n\\n`LangGraph DAG`: Planner 生成可执行研究 DAG → 并行 Search/Browse/RAG Agent → Analyst 综合 → Reflection 校验 + 低置信自动重规划',
-      }
-    },
-    ruleflow: {
-      github: 'https://github.com/wblxr408',
-      en: {
-        title: 'RuleFlow',
-        subtitle: 'Semantic Dependency Discovery for TAP Systems',
-        overview: 'RuleFlow addresses a hidden danger in Trigger-Action Programming (TAP) systems: rules can have implicit dependencies unknown to the developer. Rule A affecting Rule B without the developer realizing it can cause cascading failures. RuleFlow automatically discovers these hidden semantic dependencies.',
-        tech: ['Dependency Graph','Static Analysis','Rule Engine','Semantic Modeling','Graph Algorithms'],
-        arch: 'flowchart LR\n    RS[Rule Set] --> DA[Dependency Analysis] --> HDD[Hidden Dependency Discovery] --> DG[Dependency Graph] --> CW[Conflict Warning]',
-        highlights: '`Static Dependency Analysis`: Parses TAP rule definitions, extracts trigger conditions and action side-effects, constructs a directed dependency graph. Identifies hidden couplings where Rule A\'s action overlaps with Rule B\'s trigger domain\\n\\n`Conflict Classification`: Categorizes discovered dependencies into conflict types — direct contradiction, resource contention, ordering sensitivity, cascading side-effect — each with severity scoring\\n\\n`CSCWD Publication`: Accepted at the International Conference on Computer Supported Cooperative Work in Design — peer-reviewed validation of the dependency discovery approach\\n\\n`Integration Surface`: Exports structured dependency graph consumable by TapSync for execution-time enforcement, enabling end-to-end semantic consistency from discovery to execution',
-      },
-      zh: {
-        title: 'RuleFlow',
-        subtitle: 'TAP 系统语义依赖发现',
-        overview: 'RuleFlow 解决了触发-动作编程（TAP）系统中的一个隐藏危险：规则之间可能存在开发者未知的隐式依赖。规则 A 影响规则 B 而开发者未意识到，可能导致级联故障。RuleFlow 自动发现这些隐藏的语义依赖。',
-        tech: ['依赖图','静态分析','规则引擎','语义建模','图算法'],
-        arch: 'flowchart LR\n    RS[规则集] --> DA[依赖分析] --> HDD[隐藏依赖发现] --> DG[依赖图] --> CW[冲突预警]',
-        highlights: '`静态依赖分析`: 解析 TAP 规则定义，提取触发条件和动作副作用，构建有向依赖图。识别 Rule A 的动作域与 Rule B 的触发域重叠的隐藏耦合\\n\\n`冲突分类`: 将发现的依赖分类为冲突类型——直接矛盾、资源争用、顺序敏感、级联副作用——每种附严重性评分\\n\\n`CSCWD 发表`: 被国际计算机支持协同设计大会录用——依赖发现方法经同行评审验证\\n\\n`集成接口`: 导出结构化依赖图供 TapSync 在执行时消费，实现从发现到执行的端到端语义一致性',
-      }
-    },
-    tapsync: {
-      github: 'https://github.com/wblxr408',
-      en: {
-        title: 'TapSync',
-        subtitle: 'Semantic Consistency Enforcement for TAP Systems',
-        overview: 'TapSync is the enforcement counterpart to RuleFlow. While RuleFlow discovers hidden dependencies, TapSync ensures that rule execution respects those dependencies — preventing conflicts, ensuring correct ordering, and maintaining semantic consistency during concurrent rule execution.',
-        tech: ['Constraint Solving','Reactive Programming','Execution Ordering','Conflict Resolution','IoT Middleware'],
-        arch: 'flowchart LR\n    DG[Dependency Graph from RuleFlow] --> EP[Execution Planning] --> CE[Constraint Enforcement] --> OE[Ordered Execution] --> CV[Consistency Verification]',
-        highlights: '`Constraint Enforcement Middleware`: Sits between the rule engine and device controllers — intercepts every rule execution, checks against the dependency graph, and blocks/reorders/queues as needed\\n\\n`Ordered Execution Planning`: Given N rules triggered simultaneously, TapSync computes a topological execution order that respects all discovered dependencies — preventing race conditions at the execution layer\\n\\n`Real-Time Conflict Prevention`: Detects write-after-read, concurrent modification, and ordering violations in real time — < 10ms overhead per rule dispatch\\n\\n`End-to-End with RuleFlow`: RuleFlow discovers → TapSync enforces → together they guarantee that the semantic dependency model is preserved at runtime, closing the gap between static analysis and live execution',
-      },
-      zh: {
-        title: 'TapSync',
-        subtitle: 'TAP 系统语义一致性执行',
-        overview: 'TapSync 是 RuleFlow 的执行端对应。RuleFlow 发现隐藏依赖，TapSync 确保规则执行尊重这些依赖——防止冲突、确保正确顺序、在并发规则执行期间保持语义一致性。',
-        tech: ['约束求解','响应式编程','执行排序','冲突解决','物联网中间件'],
-        arch: 'flowchart LR\n    DG[依赖图 来自 RuleFlow] --> EP[执行规划] --> CE[约束执行] --> OE[有序执行] --> CV[一致性验证]',
-        highlights: '`约束执行中间件`: 位于规则引擎与设备控制器之间——拦截每一次规则执行，对照依赖图检查，按需阻止/重排/排队\\n\\n`有序执行规划`: 给定 N 条同时触发的规则，TapSync 计算遵守所有已发现依赖的拓扑执行顺序——在执行层防止竞态条件\\n\\n`实时冲突预防`: 实时检测写后读、并发修改和顺序违规——每次规则分派 < 10ms 开销\\n\\n`端到端闭环`: RuleFlow 发现 → TapSync 执行 → 二者共同保证语义依赖模型在运行时得到保持，弥合静态分析与实时执行之间的鸿沟',
-      }
-    },
-    'agent-re': {
-      en: {
-        title: 'Agent Reverse Engineering',
-        subtitle: 'Understanding agent systems through binary and behavioral analysis',
-        overview: 'An exploratory project applying reverse engineering techniques (Ghidra, IDA) to understand how agent systems work internally — their code graphs, knowledge structures, and workflow patterns. This bridges systems-level understanding with agent architecture design.',
-        tech: ['Ghidra','IDA','MCP','Agent Workflow','Code Graph','Knowledge Graph'],
-        highlights: 'Reverse engineering agent binaries to understand internal architecture; Code graph extraction for agent workflow analysis; Cross-pollination of systems and AI knowledge'
-      },
-      zh: {
-        title: 'Agent 逆向工程',
-        subtitle: '通过二进制和行为分析理解智能体系统',
-        overview: '一个探索性项目，应用逆向工程技术（Ghidra、IDA）来理解智能体系统的内部运作——它们的代码图、知识结构和工作流模式。这桥接了系统级理解与智能体架构设计。',
-        tech: ['Ghidra','IDA','MCP','Agent Workflow','Code Graph','Knowledge Graph'],
-        highlights: '逆向智能体二进制以理解内部架构；代码图提取用于智能体工作流分析；系统与 AI 知识的交叉融合'
-      }
-    }
-  };
-
-  function openProjectDetail(projectKey) {
-    var detail = PROJECT_DETAILS[projectKey];
-    if (!detail) return;
-    var d = detail[currentLang] || detail['en'];
-    var techTags = d.tech.map(function(t) {
-      return '<span data-tech="' + normalizeTechKey(t) + '">' + t + '</span>';
-    }).join('');
-
-    var html = '<button class="modal-close">&times;</button>';
-    html += '<div class="modal-tag">' + t('nav.projects') + ' · Project</div>';
-    if (detail.github) {
-      html += '<a href="' + detail.github + '" target="_blank" rel="noopener" class="modal-github-link"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub Repository</a>';
-    }
-    html += '<h2 class="modal-title">' + d.title + '</h2>';
-    html += '<p class="modal-subtitle">' + d.subtitle + '</p>';
-    html += '<div class="modal-section"><h4>' + t('modal.overview') + '</h4><p>' + d.overview + '</p></div>';
-    html += '<div class="modal-section"><h4>' + t('modal.tech') + '</h4><div class="tech-tags">' + techTags + '</div></div>';
-    html += '<div class="modal-section"><h4>' + t('modal.arch') + '</h4><div class="mermaid-container"><div class="mermaid">' + d.arch + '</div></div></div>';
-    html += '<div class="modal-section"><h4>' + t('modal.highlights') + '</h4><div class="modal-highlights">' + formatHighlights(d.highlights) + '</div></div>';
-
-    // Update URL hash
-    history.pushState(null, '', '#project/' + projectKey);
-    openModal(html);
-  }
-
-  /* ============================================================
-     PROGRESS BAR
-     ============================================================ */
-  var progressBar = document.getElementById('progress');
-  function updateProgress() {
-    var st = window.scrollY;
-    var dh = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = (dh > 0 ? Math.min((st / dh) * 100, 100) : 0) + '%';
-  }
-
-  /* ============================================================
-     NAV STATE
-     ============================================================ */
-  var nav = document.getElementById('nav');
-  var navLinks = document.querySelectorAll('nav .links a');
-  var sections = [];
-
-  navLinks.forEach(function(link) {
-    var id = link.getAttribute('data-section');
-    var el = document.getElementById(id);
-    if (el) sections.push({ id: id, el: el, link: link });
-  });
-
-  function updateNav() {
-    var sy = window.scrollY;
-    if (sy < 60) nav.classList.add('at-top');
-    else nav.classList.remove('at-top');
-
-    var current = null;
-    sections.forEach(function(s) {
-      if (sy >= s.el.offsetTop - 140) current = s;
-    });
-    navLinks.forEach(function(l) { l.classList.remove('active'); });
-    if (current) current.link.classList.add('active');
-  }
-
-  /* ============================================================
-     REVEAL OBSERVER
-     ============================================================ */
-  var revealEls = document.querySelectorAll('.reveal');
-  var revealObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
-
-  revealEls.forEach(function(el) { revealObserver.observe(el); });
-
-  var labelObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        labelObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.25 });
-  document.querySelectorAll('.section-label').forEach(function(el) { labelObserver.observe(el); });
-
-  /* ============================================================
-     SCROLL HANDLER (throttled)
-     ============================================================ */
-  var ticking = false;
-  window.addEventListener('scroll', function() {
-    if (!ticking) {
-      requestAnimationFrame(function() {
-        updateProgress();
-        updateNav();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-
-  /* ============================================================
-     RESEARCH ATLAS
-     ============================================================ */
-  var atlasNodes = [
-    { id: 'agent',      label: 'Agent Systems',            x: 450, y: 78,  r: 24 },
-    { id: 'knowledge',  label: 'Knowledge Discovery',      x: 165, y: 195, r: 20 },
-    { id: 'systems',    label: 'Operating Systems',        x: 735, y: 195, r: 18 },
-    { id: 'infra',      label: 'Research Infra.',          x: 95,  y: 365, r: 15 },
-    { id: 'hci',        label: 'Human-AI Collab.',         x: 805, y: 365, r: 15 },
-    { id: 'semantic',   label: 'Semantic Consistency',     x: 285, y: 375, r: 17 },
-    { id: 'complex',    label: 'Complex Systems',          x: 600, y: 395, r: 15 },
-  ];
-
-  var atlasEdgesData = [
-    ['agent','knowledge'],['agent','systems'],['agent','hci'],['agent','semantic'],
-    ['knowledge','infra'],['knowledge','semantic'],['systems','complex'],
-    ['systems','semantic'],['agent','complex'],['knowledge','complex'],
-    ['agent','infra'],['knowledge','hci'],['semantic','complex'],
-    ['agent','systems'],['knowledge','agent'],
-  ];
-
-  function updateAtlasColors() {
-    var isDark = currentTheme === 'dark';
-    var edgeColor = isDark ? '#2A2A2A' : '#E0E0DC';
-    var highlightColor = isDark ? '#3B82F6' : '#0047FF';
-    var textColor = isDark ? '#E8E8E8' : '#111111';
-    var circleFill = isDark ? '#1A1A1A' : '#FFFFFF';
-    var circleStroke = isDark ? '#333333' : '#E0E0DC';
-    var hoverCircleStroke = isDark ? '#3B82F6' : '#0047FF';
-    var labelColor = isDark ? '#666666' : '#999999';
-
-    var edges = document.querySelectorAll('#atlasEdges .atlas-edge');
-    edges.forEach(function(e) { e.style.stroke = edgeColor; });
-
-    var nodes = document.querySelectorAll('#atlasNodes .atlas-node');
-    nodes.forEach(function(g) {
-      var circle = g.querySelector('circle');
-      var text = g.querySelector('text');
-      if (circle) {
-        circle.setAttribute('fill', circleFill);
-        circle.setAttribute('stroke', circleStroke);
-      }
-      if (text) text.setAttribute('fill', textColor);
-    });
-
-    var labels = document.querySelectorAll('#atlasSvg .atlas-label');
-    labels.forEach(function(l) { l.setAttribute('fill', labelColor); });
-  }
-
-  function buildAtlas() {
-    var edgesGroup = document.getElementById('atlasEdges');
-    var nodesGroup = document.getElementById('atlasNodes');
-
-    // Edges
-    atlasEdgesData.forEach(function(e) {
-      var fn = null, tn = null;
-      for (var i = 0; i < atlasNodes.length; i++) {
-        if (atlasNodes[i].id === e[0]) fn = atlasNodes[i];
-        if (atlasNodes[i].id === e[1]) tn = atlasNodes[i];
-      }
-      if (!fn || !tn) return;
-      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', fn.x);
-      line.setAttribute('y1', fn.y);
-      line.setAttribute('x2', tn.x);
-      line.setAttribute('y2', tn.y);
-      line.setAttribute('data-from', e[0]);
-      line.setAttribute('data-to', e[1]);
-      line.classList.add('atlas-edge');
-      edgesGroup.appendChild(line);
-    });
-
-    // Nodes
-    atlasNodes.forEach(function(n) {
-      var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.classList.add('atlas-node');
-      g.setAttribute('data-id', n.id);
-      g.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')');
-      g.style.cursor = 'pointer';
-
-      var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('r', n.r);
-      circle.setAttribute('fill', '#FFFFFF');
-      circle.setAttribute('stroke', '#E0E0DC');
-      circle.setAttribute('stroke-width', '1.5');
-      g.appendChild(circle);
-
-      var text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('dy', '0.35em');
-      text.setAttribute('font-family', 'Inter, Noto Sans SC, sans-serif');
-      text.setAttribute('font-size', n.r > 18 ? '12' : '10');
-      text.setAttribute('font-weight', '600');
-      text.setAttribute('fill', '#111111');
-      text.setAttribute('letter-spacing', '0.01em');
-      text.textContent = n.label;
-      g.appendChild(text);
-
-      g.addEventListener('mouseenter', function() {
-        var allEdges = edgesGroup.querySelectorAll('.atlas-edge');
-        allEdges.forEach(function(edge) {
-          var from = edge.getAttribute('data-from');
-          var to = edge.getAttribute('data-to');
-          if (from === n.id || to === n.id) edge.classList.add('highlight');
-        });
-      });
-      g.addEventListener('mouseleave', function() {
-        edgesGroup.querySelectorAll('.atlas-edge').forEach(function(edge) {
-          edge.classList.remove('highlight');
-        });
-      });
-
-      // Click to open related tech detail
-      g.addEventListener('click', function() {
-        var techMap = {
-          'agent': 'ai-agent', 'knowledge': 'knowledge-graph', 'systems': 'systems',
-          'semantic': 'semantic', 'complex': 'systems', 'infra': 'rag',
-          'hci': 'ai-agent'
-        };
-        openTechDetail(techMap[n.id] || n.id);
-      });
-
-      nodesGroup.appendChild(g);
-    });
-
-    // Fade-in animation
-    var atlasObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          var nodeEls = nodesGroup.querySelectorAll('.atlas-node');
-          nodeEls.forEach(function(el, i) {
-            el.style.opacity = '0';
-            setTimeout(function() {
-              el.style.transition = 'opacity 0.55s cubic-bezier(0.22,0.61,0.36,1)';
-              el.style.opacity = '1';
-            }, i * 90);
-          });
-          atlasObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    atlasObserver.observe(document.getElementById('atlasContainer'));
-  }
-
-  /* ============================================================
-     EVENT BINDINGS
-     ============================================================ */
-  function bindEvents() {
-    // Project rows
-    document.querySelectorAll('[data-project]').forEach(function(el) {
-      el.addEventListener('click', function(e) {
-        // Don't fire if clicking on a child that already has a handler
-        if (e.target.closest('.tech-tags span')) return;
-        var key = el.getAttribute('data-project');
-        if (key && PROJECT_DETAILS[key]) openProjectDetail(key);
-      });
-    });
-
-    // Hero quick-link project items
-    document.querySelectorAll('#hero .hql-item').forEach(function(el) {
-      el.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var key = el.getAttribute('data-project');
-        if (key && PROJECT_DETAILS[key]) openProjectDetail(key);
-      });
-    });
-
-    // Tech keywords
-    document.querySelectorAll('[data-tech]').forEach(function(el) {
-      el.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var tech = el.getAttribute('data-tech');
-        if (tech) openTechDetail(tech);
-      });
-    });
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-      anchor.addEventListener('click', function(e) {
-        var href = this.getAttribute('href');
-        if (href === '#') { e.preventDefault(); return; }
-        var target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          history.pushState(null, '', href);
-        }
-      });
-    });
-
-    // Theme toggle
-    document.getElementById('btnTheme').addEventListener('click', toggleTheme);
-    // Lang toggle
-    document.getElementById('btnLang').addEventListener('click', toggleLang);
-  }
-
-  /* ============================================================
-     INIT
-     ============================================================ */
-  function init() {
-    document.documentElement.classList.add('reveal-ready');
-
-    // Restore saved preferences
-    var savedTheme = localStorage.getItem('wb-theme');
-    if (savedTheme) setTheme(savedTheme);
-    else setTheme('light');
-
-    var savedLang = localStorage.getItem('wb-lang');
-    if (savedLang) setLang(savedLang);
-    else setLang('en');
-
-    var savedMode = localStorage.getItem(MODE_KEY);
-    if (savedMode === 'mainframe') setMode('mainframe');
-    else setMode('archive');
-
-    buildAtlas();
-    buildKeywordCloud();
-    bindEvents();
-    initMainframeMode();
-    updateProgress();
-    updateNav();
-
-    // Handle hash-based routing for direct links or back/forward
-    function handleHash() {
-      var hash = window.location.hash;
-      var match = hash.match(/^#project\/(.+)/);
-      if (match) {
-        var key = match[1];
-        if (PROJECT_DETAILS[key]) {
-          setTimeout(function() { openProjectDetail(key); }, 200);
-        }
-      }
-    }
-    window.addEventListener('hashchange', handleHash);
-    handleHash(); // check on load
-  }
-
-  /* ---- Inject logo watermark into every section ---- */
-  function injectWatermark() {
-    var secs = document.querySelectorAll('section');
-    secs.forEach(function(sec) {
-      var wm = document.createElement('div');
-      wm.className = 'sec-watermark';
-      var img = document.createElement('img');
-      img.src = 'logo.png';
-      img.alt = '';
-      img.onerror = function() { this.style.display = 'none'; };
-      wm.appendChild(img);
-      sec.insertBefore(wm, sec.firstChild);
-    });
-  }
-  injectWatermark();
-
-  init();
-
-})();
-</script>
-
+  <script type="module" src="./js/cindy-app.js"></script>
 </body>
 </html>

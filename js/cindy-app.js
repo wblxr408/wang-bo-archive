@@ -1,0 +1,1250 @@
+/**
+ * Wang Bo Archive — Cindy.app Exact UI & Motion Replica App Controller
+ * Integrates all 54 contributed GitHub repos (40 owned + 7 external + 7 private redacted)
+ * + 5 research tracks (59 total) with full ZH/EN bilingual switching, chamfered Dossier modal,
+ * local lazy Mermaid architecture renderer, ⌘K command palette, and hero click-to-glitch swap.
+ */
+import { ARCHIVE_STATS, DOMAINS, ENTRIES, LANG_COLORS, PROFILE, TIMELINE, WRITING } from '../data/archive-data.js';
+import { initCindyMotion, initHarnessDeckHop } from './cindy-fx.js';
+
+let mermaidPromise = null;
+function loadMermaid() {
+  if (window.mermaid) return Promise.resolve(window.mermaid);
+  if (mermaidPromise) return mermaidPromise;
+  mermaidPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = './assets/mermaid.min.js';
+    s.onload = () => resolve(window.mermaid);
+    s.onerror = () => { mermaidPromise = null; reject(new Error('Mermaid unavailable')); };
+    document.head.appendChild(s);
+  });
+  return mermaidPromise;
+}
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+const I18N = {
+  zh: {
+    nav: ['代表工程', 'Agent 架构', '系统与算子', `全量 ${ARCHIVE_STATS.totalEntries} 仓`, '科研主线', '演化历程', '手记与问答'],
+    navCta: `检索 ${ARCHIVE_STATS.totalGitHubRepos} 仓库`,
+    heroTag: 'CONSIDER IT BUILT · SOUTHEAST UNIVERSITY',
+    heroTitlePre: '探索知识，构建',
+    heroTitleAccent: '智能系统。',
+    heroLead: `王博（wblxr408），东南大学软件工程。聚焦自治智能体运行时、系统级 Agent 监控（AgentMonitor）、技能准入评测（Skill-Lab V11）、华为昇腾 CANN 算子与知识发现系统——完整收录已核验的 ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库与 ${ARCHIVE_STATS.researchTracks} 条核心科研主线。`,
+    heroCtaPrimary: `向下拉开档案 · 探索 ${ARCHIVE_STATS.totalGitHubRepos} 仓库`,
+    heroCtaGh: `GitHub ☆ ${ARCHIVE_STATS.totalStars} · ${ARCHIVE_STATS.totalCommits}+ Commits`,
+    heroSublink: `⌘K 极速检索全量 ${ARCHIVE_STATS.totalEntries} 项工程与科研档案 →`,
+    portalPrompt: '探索知识组织，构建自治智能体系统。',
+    portalStampTop: 'WANG BO',
+    portalStampBot: 'ARCHIVE',
+    s01Name: 'FLAGSHIP SHOWCASE',
+    s01Title: '把复杂系统做成<span class="red">可交互的真实工程</span>。',
+    s01Lead: '点击下方任意设备工作台卡片切换明暗预览并置顶；点击右下角按钮即可展开含 Mermaid 架构图与源码证据的完整工程档案。',
+    s02Name: 'AGENT ARCHITECTURE',
+    s02Title: '跨宿主运行时、<span class="red">行为监控与技能准入</span>。',
+    s02Lead: '贯通 ADRS（219 commits）自主研究、AWR（Rust+WinFsp+IFC 隔离）、AgentMonitor 系统级 EDR 监控、Skill-Lab V11（L0–L5 准入门禁）与 ContextRail 最小上下文重建，构筑可观测、可止损、可回放的 Agent 基础设施闭环。',
+    s03Name: 'SYSTEMS & PRODUCTS',
+    s03Title: '从昇腾底层算子到<span class="red">全栈交互产品</span>。',
+    s03Lead: '既能下潜至华为昇腾 950PR BLAS 算子（Csyr2 / Chpr）、鲲鹏 HPCG 与 ROS2 无人机厘米级定位，也能交付高完成度的知识地图、招聘聚合引擎与 2.5D 游戏。',
+    s03Note: `所有 ${ARCHIVE_STATS.externalPublicRepos} 个外部开源/协作仓提交均已核验 GitHub Commit 记录；${ARCHIVE_STATS.privateRepos} 个本机私有/在研工程（含 AgentMonitor、Skill-Lab、AWR 等）严格脱敏展示，零私有链接外泄。`,
+    s04Name: `ALL ${ARCHIVE_STATS.totalEntries} REPOSITORIES`,
+    s04Title: `全部参与提交的 <span class="red">${ARCHIVE_STATS.totalGitHubRepos} 个仓库</span>与科研生态。`,
+    s04Lead: '支持按领域、公开/外部贡献/私有脱敏/科研主线与关键词毫秒级检索（已同步最新 AgentMonitor 与 Skill-Lab V11）。点击任意一行打开带架构图的完整档案弹窗。',
+    searchPh: '搜索仓库名、语言、技术栈或外部组织（如 AgentMonitor / Skill-Lab / Ascend / Agnes / Rust）...',
+    s05Name: 'RESEARCH TRACKS',
+    s05Title: '围绕<span class="red">知识发现</span>与<span class="red">语义一致性</span>的长期主线。',
+    s05Lead: '比起零散的功能堆砌，这些科研主线追问系统背后的结构与一致性机制：知识图谱如何驱动发现，隐藏规则依赖如何在执行时被持续守护。',
+    mfKicker: 'ENGINEERING MANIFESTO // FIRST PRINCIPLES',
+    mfTitle: '从现象追到机制，从模型落到可复现工程。',
+    s06Name: 'EVOLUTION 2025–2026',
+    s06Title: '四个阶段，见证<span class="red">系统边界的持续外扩</span>。',
+    s06Lead: '从东南大学 CS 基础与鸿蒙/Java 工程，到智能家居 RAG 与全栈产品，再到昇腾 CANN 算子、自治研究平台、AgentMonitor EDR 与 Skill-Lab V11 治理体系。',
+    s07Name: 'FIELD NOTES & WRITING',
+    s07Title: '工程手记与<span class="red">机制复盘</span>。',
+    s07Lead: '把真实踩坑、架构取舍与硬件算子调优沉淀为可验证的文字记录，点击任意手记卡片可直接检视对应源码工程。',
+    dhLead: `${ARCHIVE_STATS.totalGitHubRepos} 个真实参与工程与仓库 · ${ARCHIVE_STATS.publicRepos} 公开 + ${ARCHIVE_STATS.privateRepos} 私有脱敏 · ${ARCHIVE_STATS.researchTracks} 条核心科研主线 · 持续演化中。`,
+    faqTitle: '关于这份档案的<span class="red">常见问题</span>。',
+    faqs: [
+      ['01', `为什么这里收录了 ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库 + ${ARCHIVE_STATS.researchTracks} 条研究线？`, `本档案全面核验了 GitHub 账号 wblxr408（含早期别名 Wblxr）下的全部 ${ARCHIVE_STATS.ownPublicRepos} 个自有原创公开仓、${ARCHIVE_STATS.externalPublicRepos} 个外部组织/团队实际提交仓（含 AgnesAI-Labs/agh-plugin-market 18 commits / 19 PRs 与华为昇腾 hicann 3 个 C++ 算子仓），并完整纳入 ${ARCHIVE_STATS.privateRepos} 个本机私有/在研核心工程（含最新 AgentMonitor、Skill-Lab V11、AWR）与 ${ARCHIVE_STATS.researchTracks} 条科研主线。`],
+      ['02', '私有仓库（PRIVATE）卡片为什么没有 GitHub 链接？', '涉及核心在研基础设施（AgentMonitor 系统级 EDR、Skill-Lab SkillScope V11、AWR 工作区虚拟化引擎）、参赛工程（华为 ICT 挑战赛、2027 4C、《灯影守望》）与团队科研（SRTP 网络拓扑、ICMR 2027）的 9 个工程保持私有，本页严格按脱敏规范展示架构简介与核验成果，绝不暴露私有链接或敏感路径。'],
+      ['03', '首页人物头像可以交互吗？', '可以！直接点击首页右侧的人物立绘，即可触发与 cindy.app 一致的 10 步 RGB 故障扫描切换动效，在「红蓝轮廓光主态（WANG BO // READY）」与「高对比深红异态（WANG BO // ALTER EGO）」之间切换。'],
+      ['04', '翻页的红色带子拉扯动效怎么触发？', '在首页向下滚动鼠标滚轮（或直接点击红色主按钮 / 底部 SCROLL），字母右侧的红色光标方块会先横向射出变成斜切红带并跑马滚动，随后上下边缘撕开拉扯铺满全屏，呈现 7 行交错文字、实时 EXEC 进度 HUD 与盖章大字，再无缝切入下方的斜切速度感应横幅与奶油纸内容区。'],
+      ['05', 'Agnes Harness 生态的 19 个仓库分别是什么？', '包括向官方市场 AgnesAI-Labs/agh-plugin-market 提交的 18 次合并提交 / 19 个 PR，以及 18 个独立开源的原创插件仓：涵盖 3D 山门壁纸、桌面宠物、视频分镜工坊、离线知识图谱、三级质性访谈工作台、Basic Memory MCP 桥接、安全审计（ARTEX/BugHunter）、文档对账与研究/求职工作流。'],
+      ['06', '如何快速找到某个技术栈相关的全部项目？', '按下键盘 ⌘K / Ctrl+K 或 / 键即可呼出全站极速命令面板，直接输入 AgentMonitor、Skill-Lab、Ascend、LangGraph、MCP、Rust、Vue、Godot、Agnes 等关键词即可定位并一键打开工程详情弹窗。']
+    ],
+    palPh: '输入仓库名、技术栈（AgentMonitor / Skill-Lab / Ascend / Agnes / Rust）或快速跳转...'
+  },
+  en: {
+    nav: ['Flagship', 'Agent Arch', 'Systems', `All ${ARCHIVE_STATS.totalEntries}`, 'Research', 'Timeline', 'Notes & FAQ'],
+    navCta: `Explore ${ARCHIVE_STATS.totalGitHubRepos} Repos`,
+    heroTag: 'CONSIDER IT BUILT · SOUTHEAST UNIVERSITY',
+    heroTitlePre: 'Explore Knowledge. Build ',
+    heroTitleAccent: 'Real Systems.',
+    heroLead: `Wang Bo (wblxr408), Software Engineering at Southeast University. Focused on autonomous agent runtimes, system-level Agent EDR (AgentMonitor), Skill-Lab V11 admission gating, Huawei Ascend CANN kernels & knowledge discovery — indexing ${ARCHIVE_STATS.totalGitHubRepos} verified repos & ${ARCHIVE_STATS.researchTracks} research tracks.`,
+    heroCtaPrimary: `Pull Open Archive · ${ARCHIVE_STATS.totalGitHubRepos} Repos`,
+    heroCtaGh: `GitHub ☆ ${ARCHIVE_STATS.totalStars} · ${ARCHIVE_STATS.totalCommits}+ Commits`,
+    heroSublink: `⌘K Instant Command Search across all ${ARCHIVE_STATS.totalEntries} artifacts →`,
+    portalPrompt: 'Organizing knowledge. Engineering autonomous systems.',
+    portalStampTop: 'WANG BO',
+    portalStampBot: 'ARCHIVE',
+    s01Name: 'FLAGSHIP SHOWCASE',
+    s01Title: 'Turning complex architectures into <span class="red">interactive systems</span>.',
+    s01Lead: 'Click any workbench card below to flip Light/Dark preview and bring it forward; click Inspect to open its full dossier with live Mermaid architecture diagrams.',
+    s02Name: 'AGENT ARCHITECTURE',
+    s02Title: 'Cross-host runtimes, <span class="red">EDR monitoring & admission gates</span>.',
+    s02Lead: 'Connecting ADRS (219c) autonomous research, AWR (Rust+WinFsp+IFC), AgentMonitor EDR, Skill-Lab V11 (L0–L5 gate), and ContextRail into an observable, containable, and replayable agent infrastructure.',
+    s03Name: 'SYSTEMS & PRODUCTS',
+    s03Title: 'From Ascend CANN kernels to <span class="red">full-stack products</span>.',
+    s03Lead: 'Equally at home writing Ascend 950PR C++ BLAS operators (Csyr2 / Chpr), Kunpeng HPCG, and ROS2 UAV localization as shipping interactive knowledge maps, recruiting engines, and 2.5D games.',
+    s03Note: `All ${ARCHIVE_STATS.externalPublicRepos} external open-source / team repo contributions are verified by GitHub commit history; ${ARCHIVE_STATS.privateRepos} private engineering systems (including AgentMonitor, Skill-Lab V11, AWR) are displayed as redacted cards with zero private link exposure.`,
+    s04Name: `ALL ${ARCHIVE_STATS.totalEntries} REPOSITORIES`,
+    s04Title: `Every contributed <span class="red">repository (${ARCHIVE_STATS.totalGitHubRepos})</span> & ecosystem.`,
+    s04Lead: 'Filter instantaneously by domain, visibility (Public / External OSS / Private Redacted / Research), or keyword — updated with AgentMonitor & Skill-Lab V11.',
+    searchPh: 'Search repos, stacks, or orgs (AgentMonitor / Skill-Lab / Ascend / Agnes / Rust)...',
+    s05Name: 'RESEARCH TRACKS',
+    s05Title: 'Long-horizon arcs in <span class="red">knowledge</span> & <span class="red">consistency</span>.',
+    s05Lead: 'Beyond standalone apps, these research lines investigate foundational structure: how knowledge graphs guide discovery, and how hidden rule dependencies stay consistent at runtime.',
+    mfKicker: 'ENGINEERING MANIFESTO // FIRST PRINCIPLES',
+    mfTitle: 'Phenomenon to mechanism. Model to reproducible engineering.',
+    s06Name: 'EVOLUTION 2025–2026',
+    s06Title: 'Four chapters of <span class="red">expanding system boundaries</span>.',
+    s06Lead: 'From SEU CS fundamentals and HarmonyOS/Java to Smart Home RAG, Huawei Ascend CANN operators, autonomous research platforms, AgentMonitor EDR & Skill-Lab V11.',
+    s07Name: 'FIELD NOTES & WRITING',
+    s07Title: 'Engineering notes & <span class="red">post-mortems</span>.',
+    s07Lead: 'Distilling architecture trade-offs, context engineering lessons, and hardware kernel optimization into verifiable technical essays.',
+    dhLead: `${ARCHIVE_STATS.totalGitHubRepos} verified repos · ${ARCHIVE_STATS.publicRepos} public + ${ARCHIVE_STATS.privateRepos} redacted private · ${ARCHIVE_STATS.researchTracks} core research tracks.`,
+    faqTitle: 'Frequently asked <span class="red">questions</span>.',
+    faqs: [
+      ['01', `Why are ${ARCHIVE_STATS.totalGitHubRepos} repos + ${ARCHIVE_STATS.researchTracks} research tracks indexed here?`, `Audits every verified contribution under wblxr408 (including early alias Wblxr): ${ARCHIVE_STATS.ownPublicRepos} owned public repos, ${ARCHIVE_STATS.externalPublicRepos} external OSS/team repos, plus ${ARCHIVE_STATS.privateRepos} redacted private systems (including AgentMonitor, Skill-Lab V11, AWR) and ${ARCHIVE_STATS.researchTracks} core research lines.`],
+      ['02', 'Why do Private (redacted) cards omit GitHub links?', 'Core in-progress runtimes (AgentMonitor, Skill-Lab V11, AWR), competition builds (Huawei ICT, 2027 4C, Vigil by Lanternlight), and lab repos remain private and are showcased strictly as public-safe summaries with zero private links exposed.'],
+      ['03', 'Is the hero character interactive?', 'Yes — click Wang Bo’s portrait on the right side of the hero to trigger the 10-step RGB glitch swap between READY and ALTER EGO variants.'],
+      ['04', 'How does the ribbon-split portal transition work?', 'Scroll down from the hero (or click the red CTA / SCROLL cue): the red cursor shoots horizontally into a chamfered marquee band, then pulls apart vertically to tear open the full-screen crimson halftone portal before handing off across the velocity-skewed ticker into Section 01.'],
+      ['05', 'What spans the 19-repo Agnes Harness ecosystem?', '18 merged commits / 19 PRs to AgnesAI-Labs/agh-plugin-market plus 18 original open-source plugin repos spanning 3D wallpapers, desktop pets, video storyboards, offline knowledge graphs, qualitative coding, Basic Memory MCP bridges, defensive security reviews, ETL reconciliation, and research/career workflows.'],
+      ['06', 'How can I jump straight to a specific tech stack?', 'Press ⌘K / Ctrl+K or / anywhere to launch the command palette and fuzzy-search all artifacts by repo name, org, language, or keyword.']
+    ],
+    palPh: 'Search repos, stacks (AgentMonitor / Skill-Lab / Ascend / Agnes / Rust) or sections...'
+  }
+};
+
+class CindyWangBoArchive {
+  constructor() {
+    this.lang = localStorage.getItem('wb_cindy_lang') || 'zh';
+    this.charaAlt = false;
+    this.activePillar = null;
+    this.filter = { q: '', domain: 'all', vis: 'all', sort: 'updated' };
+    this.palOpen = false;
+    this.palIdx = 0;
+    this.palItems = [];
+    this.stopDeckHop = null;
+
+    this.renderPage();
+    this.motion = initCindyMotion(() => I18N[this.lang].portalPrompt);
+    this.bindEvents();
+    this.handleHash();
+  }
+
+  t(k) { return I18N[this.lang][k]; }
+
+  renderPage() {
+    const lang = this.lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+    // Nav labels
+    const navLabels = this.t('nav');
+    document.querySelectorAll('.nav-links a').forEach((a, i) => {
+      if (navLabels[i]) a.textContent = navLabels[i];
+    });
+    document.getElementById('navCtaBtn').textContent = this.t('navCta');
+    document.getElementById('localeLabel').textContent = lang === 'zh' ? '中文' : 'EN';
+    document.querySelectorAll('.locale-rail button').forEach((b) =>
+      b.classList.toggle('active', b.dataset.setLang === lang)
+    );
+
+    // Hero copy
+    document.getElementById('heroTag').textContent = this.t('heroTag');
+    document.getElementById('heroTitle').innerHTML =
+      `${this.t('heroTitlePre')}<span class="accent glitch" data-text="${esc(this.t('heroTitleAccent'))}">${esc(this.t('heroTitleAccent'))}</span>`;
+    document.getElementById('heroLead').textContent = this.t('heroLead');
+    document.getElementById('heroCtaPrimary').textContent = this.t('heroCtaPrimary');
+    document.getElementById('heroCtaGh').textContent = this.t('heroCtaGh');
+    document.getElementById('heroSublink').textContent = this.t('heroSublink');
+
+    // Portal lockup
+    document.getElementById('portalStampTop').textContent = this.t('portalStampTop');
+    document.getElementById('portalStampBot').innerHTML = `${esc(this.t('portalStampBot'))}<span class="ps-caret">_</span>`;
+
+    // Section 01: Flagship Interactive Tilt Devices
+    document.getElementById('s01Name').textContent = this.t('s01Name');
+    document.getElementById('s01Title').innerHTML = this.t('s01Title');
+    document.getElementById('s01Lead').textContent = this.t('s01Lead');
+    this.renderDeviceShowcase();
+    this.renderBenefits();
+
+    // Section 02: 5-Card Fanned Harness Deck + 4 Core Pillars + Orca Pipeline
+    document.getElementById('s02Name').textContent = this.t('s02Name');
+    document.getElementById('s02Title').innerHTML = this.t('s02Title');
+    document.getElementById('s02Lead').textContent = this.t('s02Lead');
+    this.renderHarnessDeck();
+    this.renderFourPillars();
+    this.renderOrcaPipeline();
+
+    // Section 03: Systems & Asymmetric Bento
+    document.getElementById('s03Name').textContent = this.t('s03Name');
+    document.getElementById('s03Title').innerHTML = this.t('s03Title');
+    document.getElementById('s03Lead').textContent = this.t('s03Lead');
+    document.getElementById('s03Note').textContent = this.t('s03Note');
+    this.renderSystemsAndBento();
+
+    // Section 04: Complete 59-Repo Matrix + Agnes 19-Repo Ecosystem
+    document.getElementById('s04Name').textContent = this.t('s04Name');
+    document.getElementById('s04Title').innerHTML = this.t('s04Title');
+    document.getElementById('s04Lead').textContent = this.t('s04Lead');
+    document.getElementById('rwSearch').placeholder = this.t('searchPh');
+    this.renderOssHighlights();
+    this.renderRepoFilters();
+    this.renderRepoRows();
+    this.renderAgnesEcosystem();
+
+    // Section 05: Research Tracks
+    document.getElementById('s05Name').textContent = this.t('s05Name');
+    document.getElementById('s05Title').innerHTML = this.t('s05Title');
+    document.getElementById('s05Lead').textContent = this.t('s05Lead');
+    this.renderResearchRows();
+
+    // Manifesto
+    document.getElementById('mfKicker').textContent = this.t('mfKicker');
+    document.getElementById('mfTitle').textContent = this.t('mfTitle');
+    this.renderManifestoCards();
+
+    // Section 06: Timeline
+    document.getElementById('s06Name').textContent = this.t('s06Name');
+    document.getElementById('s06Title').innerHTML = this.t('s06Title');
+    document.getElementById('s06Lead').textContent = this.t('s06Lead');
+    this.renderTimeline();
+
+    // Section 07: Monographs (4-col sheen cards)
+    document.getElementById('s07Name').textContent = this.t('s07Name');
+    document.getElementById('s07Title').innerHTML = this.t('s07Title');
+    document.getElementById('s07Lead').textContent = this.t('s07Lead');
+    this.renderWritingCards();
+
+    // Connect red block & FAQ
+    document.getElementById('dhLead').textContent = this.t('dhLead');
+    document.getElementById('faqTitle').innerHTML = this.t('faqTitle');
+    this.renderFaq();
+
+    document.getElementById('palInput').placeholder = this.t('palPh');
+  }
+
+  renderDeviceShowcase() {
+    const lang = this.lang;
+    const adrs = ENTRIES.find((e) => e.id === 'adrs');
+    const mon = ENTRIES.find((e) => e.id === 'agent-monitor');
+    const lab = ENTRIES.find((e) => e.id === 'skill-lab');
+    const llm = ENTRIES.find((e) => e.id === 'llm-career-map');
+
+    document.getElementById('deviceShowcaseInner').innerHTML = `
+      <article class="dev-card dev-desktop" data-dark="true" data-dev-card>
+        <div class="dev-bar">
+          <div class="dev-dots"><i></i><i></i><i></i></div>
+          <span>wblxr408 / Agentic-Deep-Research-System · 219 COMMITS</span>
+          <span>FLAGSHIP</span>
+        </div>
+        <div class="dev-body">
+          <div class="dev-kicker">AUTONOMOUS RESEARCH // LANGGRAPH DAG</div>
+          <div class="dev-title">${esc(adrs[lang].title)}</div>
+          <p class="dev-desc">${esc(adrs[lang].summary)}</p>
+          <div class="dev-dag">
+            <div class="dev-node"><strong>01 PLANNER</strong><br/>Dynamic DAG + Budget Cap</div>
+            <div class="dev-node"><strong>02 PARALLEL</strong><br/>Search · Browse · RAG</div>
+            <div class="dev-node"><strong>03 POLICY GATE</strong><br/>McpPolicyProxy · 250/250</div>
+          </div>
+          <div class="dev-foot">
+            <span>Python · FastAPI · pgvector · SSE · ★ 5</span>
+            <button type="button" class="dev-open-btn" data-open-entry="adrs">${lang === 'zh' ? '检视架构 ↗' : 'INSPECT ↗'}</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="dev-card dev-laptop" data-dark="false" data-dev-card>
+        <div class="dev-bar">
+          <div class="dev-dots"><i></i><i></i><i></i></div>
+          <span>AgentMonitor · NEW · :8787/dashboard</span>
+          <span>PRIVATE</span>
+        </div>
+        <div class="dev-body">
+          <div class="dev-kicker">SYSTEM-LEVEL AGENT EDR // A2ABREAK 18 CONTROLS</div>
+          <div class="dev-title">${esc(mon[lang].title)}</div>
+          <p class="dev-desc">${esc(mon[lang].subtitle)}</p>
+          <div class="dev-dag cols-2">
+            <div class="dev-node"><strong>WORM CHAIN</strong><br/>SQLite WAL · Causal Trace</div>
+            <div class="dev-node"><strong>4-STAGE STOP</strong><br/>Revoke · Freeze → Gold Eval</div>
+          </div>
+          <div class="dev-foot">
+            <span>TypeScript · Node 22 · Zero-Dep</span>
+            <button type="button" class="dev-open-btn" data-open-entry="agent-monitor">${lang === 'zh' ? '检视 ↗' : 'OPEN ↗'}</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="dev-card dev-skill" data-dark="false" data-dev-card>
+        <div class="dev-bar">
+          <div class="dev-dots"><i></i><i></i><i></i></div>
+          <span>Skill-Lab · SkillScope V11 · NEW</span>
+          <span>PRIVATE</span>
+        </div>
+        <div class="dev-body">
+          <div class="dev-kicker">L0–L5 ADMISSION GATE // BRANCHGUARD + LIVE SSE</div>
+          <div class="dev-title">${esc(lab[lang].title)}</div>
+          <div class="dev-dag">
+            <div class="dev-node"><strong>L0–L2</strong><br/>SARIF · BranchGuard</div>
+            <div class="dev-node"><strong>L3–L4</strong><br/>pass^k · Power q</div>
+            <div class="dev-node"><strong>V11 LIVE</strong><br/>6 Modes · Job Object</div>
+          </div>
+          <div class="dev-foot">
+            <span>Python · Node · Harbor · Drift Curve</span>
+            <button type="button" class="dev-open-btn" data-open-entry="skill-lab">${lang === 'zh' ? '检视 ↗' : 'OPEN ↗'}</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="dev-card dev-live" data-dark="true" data-dev-card>
+        <div class="dev-bar">
+          <div class="dev-dots"><i></i><i></i></div>
+          <span>llm-master-web.vercel.app</span>
+          <span>LIVE ★ 3</span>
+        </div>
+        <div class="dev-body">
+          <div class="dev-kicker">KNOWLEDGE MAP // 24 REPOS · 1,987 DOCS</div>
+          <div class="dev-title">${esc(llm[lang].title)}</div>
+          <p class="dev-desc">${esc(llm[lang].subtitle)}</p>
+          <div class="dev-foot">
+            <span>React + Vite · 6 Role Routes · 8 Interactive Demos</span>
+            <button type="button" class="dev-open-btn" data-open-entry="llm-career-map">${lang === 'zh' ? '详情 ↗' : 'OPEN ↗'}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  renderBenefits() {
+    const lang = this.lang;
+    document.getElementById('experienceBenefits').innerHTML = lang === 'zh' ? `
+      <div class="benefit-item" data-reveal>
+        <div class="benefit-num">${ARCHIVE_STATS.totalGitHubRepos}</div>
+        <h3>全量核验参与提交与核心仓库</h3>
+        <p>完整收录 ${ARCHIVE_STATS.ownPublicRepos} 个自有公开仓、${ARCHIVE_STATS.externalPublicRepos} 个外部组织/协作实际提交仓与 ${ARCHIVE_STATS.privateRepos} 个本机私有/在研核心系统（含最新 AgentMonitor、Skill-Lab V11 与 AWR）。</p>
+      </div>
+      <div class="benefit-item" data-reveal style="--d:90ms">
+        <div class="benefit-num">${ARCHIVE_STATS.agnesRepos}</div>
+        <h3>Agnes Harness 插件生态</h3>
+        <p>向 AgnesAI-Labs 官方市场提交 18 次合并提交 / 19 个 PR，沉淀 18 款独立开源插件，覆盖 3D、记忆、安全与科研工作流。</p>
+      </div>
+      <div class="benefit-item" data-reveal style="--d:180ms">
+        <div class="benefit-num">${ARCHIVE_STATS.totalCommits}+</div>
+        <h3>持续迭代与源码证据</h3>
+        <p>核心仓 ADRS 达 219+ commits、WaterGuard 35 commits、NEXUS 30 commits，覆盖 Python / TS / C++ / Rust / Vue / Java。</p>
+      </div>
+    ` : `
+      <div class="benefit-item" data-reveal>
+        <div class="benefit-num">${ARCHIVE_STATS.totalGitHubRepos}</div>
+        <h3>Verified Contributed &amp; Core Repos</h3>
+        <p>${ARCHIVE_STATS.ownPublicRepos} owned public repos, ${ARCHIVE_STATS.externalPublicRepos} external OSS/team repos, plus ${ARCHIVE_STATS.privateRepos} redacted private systems (including AgentMonitor, Skill-Lab V11 &amp; AWR).</p>
+      </div>
+      <div class="benefit-item" data-reveal style="--d:90ms">
+        <div class="benefit-num">${ARCHIVE_STATS.agnesRepos}</div>
+        <h3>Agnes Harness Ecosystem</h3>
+        <p>18 merged commits / 19 PRs to AgnesAI-Labs official market plus 18 open-source plugins spanning 3D, memory, security &amp; research.</p>
+      </div>
+      <div class="benefit-item" data-reveal style="--d:180ms">
+        <div class="benefit-num">${ARCHIVE_STATS.totalCommits}+</div>
+        <h3>Source-Verified Commits</h3>
+        <p>Sustained engineering cadence across ADRS (219c), WaterGuard (35c), NEXUS (30c), Ascend CANN C++, Rust &amp; full-stack apps.</p>
+      </div>
+    `;
+
+    document.getElementById('experienceOwnership').innerHTML = lang === 'zh' ? `
+      <div class="own-box">
+        <h4>外部开源真实贡献（${ARCHIVE_STATS.externalPublicRepos} 个外部仓）</h4>
+        <p>涵盖华为昇腾社区 <code>hicann/ops-blas</code>（950PR Csyr2 算子）、<code>cann-ops-competitions</code>、<code>cann-outreach</code>、<code>AgnesAI-Labs/agh-plugin-market</code> 及多校内/跨团队 AI 协作仓。</p>
+      </div>
+      <div class="own-box">
+        <h4>严格脱敏与证据纪律（${ARCHIVE_STATS.privateRepos} 个私有仓 + ${ARCHIVE_STATS.researchTracks} 条科研线）</h4>
+        <p>未公开的核心基础设施（AgentMonitor EDR、Skill-Lab V11、Rust+WinFsp AWR）与竞赛/科研仓（华为 ICT、2027 4C、《灯影守望》、SRTP/ICMR）均以安全脱敏卡呈现，零私有链接外泄。</p>
+      </div>
+    ` : `
+      <div class="own-box">
+        <h4>Upstream Open-Source Contributions (${ARCHIVE_STATS.externalPublicRepos} External Repos)</h4>
+        <p>Merged commits in Huawei Ascend <code>hicann/ops-blas</code> (950PR Csyr2), <code>cann-ops-competitions</code>, <code>cann-outreach</code>, <code>AgnesAI-Labs/agh-plugin-market</code>, and collaborative multi-agent/pet repos.</p>
+      </div>
+      <div class="own-box">
+        <h4>Redacted Privacy &amp; Evidence Discipline (${ARCHIVE_STATS.privateRepos} Private + ${ARCHIVE_STATS.researchTracks} Research)</h4>
+        <p>Core runtimes (AgentMonitor EDR, Skill-Lab V11, Rust+WinFsp AWR), competition entries (Huawei ICT, 2027 4C, Vigil by Lanternlight), and lab repos (SRTP, ICMR) are showcased safely with zero private URL exposure.</p>
+      </div>
+    `;
+  }
+
+  renderHarnessDeck() {
+    const lang = this.lang;
+    const deckIds = [
+      {
+        id: 'adrs', short: 'ADRS', tag: '01 // 219C', dashed: false,
+        pillars: ['cost', 'security', 'perf'],
+        badges: { zh: ['¥ 硬预算', '◆ MCP代理'], en: ['¥ Budget Cap', '◆ PolicyProxy'] }
+      },
+      {
+        id: 'agent-workspace-runtime', short: 'AWR', tag: '02 // IFC+FSP', dashed: true,
+        pillars: ['security', 'perf'],
+        badges: { zh: ['◆ IFC+CoW', '⚡ 并行隔离'], en: ['◆ IFC+CoW', '⚡ Parallel'] }
+      },
+      {
+        id: 'agent-monitor', short: 'MONITOR', tag: '03 // EDR NEW', dashed: true,
+        pillars: ['security', 'evolution', 'perf'],
+        badges: { zh: ['◆ 18项防线', '∞ 事故转评测'], en: ['◆ 18 Controls', '∞ Gold Eval'] }
+      },
+      {
+        id: 'skill-lab', short: 'SKILL-LAB', tag: '04 // V11 NEW', dashed: true,
+        pillars: ['evolution', 'security', 'cost'],
+        badges: { zh: ['∞ V11飞轮', '◆ L0-L5', '¥ 零额度'], en: ['∞ Flywheel', '◆ L0-L5', '¥ Rescore'] }
+      },
+      {
+        id: 'context-rail', short: 'CTX RAIL', tag: '05 // 21C', dashed: false,
+        pillars: ['perf', 'cost'],
+        badges: { zh: ['⚡ 最小重建', '¥ 省Token'], en: ['⚡ Min Rebuild', '¥ Token Cap'] }
+      }
+    ];
+
+    const deckEl = document.getElementById('harnessDeck');
+    deckEl.dataset.pillarLock = this.activePillar ? '1' : '0';
+    deckEl.innerHTML = deckIds.map((item) => {
+      const e = ENTRIES.find((x) => x.id === item.id);
+      return `
+        <article class="h-card ${item.dashed ? 'dashed' : ''}" data-open-entry="${esc(e.id)}" data-pillars="${item.pillars.join(',')}">
+          <div class="hc-idx">${esc(item.tag)}</div>
+          <div>
+            <div class="hc-name">${esc(item.short)}</div>
+            <div class="hc-sub">${esc(e[lang].subtitle.slice(0, 26))}</div>
+            <div class="hc-pill-row">
+              ${item.badges[lang].map((b) => `<span class="hc-dim-tag">${esc(b)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="hc-foot">${esc(e.language)} · ${lang === 'zh' ? '检视 ↗' : 'OPEN ↗'}</div>
+        </article>
+      `;
+    }).join('');
+
+    if (this.stopDeckHop) this.stopDeckHop();
+    this.stopDeckHop = initHarnessDeckHop(deckEl, document.getElementById('harnessToken'));
+    if (this.activePillar) this.applyPillarHighlight(this.activePillar);
+  }
+
+  renderFourPillars() {
+    const lang = this.lang;
+    const pillars = [
+      {
+        key: 'perf',
+        num: '01 // PERFORMANCE',
+        icon: '⚡',
+        title: { zh: '性能', en: 'Performance' },
+        sub: 'LATENCY · THROUGHPUT · MIN-REBUILD',
+        desc: {
+          zh: 'ContextRail 分层简报最小上下文重建、HomeMind BSR→LSR 端侧优先路由、华为昇腾 950PR Csyr2 / 鲲鹏 HPCG 算子优化与 AgentMonitor 零依赖 Node 22 + SQLite WAL 低开销采集。',
+          en: 'ContextRail minimal context reconstruction, HomeMind BSR→LSR edge-first routing, Ascend 950PR Csyr2 / HPCG kernels & zero-dep Node 22 + SQLite WAL telemetry.'
+        },
+        refs: [
+          { id: 'context-rail', lbl: 'ContextRail' },
+          { id: 'hicann-ops-blas', lbl: '950PR Csyr2' },
+          { id: 'agent-monitor', lbl: 'SQLite WAL' },
+          { id: 'tapsync', lbl: '<10ms TapSync' }
+        ]
+      },
+      {
+        key: 'security',
+        num: '02 // SECURITY',
+        icon: '🛡',
+        title: { zh: '安全', en: 'Security' },
+        sub: 'A2ABREAK · IFC · WINFSP · SARIF',
+        desc: {
+          zh: 'AgentMonitor 落地 A2ABreak v2.0 18 项控制 + WORM 哈希链 + 四级止损；AWR 实现 ContextVault IFC 自动隔离与 Rust/WinFsp CoW 写保护；ADRS McpPolicyProxy + Skill-Lab L0 静态安全门禁。',
+          en: 'AgentMonitor A2ABreak v2.0 (18 controls) + WORM hash-chain + 4-stage containment; AWR ContextVault IFC + WinFsp CoW; ADRS McpPolicyProxy & Skill-Lab SARIF gate.'
+        },
+        refs: [
+          { id: 'agent-monitor', lbl: 'AgentMonitor' },
+          { id: 'agent-workspace-runtime', lbl: 'AWR IFC+CoW' },
+          { id: 'adrs', lbl: 'McpPolicyProxy' },
+          { id: 'skill-lab', lbl: 'SARIF L0' }
+        ]
+      },
+      {
+        key: 'cost',
+        num: '03 // COST',
+        icon: '¥',
+        title: { zh: '成本', en: 'Cost' },
+        sub: 'HARD CAP · ZERO-QUOTA · EDGE ROUTE',
+        desc: {
+          zh: 'ADRS 监督器强制执行 Token / 美元 / 工具调用三级硬预算上限；Skill-Lab 支持零额度 mock 与 --rescore 离线策略重评；ATR 零镜像复用与 7 日 Token 遥测 + HomeMind 端侧压缩云端调用。',
+          en: 'ADRS supervisor-enforced hard Token/USD/tool budget caps; Skill-Lab zero-quota mock & --rescore offline replay; ATR zero-mirror reuse + HomeMind edge offload.'
+        },
+        refs: [
+          { id: 'adrs', lbl: 'ADRS 3-Tier Cap' },
+          { id: 'skill-lab', lbl: '--rescore' },
+          { id: 'atr', lbl: 'ATR Telemetry' },
+          { id: 'homemind', lbl: 'Edge First' }
+        ]
+      },
+      {
+        key: 'evolution',
+        num: '04 // SELF-EVOLUTION',
+        icon: '∞',
+        title: { zh: '自进化', en: 'Self-Evolution' },
+        sub: 'INCIDENT→EVAL · DRIFT · DISTILLATION',
+        desc: {
+          zh: 'AgentMonitor 一键把线上事故冻结为 Agent-Mini-Lake 金标评测与 3-trial 回归；Skill-Lab V11 持续追踪纵向漂移曲线；Field Distiller 自动将排障轨迹蒸馏为可复用 SKILL.md 技能。',
+          en: 'AgentMonitor freezes live incidents into Agent-Mini-Lake gold evals & 3-trial regression; Skill-Lab V11 longitudinal drift flywheel; Field Distiller trace→SKILL.md synthesis.'
+        },
+        refs: [
+          { id: 'agent-monitor', lbl: 'Incident→Eval' },
+          { id: 'skill-lab', lbl: 'V11 Flywheel' },
+          { id: 'agh-plugin-field-distiller', lbl: 'Distiller' },
+          { id: 'homemind', lbl: 'RAG+DQN' }
+        ]
+      }
+    ];
+
+    const icons = {
+      perf: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 11-13h-6.5L13 2z"/></svg>',
+      security: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3.5V11c0 5.2-3.4 9.9-8 11-4.6-1.1-8-5.8-8-11V5.5L12 2zm-1 13.4l5.2-5.2-1.4-1.4L11 12.6 8.7 10.3l-1.4 1.4 3.7 3.7z"/></svg>',
+      cost: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 4l6 8 6-8M12 12v8M7 13h10M7 16.5h10"/></svg>',
+      evolution: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18.2 8a4.2 4.2 0 0 1 0 8c-2.8 0-4.4-2.5-6.2-4s-3.4-4-6.2-4a4.2 4.2 0 1 0 0 8c2.8 0 4.4-2.5 6.2-4s3.4-4 6.2-4z"/></svg>'
+    };
+    const wrap = document.getElementById('fourPillars');
+    if (!wrap) return;
+    wrap.innerHTML = pillars.map((p) => `
+      <div class="fp-card ${this.activePillar === p.key ? 'active' : ''}" data-pillar="${p.key}" role="button" tabindex="0">
+        <div class="fp-top">
+          <span>${p.num}</span>
+          <span>${lang === 'zh' ? '联动卡片 ↗' : 'FILTER ↗'}</span>
+        </div>
+        <div class="fp-title">
+          <span class="fp-title-main"><i class="fp-icon">${icons[p.key]}</i>${esc(p.title[lang])}</span>
+          <small>${esc(p.sub)}</small>
+        </div>
+        <p class="fp-desc">${esc(p.desc[lang])}</p>
+        <div class="fp-metrics">
+          ${p.refs.map((r) => `<button type="button" data-open-entry="${esc(r.id)}">${esc(r.lbl)} ↗</button>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  applyPillarHighlight(pillarKey) {
+    const deckEl = document.getElementById('harnessDeck');
+    const tokenEl = document.getElementById('harnessToken');
+    const cards = deckEl ? [...deckEl.querySelectorAll('.h-card')] : [];
+    const fpCards = [...document.querySelectorAll('#fourPillars .fp-card')];
+
+    fpCards.forEach((el) => el.classList.toggle('active', el.dataset.pillar === pillarKey));
+    if (!deckEl) return;
+
+    if (!pillarKey) {
+      deckEl.dataset.pillarLock = '0';
+      cards.forEach((c) => c.classList.remove('pillar-hit', 'pillar-dim'));
+      if (tokenEl) tokenEl.textContent = 'WANG BO ◆';
+      return;
+    }
+
+    const labelMap = {
+      perf: '⚡ PERFORMANCE',
+      security: '◆ SECURITY',
+      cost: '¥ COST CAP',
+      evolution: '∞ SELF-EVOLVE'
+    };
+    deckEl.dataset.pillarLock = '1';
+    if (tokenEl) {
+      tokenEl.textContent = labelMap[pillarKey] || 'WANG BO ◆';
+      tokenEl.style.transform = 'translate3d(-50%, 0, 0)';
+    }
+    cards.forEach((c) => {
+      const list = (c.dataset.pillars || '').split(',');
+      const hit = list.includes(pillarKey);
+      c.classList.remove('lit');
+      c.classList.toggle('pillar-hit', hit);
+      c.classList.toggle('pillar-dim', !hit);
+    });
+  }
+
+  renderOrcaPipeline() {
+    const lang = this.lang;
+    document.getElementById('orcaStages').innerHTML = lang === 'zh' ? `
+      <div class="orca-stage">
+        <div class="os-lbl">01 / PLAN &amp; RECONSTRUCT</div>
+        <div class="os-title">上下文最小重建与任务规划</div>
+        <p style="font-size:13px;color:var(--muted-ink)">ContextRail 分层简报 + Context Bridge 混合 BM25/向量检索，在硬 Token 预算内精确装配可执行 DAG。</p>
+      </div>
+      <div class="orca-stage">
+        <div class="os-lbl">02 / PARALLEL EXECUTE</div>
+        <div class="os-title">多领域自治 Agent 并行执行</div>
+        <div class="os-workers">
+          <div class="os-worker" data-open-entry="adrs"><b>ADRS</b>Search · Browse · RAG</div>
+          <div class="os-worker" data-open-entry="waterguard"><b>WaterGuard</b>WNTR / EPANET 仿真</div>
+          <div class="os-worker" data-open-entry="homemind"><b>HomeMind</b>BSR/LSR · Home Assistant</div>
+        </div>
+      </div>
+      <div class="orca-stage">
+        <div class="os-lbl">03 / MONITOR, GATE &amp; ISOLATE</div>
+        <div class="os-title">行为监控、五层准入与写隔离</div>
+        <p style="font-size:13px;color:var(--muted-ink)">AgentMonitor 四级止损与 WORM 审计 + Skill-Lab L0–L5 准入门禁 + AWR IFC/WinFsp 写隔离，拒绝无据交付。</p>
+      </div>
+    ` : `
+      <div class="orca-stage">
+        <div class="os-lbl">01 / PLAN &amp; RECONSTRUCT</div>
+        <div class="os-title">Minimal Context &amp; DAG Planning</div>
+        <p style="font-size:13px;color:var(--muted-ink)">ContextRail layered briefs + Context Bridge hybrid BM25/vector recall assemble executable DAGs within hard budgets.</p>
+      </div>
+      <div class="orca-stage">
+        <div class="os-lbl">02 / PARALLEL EXECUTE</div>
+        <div class="os-title">Domain-Specific Parallel Workers</div>
+        <div class="os-workers">
+          <div class="os-worker" data-open-entry="adrs"><b>ADRS</b>Search · Browse · RAG</div>
+          <div class="os-worker" data-open-entry="waterguard"><b>WaterGuard</b>WNTR Hydraulic Sim</div>
+          <div class="os-worker" data-open-entry="homemind"><b>HomeMind</b>BSR/LSR · HA Readback</div>
+        </div>
+      </div>
+      <div class="orca-stage">
+        <div class="os-lbl">03 / MONITOR, GATE &amp; ISOLATE</div>
+        <div class="os-title">EDR Containment, L0–L5 Gate &amp; Isolation</div>
+        <p style="font-size:13px;color:var(--muted-ink)">AgentMonitor 4-stage containment + Skill-Lab L0–L5 admission gate + AWR IFC/WinFsp overlays enforce verifiable execution.</p>
+      </div>
+    `;
+  }
+
+  renderSystemsAndBento() {
+    const lang = this.lang;
+    const accessItems = [
+      { id: 'hicann-ops-blas', tag: 'HUAWEI CANN // C++', zh: ['昇腾 950PR Csyr2 算子', '合入 hicann/ops-blas 官方 BLAS 算子库'], en: ['Ascend 950PR Csyr2', 'Merged into official hicann/ops-blas'] },
+      { id: 'ascend-com', tag: 'ICT CHALLENGE // PRIVATE', zh: ['HPCG · CdistGrad · AReaL', '第十一届华为 ICT 挑战赛三赛道性能优化'], en: ['HPCG · CdistGrad · AReaL', '11th Huawei ICT Challenge 3-track perf'] },
+      { id: 'nexus', tag: 'ROS2 UAV // 30 COMMITS', zh: ['NEXUS 厘米级无人机定位', 'FanciSwarm UWB + 视觉 + fcu_core ROS2'], en: ['NEXUS UAV Localization', 'FanciSwarm UWB + Vision + ROS2 fcu_core'] },
+      { id: 'optiz-qwen', tag: 'EDGE VLM // 19 COMMITS', zh: ['optiz-qwen 端侧推理优化', 'Qwen3.5-2B VLM PPU 赛道评测与部署框架'], en: ['optiz-qwen Edge VLM', 'Qwen3.5-2B edge deployment & DNDX harness'] }
+    ];
+
+    document.getElementById('accessOptions').innerHTML = accessItems.map((it) => `
+      <div class="ao-cell" data-open-entry="${it.id}">
+        <div class="ao-tag">${it.tag}</div>
+        <h4>${esc(it[lang][0])}</h4>
+        <p>${esc(it[lang][1])}</p>
+      </div>
+    `).join('');
+
+    const groups = [
+      {
+        zh: ['AI Agent、监控治理与上下文基础设施', '自主研究、系统级 Agent EDR、技能准入评测、跨会话记忆与本地工具运行时'],
+        en: ['AI Agents, EDR Governance & Context Infra', 'Autonomous research, system-level Agent EDR, skill admission gating, memory & tool runtimes'],
+        ids: ['adrs', 'agent-workspace-runtime', 'agent-monitor', 'skill-lab', 'context-rail', 'context-bridge', 'atr', 'waterguard', 'homemind', 'hausragen', 'github-research-agent', 'skill-bookshelf']
+      },
+      {
+        zh: ['昇腾 CANN 算子与端侧机器人', 'C++ 底层算子、HPCG、无人机 ROS2 与端侧视觉大模型'],
+        en: ['Ascend CANN, HPC & Robotics', 'Ascend C kernels, HPCG, ROS2 UAV localization & edge VLM optimization'],
+        ids: ['hicann-ops-blas', 'hicann-cann-ops-competitions', 'hicann-cann-outreach', 'ascend-com', 'nexus', 'optiz-qwen']
+      },
+      {
+        zh: ['软件架构与东南大学 CS 积淀', 'Qt 满分工程、软件体系结构多风格对比与学科笔记'],
+        en: ['Architecture & SEU Foundations', 'Qt C++ engineering, software architecture style labs & CS notes'],
+        ids: ['qt-seu', 'seu-sa-02', 'seu-sa-wb', 'studio-cpp-seu', 'notes-and-papers-seu', 'studio-ai-notes']
+      },
+      {
+        zh: ['全栈产品、知识地图与互动游戏作品', '从 Vercel 线上产品到 12★ 地图社区、鸿蒙应用与 Godot 2.5D 游戏'],
+        en: ['Full-Stack Products, Maps & Games', 'Live Vercel platforms, 12★ spatial app, HarmonyOS, 4C 3D media & Godot 2.5D game'],
+        ids: ['llm-career-map', 'submitflow', 'echostar', 'harmony-expense', 'emotionhub', 'adopt-your-virtul-pet', 'seu-design-competition', 'vigil-by-lanternlight', '4c-2027-solar-terms', 'wang-bo-archive']
+      }
+    ];
+
+    document.getElementById('toolGroups').innerHTML = groups.map((g) => `
+      <article class="tg-card" data-spot data-reveal>
+        <div class="tg-head">
+          <h3>${esc(g[lang][0])}</h3>
+          <span class="tg-count">${g.ids.length} ${lang === 'zh' ? '项' : 'REPOS'}</span>
+        </div>
+        <p class="tg-desc">${esc(g[lang][1])}</p>
+        <div class="tg-chips">
+          ${g.ids.map((id) => {
+            const e = ENTRIES.find((x) => x.id === id);
+            if (!e) return '';
+            return `<button type="button" class="tg-chip ${e.visibility === 'private' ? 'priv' : ''}" data-open-entry="${esc(e.id)}">
+              ${e.visibility === 'private' ? '🔒 ' : ''}${esc(e.name)}
+            </button>`;
+          }).join('')}
+        </div>
+      </article>
+    `).join('');
+  }
+
+  renderOssHighlights() {
+    const lang = this.lang;
+    document.getElementById('ossStrip').innerHTML = lang === 'zh'
+      ? `<span><strong>VERIFIED CORPUS</strong> // ${ARCHIVE_STATS.totalGitHubRepos} REPOS (${ARCHIVE_STATS.ownPublicRepos} OWN PUBLIC · ${ARCHIVE_STATS.externalPublicRepos} EXTERNAL OSS · ${ARCHIVE_STATS.privateRepos} PRIVATE REDACTED) + ${ARCHIVE_STATS.researchTracks} RESEARCH TRACKS</span><span>★ ${ARCHIVE_STATS.totalStars} · ${ARCHIVE_STATS.totalCommits}+ COMMITS</span>`
+      : `<span><strong>VERIFIED CORPUS</strong> // ${ARCHIVE_STATS.totalGitHubRepos} REPOS (${ARCHIVE_STATS.ownPublicRepos} OWNED · ${ARCHIVE_STATS.externalPublicRepos} EXTERNAL OSS · ${ARCHIVE_STATS.privateRepos} PRIVATE REDACTED) + ${ARCHIVE_STATS.researchTracks} RESEARCH</span><span>★ ${ARCHIVE_STATS.totalStars} · ${ARCHIVE_STATS.totalCommits}+ COMMITS</span>`;
+
+    document.getElementById('companionBlock').innerHTML = lang === 'zh' ? `
+      <div class="comp-card" data-open-entry="agh-plugin-market" style="cursor:pointer">
+        <div class="comp-num">01 // AGNESAI-LABS</div>
+        <h3>18 次合并提交 · 19 个 PR</h3>
+        <p>深度参与 Agnes Harness（4.8k★）官方插件市场索引建设，上架 18 款原创工作流、3D 视效、记忆与安全插件。</p>
+      </div>
+      <div class="comp-card" data-open-entry="hicann-ops-blas" style="cursor:pointer">
+        <div class="comp-num">02 // HUAWEI HICANN</div>
+        <h3>3 大昇腾官方算子仓</h3>
+        <p>向 ops-blas、cann-ops-competitions 与 cann-outreach 提交 950PR Csyr2、Chpr 设计文档与 4 项 Ascend C 算子。</p>
+      </div>
+      <div class="comp-card" data-open-entry="github-research-agent" style="cursor:pointer">
+        <div class="comp-num">03 // TEAM COLLABS</div>
+        <h3>跨团队实战协作提交</h3>
+        <p>核心参与 github-research-agent（8 commits）、WorkBuddy 液晶脸机械猫桌宠、SEU 竞赛仓及 SRTP 拓扑科研仓。</p>
+      </div>
+    ` : `
+      <div class="comp-card" data-open-entry="agh-plugin-market" style="cursor:pointer">
+        <div class="comp-num">01 // AGNESAI-LABS</div>
+        <h3>18 Merged Commits · 19 PRs</h3>
+        <p>Published 18 original plugins into the official Agnes Harness marketplace spanning 3D visuals, memory bridges & security audits.</p>
+      </div>
+      <div class="comp-card" data-open-entry="hicann-ops-blas" style="cursor:pointer">
+        <div class="comp-num">02 // HUAWEI HICANN</div>
+        <h3>3 Official Ascend CANN Repos</h3>
+        <p>Contributed Ascend 950PR Csyr2 kernel, Chpr/Csyr2 design specs, and 4 custom Ascend C bootcamp operators.</p>
+      </div>
+      <div class="comp-card" data-open-entry="github-research-agent" style="cursor:pointer">
+        <div class="comp-num">03 // TEAM COLLABS</div>
+        <h3>Cross-Team Engineering</h3>
+        <p>Core contributions across github-research-agent (8 commits), WorkBuddy LCD desktop cat, SEU design contest & SRTP topology research.</p>
+      </div>
+    `;
+  }
+
+  renderRepoFilters() {
+    const lang = this.lang;
+    const domWrap = document.getElementById('rwDomainPills');
+    domWrap.innerHTML = [
+      `<button type="button" class="rw-pill ${this.filter.domain === 'all' ? 'active' : ''}" data-fdom="all">${lang === 'zh' ? '全部领域' : 'All'} (${ENTRIES.length})</button>`,
+      ...DOMAINS.map((d) => {
+        const cnt = ENTRIES.filter((e) => e.domain === d.id).length;
+        return `<button type="button" class="rw-pill ${this.filter.domain === d.id ? 'active' : ''}" data-fdom="${d.id}">${esc(d[lang].short)} (${cnt})</button>`;
+      })
+    ].join('');
+
+    const visOpts = lang === 'zh'
+      ? [['all', `全部 (${ARCHIVE_STATS.totalEntries})`], ['public', `公开仓 (${ARCHIVE_STATS.publicRepos})`], ['external', `外部贡献 (${ARCHIVE_STATS.externalPublicRepos})`], ['private', `私有脱敏 (${ARCHIVE_STATS.privateRepos})`], ['research', `科研主线 (${ARCHIVE_STATS.researchTracks})`]]
+      : [['all', `All (${ARCHIVE_STATS.totalEntries})`], ['public', `Public (${ARCHIVE_STATS.publicRepos})`], ['external', `External (${ARCHIVE_STATS.externalPublicRepos})`], ['private', `Private (${ARCHIVE_STATS.privateRepos})`], ['research', `Research (${ARCHIVE_STATS.researchTracks})`]];
+
+    document.getElementById('rwVisPills').innerHTML = visOpts.map(([k, l]) =>
+      `<button type="button" class="rw-pill ${this.filter.vis === k ? 'active' : ''}" data-fvis="${k}">${l}</button>`
+    ).join('') + `<span class="rw-count" id="rwCount"></span>`;
+
+    const sortSel = document.getElementById('rwSort');
+    sortSel.innerHTML = lang === 'zh'
+      ? `<option value="updated">按最近活跃</option><option value="commits">按提交数</option><option value="stars">按星标数</option><option value="name">按名称 A-Z</option>`
+      : `<option value="updated">Latest Push</option><option value="commits">Most Commits</option><option value="stars">Most Stars</option><option value="name">Name A–Z</option>`;
+    sortSel.value = this.filter.sort;
+  }
+
+  getFilteredRepos() {
+    const q = this.filter.q.toLowerCase();
+    let list = ENTRIES.filter((e) => {
+      if (this.filter.domain !== 'all' && e.domain !== this.filter.domain) return false;
+      if (this.filter.vis === 'public' && e.visibility !== 'public') return false;
+      if (this.filter.vis === 'external' && !(e.visibility === 'public' && e.owner !== 'wblxr408')) return false;
+      if (this.filter.vis === 'private' && e.visibility !== 'private') return false;
+      if (this.filter.vis === 'research' && e.visibility !== 'research') return false;
+      if (q) {
+        const hay = [e.id, e.name, e.fullName, e.owner, e.language, ...(e.tech || []), e.zh.title, e.zh.subtitle, e.zh.summary, e.en.title, e.en.subtitle, e.en.summary].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    return [...list].sort((a, b) => {
+      if (this.filter.sort === 'commits') return (b.commits || 0) - (a.commits || 0) || b.updated.localeCompare(a.updated);
+      if (this.filter.sort === 'stars') return (b.stars || 0) - (a.stars || 0) || (b.commits || 0) - (a.commits || 0);
+      if (this.filter.sort === 'name') return a.name.localeCompare(b.name);
+      return b.updated.localeCompare(a.updated) || (b.commits || 0) - (a.commits || 0);
+    });
+  }
+
+  renderRepoRows() {
+    const lang = this.lang;
+    const list = this.getFilteredRepos();
+    const cntEl = document.getElementById('rwCount');
+    if (cntEl) cntEl.textContent = lang === 'zh' ? `显示 ${list.length} / ${ENTRIES.length} 项` : `Showing ${list.length} / ${ENTRIES.length}`;
+
+    const rowsEl = document.getElementById('rwRows');
+    if (list.length === 0) {
+      rowsEl.innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted-ink)">${lang === 'zh' ? '未找到匹配仓库，试试清空关键词。' : 'No matching repositories.'}</div>`;
+      return;
+    }
+
+    rowsEl.innerHTML = list.map((e) => {
+      const dom = DOMAINS.find((d) => d.id === e.domain);
+      const badge = e.visibility === 'private'
+        ? '<span class="rw-tag priv">PRIVATE</span>'
+        : e.visibility === 'research'
+          ? '<span class="rw-tag res">RESEARCH</span>'
+          : e.owner !== 'wblxr408'
+            ? `<span class="rw-tag ext">${esc(e.owner)}</span>`
+            : '';
+      return `
+        <div class="rw-row" data-open-entry="${esc(e.id)}" tabindex="0" role="button">
+          <div>
+            <div class="rw-name">${esc(e.name)} ${badge}</div>
+            <div class="rw-sub">${esc(e[lang].subtitle)}</div>
+          </div>
+          <div class="rw-mono">${esc(dom?.[lang].short || '')}</div>
+          <div class="rw-mono">${esc(e.language || '—')}</div>
+          <div class="rw-mono rw-right">${e.commits ? `${e.commits}c` : '—'}${e.stars ? ` · ★${e.stars}` : ''}</div>
+          <div class="rw-mono rw-right">${esc(e.updated)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  renderAgnesEcosystem() {
+    const lang = this.lang;
+    const agnesHighlight = [
+      'agh-plugin-market', 'agh-mountain-gate', 'agh-desktop-pet', 'agh-video-editing-studio',
+      'agh-plugin-knowledge-graph', 'agh-plugin-qualitative-research', 'agh-engineering-memory', 'agh-plugin-artex-evidence-review'
+    ];
+    document.getElementById('marketGrid').innerHTML = agnesHighlight.map((id) => {
+      const e = ENTRIES.find((x) => x.id === id);
+      return `<div class="mp-card" data-open-entry="${esc(e.id)}">
+        <strong>${esc(e[lang].title)}</strong>
+        <span>${esc(e[lang].subtitle)}</span>
+      </div>`;
+    }).join('');
+
+    const groups = lang === 'zh' ? [
+      ['创意交互与 3D 视效插件（4 仓）', 'Mountain Gate 3D 开场壁纸（v2.0）、AGH Desktop Pet 桌面宠、Video Editing Studio 视频分镜动效工坊（v2.0）与 Startup Animation 启动动画（v0.4.0）。'],
+      ['知识图谱、访谈研究与记忆桥接（4 仓）', 'Offline Knowledge Graph 离线文档浏览器（v2.0）、Qualitative Research 三级质性编码台（v0.6.1）、Engineering Memory Basic Memory MCP 桥接与 ContextRail Handoff 插件。'],
+      ['防御性安全审计与数据对账（3 仓）', 'ARTEX Evidence Review 审计证据对账台、BugHunter Code Review 源码安全审查与 Messy ETL 人工复核 CSV/TSV 对账导出（v1.0.1）。'],
+      ['研究、求职与技能蒸馏工作流（7 仓 + 官方市场）', '覆盖 ADRS Research Desk、Research Workflows、Learning Card、Field Distiller（排障蒸馏 SKILL.md）、Delivery Workflows、SubmitFlow Tracker 与 Career Map，全部通过 PR 上架 AgnesAI-Labs 官方索引。']
+    ] : [
+      ['Creative Motion & 3D Plugins (4 Repos)', 'Mountain Gate 3D wallpaper (v2.0), AGH Desktop Pet, Video Editing Studio (v2.0) & skippable Startup Animation (v0.4.0).'],
+      ['Knowledge Graph, Qualitative Coding & Memory (4 Repos)', 'Offline Knowledge Graph browser (v2.0), 3-level Qualitative Research workbench, Engineering Memory MCP bridge & ContextRail Handoff.'],
+      ['Defensive Security & ETL Reconciliation (3 Repos)', 'ARTEX Evidence Review findings register, BugHunter source-grounded code review & Messy ETL human-in-the-loop reconciliation (v1.0.1).'],
+      ['Research, Career & Skill Workflows (7 Repos + Market)', 'ADRS Desk, Research Workflows, Learning Cards, Field Distiller, Delivery Workflows, SubmitFlow Tracker & Career Map — published via 19 upstream PRs.']
+    ];
+
+    document.getElementById('agnesAccordions').innerHTML = groups.map(([title, body], idx) => `
+      <details class="ecosystem-method" ${idx === 0 ? 'open' : ''}>
+        <summary><span>${esc(title)}</span><span class="em-plus">+</span></summary>
+        <div class="em-body">${esc(body)}</div>
+      </details>
+    `).join('');
+  }
+
+  renderResearchRows() {
+    const lang = this.lang;
+    const ids = ['graphsci', 'ascp', 'ruleflow', 'tapsync', 'agent-re', 'srtp-topology', 'icmr-experiments'];
+    document.getElementById('researchList').innerHTML = ids.map((id, i) => {
+      const e = ENTRIES.find((x) => x.id === id);
+      return `
+        <article class="trust-row" data-open-entry="${esc(e.id)}">
+          <div class="tr-num">0${i + 1}</div>
+          <div class="tr-body">
+            <h3>${esc(e[lang].title)} ${e.visibility === 'private' ? '<span class="rw-tag priv" style="vertical-align:middle;margin-left:6px">PRIVATE</span>' : ''}</h3>
+            <p>${esc(e[lang].subtitle)}</p>
+          </div>
+          <div class="tr-arrow">${lang === 'zh' ? '检视 ↗' : 'INSPECT ↗'}</div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  renderManifestoCards() {
+    const lang = this.lang;
+    document.getElementById('mfGrid').innerHTML = PROFILE.philosophy[lang].map((p, i) => `
+      <div class="mf-item">
+        <div class="mfi-num">0${i + 1} // PRINCIPLE</div>
+        <h4>${esc(p.title)}</h4>
+        <p>${esc(p.desc)}</p>
+      </div>
+    `).join('');
+  }
+
+  renderTimeline() {
+    const lang = this.lang;
+    document.getElementById('timelineList').innerHTML = TIMELINE.map((t) => `
+      <div class="tl-item">
+        <div class="tl-period">${esc(t.period)}</div>
+        <h3>${esc(t.phase[lang])}</h3>
+        <p>${esc(t.desc[lang])}</p>
+        <div class="tl-tags">
+          ${t.repos.map((rid) => {
+            const r = ENTRIES.find((x) => x.id === rid);
+            if (!r) return '';
+            return `<button type="button" data-open-entry="${esc(r.id)}">${r.visibility === 'private' ? '🔒 ' : ''}${esc(r.name)}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderWritingCards() {
+    const lang = this.lang;
+    document.getElementById('writingGrid').innerHTML = WRITING.map((w, idx) => `
+      <article class="p-card ${idx === 1 ? 'highlight' : ''}" data-open-entry="${esc(w.relatedRepo)}">
+        <div class="pc-meta"><span>${esc(w.tag[lang])}</span><span>${esc(w.date)}</span></div>
+        <h3>${esc(w.title[lang])}</h3>
+        <p>${esc(w.summary[lang])}</p>
+        <div class="pc-link">${lang === 'zh' ? '检视关联系统架构 ↗' : 'Inspect linked system ↗'}</div>
+      </article>
+    `).join('');
+  }
+
+  renderFaq() {
+    document.getElementById('faqList').innerHTML = this.t('faqs').map(([num, q, a], i) => `
+      <details class="faq-item" ${i === 0 ? 'open' : ''}>
+        <summary>
+          <span class="faq-num">${num}</span>
+          <span>${esc(q)}</span>
+          <span class="faq-plus">+</span>
+        </summary>
+        <div class="faq-ans">${esc(a)}</div>
+      </details>
+    `).join('');
+  }
+
+  /* =========================================================================
+     INTERACTIVE HANDLERS (GLITCH CHARACTER SWAP, MODAL, ⌘K PALETTE, SCROLL)
+     ========================================================================= */
+  bindEvents() {
+    // Hero Portrait Click-to-Glitch Swap (Cindy exact 0.7s swap!)
+    const charaStage = document.getElementById('charaStage');
+    const charaImg = document.getElementById('charaImg');
+    const charaTagText = document.getElementById('charaTagText');
+    let glitchBusy = false;
+
+    charaStage.addEventListener('click', () => {
+      if (glitchBusy) return;
+      glitchBusy = true;
+      charaStage.classList.add('glitching');
+      setTimeout(() => {
+        this.charaAlt = !this.charaAlt;
+        if (this.charaAlt) {
+          charaImg.src = './assets/hero-wangbo-alt.jpg';
+          charaImg.style.filter = 'contrast(1.18) saturate(1.42) hue-rotate(-14deg) brightness(0.96)';
+          charaTagText.textContent = 'WANG BO // ALTER EGO';
+        } else {
+          charaImg.src = './assets/hero-wangbo.jpg';
+          charaImg.style.filter = '';
+          charaTagText.textContent = 'WANG BO // READY';
+        }
+      }, 300);
+      setTimeout(() => {
+        charaStage.classList.remove('glitching');
+        glitchBusy = false;
+      }, 720);
+    });
+
+    // Smooth cinematic scroll THROUGH the ribbon-split portal when clicking Hero primary CTA or SCROLL cue
+    const scrollThroughPortal = () => {
+      const heroPin = document.getElementById('heroPin');
+      const targetY = heroPin ? heroPin.offsetHeight - 40 : window.innerHeight * 1.85;
+      const startY = window.scrollY;
+      const dur = 1250;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        window.scrollTo(0, startY + (targetY - startY) * ease);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    document.getElementById('heroCtaPrimary').addEventListener('click', scrollThroughPortal);
+    document.getElementById('heroScrollCue').addEventListener('click', scrollThroughPortal);
+    document.getElementById('navCtaBtn').addEventListener('click', () => {
+      document.getElementById('repos').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Device showcase interactive Light/Dark toggle & bring-to-front
+    document.getElementById('deviceShowcaseInner').addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-entry]')) return;
+      const card = e.target.closest('[data-dev-card]');
+      if (!card) return;
+      document.querySelectorAll('[data-dev-card]').forEach((c) => c.classList.remove('front'));
+      card.classList.add('front');
+      card.dataset.dark = card.dataset.dark === 'true' ? 'false' : 'true';
+    });
+
+    // Section 02 Four Core Pillars interactive cross-highlighting with 5-card fanned deck
+    const pillarsWrap = document.getElementById('fourPillars');
+    if (pillarsWrap) {
+      pillarsWrap.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-entry]')) return;
+        const card = e.target.closest('.fp-card[data-pillar]');
+        if (!card) return;
+        const key = card.dataset.pillar;
+        this.activePillar = this.activePillar === key ? null : key;
+        this.applyPillarHighlight(this.activePillar);
+      });
+      pillarsWrap.addEventListener('pointerover', (e) => {
+        if (this.activePillar) return;
+        const card = e.target.closest('.fp-card[data-pillar]');
+        if (card) this.applyPillarHighlight(card.dataset.pillar);
+      });
+      pillarsWrap.addEventListener('pointerleave', () => {
+        if (!this.activePillar) this.applyPillarHighlight(null);
+      });
+    }
+
+    // Locale slide-down rail
+    const locBtn = document.getElementById('localeTrigger');
+    const locRail = document.getElementById('localeRail');
+    locBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      locRail.classList.toggle('open');
+    });
+    locRail.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-set-lang]');
+      if (!btn) return;
+      this.lang = btn.dataset.setLang;
+      localStorage.setItem('wb_cindy_lang', this.lang);
+      locRail.classList.remove('open');
+      this.renderPage();
+    });
+    document.addEventListener('click', () => locRail.classList.remove('open'));
+
+    // Repo workbench search / filters / sort
+    document.getElementById('rwSearch').addEventListener('input', (e) => {
+      this.filter.q = e.target.value.trim();
+      this.renderRepoRows();
+    });
+    document.getElementById('rwSort').addEventListener('change', (e) => {
+      this.filter.sort = e.target.value;
+      this.renderRepoRows();
+    });
+    document.getElementById('rwDomainPills').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-fdom]');
+      if (!b) return;
+      this.filter.domain = b.dataset.fdom;
+      this.renderRepoFilters();
+      this.renderRepoRows();
+    });
+    document.getElementById('rwVisPills').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-fvis]');
+      if (!b) return;
+      this.filter.vis = b.dataset.fvis;
+      this.renderRepoFilters();
+      this.renderRepoRows();
+    });
+
+    // Global open dossier modal & open palette triggers
+    document.addEventListener('click', (e) => {
+      const entryTrigger = e.target.closest('[data-open-entry]');
+      if (entryTrigger) {
+        e.preventDefault();
+        this.openDossierModal(entryTrigger.dataset.openEntry);
+        return;
+      }
+      if (e.target.closest('[data-open-palette]')) {
+        e.preventDefault();
+        this.openPalette();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open-entry]')) {
+        e.preventDefault();
+        this.openDossierModal(e.target.dataset.openEntry);
+      }
+      const inInput = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        this.palOpen ? this.closePalette() : this.openPalette();
+      } else if (!inInput && e.key === '/') {
+        e.preventDefault();
+        this.openPalette();
+      } else if (this.palOpen) {
+        if (e.key === 'Escape') this.closePalette();
+        else if (e.key === 'ArrowDown') { e.preventDefault(); this.palIdx = Math.min(this.palItems.length - 1, this.palIdx + 1); this.syncPalHighlight(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.palIdx = Math.max(0, this.palIdx - 1); this.syncPalHighlight(); }
+        else if (e.key === 'Enter') { e.preventDefault(); this.runPalItem(this.palItems[this.palIdx]); }
+      }
+    });
+
+    // Dossier dialog close
+    const dialog = document.getElementById('dossierDialog');
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target.closest('[data-close-modal]')) dialog.close();
+    });
+
+    // Command palette events
+    const palOverlay = document.getElementById('palOverlay');
+    const palInput = document.getElementById('palInput');
+    palOverlay.addEventListener('click', (e) => {
+      if (e.target === palOverlay) this.closePalette();
+    });
+    palInput.addEventListener('input', () => {
+      this.palIdx = 0;
+      this.renderPalette(palInput.value.trim());
+    });
+  }
+
+  async openDossierModal(entryId) {
+    const e = ENTRIES.find((x) => x.id === entryId);
+    if (!e) return;
+    const lang = this.lang;
+    const copy = e[lang];
+    const dom = DOMAINS.find((d) => d.id === e.domain);
+    const dialog = document.getElementById('dossierDialog');
+
+    const actions = [];
+    if (e.githubUrl) {
+      actions.push(`<a class="btn-red" style="padding:10px 20px;font-size:13.5px" href="${esc(e.githubUrl)}" target="_blank" rel="noopener">GitHub Repository ↗</a>`);
+    } else if (e.visibility === 'private') {
+      actions.push(`<span class="cm-pill red">🔒 ${lang === 'zh' ? '私有仓库 · 源码未公开' : 'Private Repo · Source Redacted'}</span>`);
+    }
+    if (e.demoUrl) {
+      actions.push(`<a class="btn-line" style="padding:9px 18px;font-size:13.5px" href="${esc(e.demoUrl)}" target="_blank" rel="noopener">${lang === 'zh' ? '访问在线站点 ↗' : 'Live Demo ↗'}</a>`);
+    }
+
+    const related = (e.related || []).map((id) => ENTRIES.find((x) => x.id === id)).filter(Boolean);
+
+    dialog.innerHTML = `
+      <div class="cm-head">
+        <span>${esc(e.fullName)} · ${esc(e.updated)}</span>
+        <button type="button" class="cm-close" data-close-modal>ESC ✕</button>
+      </div>
+      <div class="cm-body">
+        <div class="cm-pills">
+          <span class="cm-pill red">${esc(dom?.[lang].short || '')}</span>
+          ${e.visibility === 'private' ? '<span class="cm-pill red">PRIVATE · REDACTED</span>' : `<span class="cm-pill">${esc(e.owner)}</span>`}
+          ${e.language ? `<span class="cm-pill">${esc(e.language)}</span>` : ''}
+          ${e.commits ? `<span class="cm-pill">${e.commits} commits</span>` : ''}
+          ${e.stars ? `<span class="cm-pill">★ ${e.stars}</span>` : ''}
+        </div>
+        <h2 class="cm-h2">${esc(copy.title)}</h2>
+        <div class="cm-sub">${esc(copy.subtitle)}</div>
+        <div class="cm-actions">${actions.join('')}</div>
+        <p class="cm-summary">${esc(copy.summary)}</p>
+        <div class="cm-note">${esc(copy.contributionNote)}</div>
+
+        <div class="cm-sec">${lang === 'zh' ? '// 核心技术与交付亮点' : '// KEY ENGINEERING HIGHLIGHTS'}</div>
+        <ul class="cm-list">${(copy.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+
+        ${e.arch ? `
+          <div class="cm-sec">${lang === 'zh' ? '// 系统架构流程图' : '// ARCHITECTURE DIAGRAM'}</div>
+          <div class="cm-mermaid"><div class="mermaid" id="modalMermaid">${esc(e.arch)}</div></div>
+        ` : ''}
+
+        <div class="cm-sec">${lang === 'zh' ? '// 技术栈' : '// TECH STACK'}</div>
+        <div class="cm-tech">${(e.tech || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+
+        ${related.length ? `
+          <div class="cm-sec">${lang === 'zh' ? '// 语义关联仓库（点击跳转）' : '// RELATED WORKS'}</div>
+          <div class="cm-tech">${related.map((r) => `<button type="button" class="rw-pill" data-open-entry="${esc(r.id)}">${esc(r.name)} ↗</button>`).join('')}</div>
+        ` : ''}
+      </div>
+    `;
+
+    if (!dialog.open) dialog.showModal();
+    history.replaceState(null, '', `#repo/${e.id}`);
+
+    if (e.arch) {
+      try {
+        const mermaid = await loadMermaid();
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'loose',
+          flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+          themeVariables: {
+            primaryColor: '#16151e',
+            primaryBorderColor: '#f43d3f',
+            primaryTextColor: '#f3ede2',
+            lineColor: '#a9c6e8',
+            secondaryColor: '#0f0e15',
+            edgeLabelBackground: '#16151e'
+          }
+        });
+        const node = document.getElementById('modalMermaid');
+        if (node) await mermaid.run({ nodes: [node] });
+      } catch {}
+    }
+  }
+
+  openPalette() {
+    this.palOpen = true;
+    this.palIdx = 0;
+    const ov = document.getElementById('palOverlay');
+    const inp = document.getElementById('palInput');
+    ov.classList.add('open');
+    inp.value = '';
+    this.renderPalette('');
+    setTimeout(() => inp.focus(), 30);
+  }
+
+  closePalette() {
+    this.palOpen = false;
+    document.getElementById('palOverlay').classList.remove('open');
+  }
+
+  renderPalette(query) {
+    const lang = this.lang;
+    const q = query.toLowerCase();
+    const hits = ENTRIES.filter((e) => {
+      if (!q) return e.featured;
+      const hay = [e.id, e.name, e.fullName, e.owner, e.language, ...(e.tech || []), e.zh.title, e.zh.subtitle, e.en.title, e.en.subtitle].join(' ').toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 14).map((e) => ({
+      label: e[lang].title,
+      sub: `${e.fullName} · ${e[lang].subtitle}`,
+      kbd: e.visibility === 'private' ? 'LOCK' : (e.language || 'REPO'),
+      run: () => this.openDossierModal(e.id)
+    }));
+
+    this.palItems = hits;
+    const listEl = document.getElementById('palList');
+    if (hits.length === 0) {
+      listEl.innerHTML = `<div style="padding:26px;text-align:center;color:var(--muted-ink)">${lang === 'zh' ? '无匹配条目' : 'No matches'}</div>`;
+      return;
+    }
+    listEl.innerHTML = hits.map((it, i) => `
+      <button type="button" class="pal-row ${i === this.palIdx ? 'active' : ''}" data-pidx="${i}">
+        <div><div class="pal-lbl">${esc(it.label)}</div><div class="pal-sub">${esc(it.sub)}</div></div>
+        <span class="pal-kbd">${esc(it.kbd)}</span>
+      </button>
+    `).join('');
+    listEl.onclick = (e) => {
+      const b = e.target.closest('[data-pidx]');
+      if (b) this.runPalItem(this.palItems[Number(b.dataset.pidx)]);
+    };
+  }
+
+  syncPalHighlight() {
+    document.querySelectorAll('#palList .pal-row').forEach((r, i) => {
+      r.classList.toggle('active', i === this.palIdx);
+      if (i === this.palIdx) r.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  runPalItem(item) {
+    if (!item) return;
+    this.closePalette();
+    item.run();
+  }
+
+  handleHash() {
+    if (location.hash.startsWith('#repo/')) {
+      const id = location.hash.slice(6);
+      setTimeout(() => this.openDossierModal(id), 350);
+    }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  window.__WANG_BO_ARCHIVE__ = new CindyWangBoArchive();
+});
