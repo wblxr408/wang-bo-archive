@@ -669,34 +669,47 @@
       </div>
 
       <div class="cin-title-box">
-        <div class="cin-kicker">// CHAPTER 06 · EVOLUTION 2025–2026</div>
+        <div class="cin-kicker">// CHAPTER 06 · REAL CREATED_AT WAVEFORM</div>
         <div class="cin-giant">2025 → 2026</div>
-        <div class="cin-sub">CS FOUNDATIONS → RAG &amp; FULL-STACK → ASCEND CANN → AGENT EDR &amp; V11 FLYWHEEL</div>
+        <div class="cin-sub">16 个月真实建仓波峰与蓄力波谷 · 56 REPOS CHRONOLOGY WAVE</div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       06. CHRONOLOGY TIMELINE (CREAM)
+       06. VERTICAL WAVEFORM TIMELINE (CREAM · PEAKS & TROUGHS)
        ======================================================================== -->
   <section id="timeline" class="sec-band section-cream">
     <div class="chapter-mark" data-scrub aria-hidden="true">06</div>
     <div class="container">
       <div class="sec-head">
         <span class="sec-index">// 06</span>
-        <span class="sec-name" id="s06Name">EVOLUTION 2025–2026</span>
+        <span class="sec-name" id="s06Name">CREATION WAVEFORM 2025.09–2026.12</span>
         <span class="sec-rule"></span>
       </div>
 
       <div class="team-intro">
-        <div data-reveal>
+        <div class="wave-sidebar" data-reveal>
           <h2 class="h-cn" id="s06Title"></h2>
-          <p style="margin-top:16px;color:var(--muted-cream);font-size:15.5px;line-height:1.78" id="s06Lead"></p>
-          <div style="margin-top:24px">
-            <button type="button" class="btn-cream-outline" data-open-palette>⌘K 检索任意历史节点 →</button>
+          <p style="margin-top:14px;color:var(--muted-cream);font-size:15px;line-height:1.75" id="s06Lead"></p>
+
+          <div class="wave-scale-switch" role="group" aria-label="Waveform scale">
+            <button type="button" class="wave-scale-btn active" data-wave-scale="sqrt" id="waveScaleSqrt">平滑波幅 √N</button>
+            <button type="button" class="wave-scale-btn" data-wave-scale="linear" id="waveScaleLin">线性比例 1:1</button>
+          </div>
+
+          <div class="wave-stats" id="waveStats"></div>
+          <div class="wave-focus-card" id="waveFocusCard"></div>
+
+          <div style="margin-top:18px">
+            <button type="button" class="btn-cream-outline" data-open-palette>⌘K 检索任意月份与仓库 →</button>
           </div>
         </div>
-        <div class="team-list" id="timelineList" data-reveal></div>
+
+        <div class="wave-board" id="waveBoard" data-reveal>
+          <div class="wave-axis-col" id="waveAxisCol"></div>
+          <div class="wave-rows" id="timelineList"></div>
+        </div>
       </div>
     </div>
   </section>

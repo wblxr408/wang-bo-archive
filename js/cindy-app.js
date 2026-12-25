@@ -4,7 +4,7 @@
  * + 5 research tracks (59 total) with full ZH/EN bilingual switching, chamfered Dossier modal,
  * local lazy Mermaid architecture renderer, ⌘K command palette, and hero click-to-glitch swap.
  */
-import { ARCHIVE_STATS, DOMAINS, ENTRIES, LANG_COLORS, PROFILE, TIMELINE, WRITING } from '../data/archive-data.js';
+import { ARCHIVE_STATS, DOMAINS, ENTRIES, LANG_COLORS, PROFILE, TIMELINE_WAVES, WRITING } from '../data/archive-data.js';
 import { BAGU_TRACKS, INTERVIEW_NOTES, PLAYGROUND_PORTAL, TEARDOWN_NOTES, TEARDOWN_TRACKS } from '../data/notes-data.js';
 import { initCindyMotion, initHarnessDeckHop } from './cindy-fx.js';
 
@@ -62,9 +62,9 @@ const I18N = {
     s05Lead: '比起零散的功能堆砌，这些科研主线追问系统背后的结构与一致性机制：知识图谱如何驱动发现，隐藏规则依赖如何在执行时被持续守护。',
     mfKicker: 'ENGINEERING MANIFESTO // FIRST PRINCIPLES',
     mfTitle: '从现象追到机制，从模型落到可复现工程。',
-    s06Name: 'EVOLUTION 2025–2026',
-    s06Title: '四个阶段，见证<span class="red">系统边界的持续外扩</span>。',
-    s06Lead: '从东南大学 CS 基础与鸿蒙/Java 工程，到智能家居 RAG 与全栈产品，再到昇腾 CANN 算子、自治研究平台、AgentMonitor EDR 与 Skill-Lab V11 治理体系。',
+    s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
+    s06Title: '16 个月真实建仓节律，<span class="red">波峰与波谷</span>一目了然。',
+    s06Lead: '严格按 GitHub API 真实 created_at 建仓日期与外部仓首次提交时间逐月校准（共 56 仓），用竖立连续波形如实呈现 6 个高产波峰与 4 个蓄力波谷——点击任意波峰节点或仓库徽章即可深入检视。',
     s07Name: 'FIELD NOTES & WRITING',
     s07Title: '工程手记与<span class="red">机制复盘</span>。',
     s07Lead: '把真实踩坑、架构取舍与硬件算子调优沉淀为可验证的文字记录，点击任意手记卡片可直接检视对应源码工程。',
@@ -117,9 +117,9 @@ const I18N = {
     s05Lead: 'Beyond standalone apps, these research lines investigate foundational structure: how knowledge graphs guide discovery, and how hidden rule dependencies stay consistent at runtime.',
     mfKicker: 'ENGINEERING MANIFESTO // FIRST PRINCIPLES',
     mfTitle: 'Phenomenon to mechanism. Model to reproducible engineering.',
-    s06Name: 'EVOLUTION 2025–2026',
-    s06Title: 'Four chapters of <span class="red">expanding system boundaries</span>.',
-    s06Lead: 'From SEU CS fundamentals and HarmonyOS/Java to Smart Home RAG, Huawei Ascend CANN operators, autonomous research platforms, AgentMonitor EDR & Skill-Lab V11.',
+    s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
+    s06Title: '16-month creation rhythm: <span class="red">real peaks &amp; troughs</span>.',
+    s06Lead: 'Audited strictly by GitHub API created_at & external first-commit dates across all 56 repos — rendered as a vertical monotone waveform revealing 6 real sprint peaks and 4 quiet consolidation troughs.',
     s07Name: 'FIELD NOTES & WRITING',
     s07Title: 'Engineering notes & <span class="red">post-mortems</span>.',
     s07Lead: 'Distilling architecture trade-offs, context engineering lessons, and hardware kernel optimization into verifiable technical essays.',
@@ -147,6 +147,8 @@ class CindyWangBoArchive {
     this.lang = localStorage.getItem('wb_cindy_lang') || 'zh';
     this.charaAlt = false;
     this.activePillar = null;
+    this.waveScale = 'sqrt';
+    this.activeWaveMonth = '2026.11';
     this.baguTrack = 'all';
     this.teardownTrack = 'all';
     this.filter = { q: '', domain: 'all', vis: 'all', sort: 'updated' };
@@ -893,20 +895,178 @@ class CindyWangBoArchive {
 
   renderTimeline() {
     const lang = this.lang;
-    document.getElementById('timelineList').innerHTML = TIMELINE.map((t) => `
-      <div class="tl-item">
-        <div class="tl-period">${esc(t.period)}</div>
-        <h3>${esc(t.phase[lang])}</h3>
-        <p>${esc(t.desc[lang])}</p>
-        <div class="tl-tags">
-          ${t.repos.map((rid) => {
-            const r = ENTRIES.find((x) => x.id === rid);
-            if (!r) return '';
-            return `<button type="button" data-open-entry="${esc(r.id)}">${r.visibility === 'private' ? '🔒 ' : ''}${esc(r.name)}</button>`;
-          }).join('')}
+    const sqrtBtn = document.getElementById('waveScaleSqrt');
+    const linBtn = document.getElementById('waveScaleLin');
+    if (sqrtBtn) {
+      sqrtBtn.textContent = lang === 'zh' ? '平滑波幅 √N' : 'Balanced √N';
+      sqrtBtn.classList.toggle('active', this.waveScale === 'sqrt');
+    }
+    if (linBtn) {
+      linBtn.textContent = lang === 'zh' ? '线性比例 1:1' : 'Linear 1:1';
+      linBtn.classList.toggle('active', this.waveScale === 'linear');
+    }
+
+    const statsEl = document.getElementById('waveStats');
+    if (statsEl) {
+      const peaks = TIMELINE_WAVES.filter((w) => w.kind === 'peak' || w.kind === 'super').length;
+      const troughs = TIMELINE_WAVES.filter((w) => w.kind === 'trough').length;
+      const total = TIMELINE_WAVES.reduce((s, w) => s + w.count, 0);
+      statsEl.innerHTML = lang === 'zh' ? `
+        <div class="ws-box"><span>SUPER PEAK</span><strong>2026.11 · 20 仓</strong></div>
+        <div class="ws-box"><span>PEAKS / TROUGHS</span><strong>${peaks} 波峰 · ${troughs} 波谷</strong></div>
+        <div class="ws-box"><span>TIME SPAN</span><strong>16 个连续自然月</strong></div>
+        <div class="ws-box"><span>VERIFIED SUM</span><strong>${total} 仓建仓核验</strong></div>
+      ` : `
+        <div class="ws-box"><span>SUPER PEAK</span><strong>2026.11 · 20 Repos</strong></div>
+        <div class="ws-box"><span>PEAKS / TROUGHS</span><strong>${peaks} Peaks · ${troughs} Troughs</strong></div>
+        <div class="ws-box"><span>TIME SPAN</span><strong>16 Calendar Months</strong></div>
+        <div class="ws-box"><span>VERIFIED SUM</span><strong>${total} Verified Repos</strong></div>
+      `;
+    }
+
+    const listEl = document.getElementById('timelineList');
+    if (!listEl) return;
+    listEl.innerHTML = TIMELINE_WAVES.map((w) => `
+      <div class="wave-row ${w.kind} ${this.activeWaveMonth === w.month ? 'active' : ''}" data-wave-month="${esc(w.month)}">
+        <div class="wr-top">
+          <div class="wr-left">
+            <span class="wr-month">${esc(w.month)}</span>
+            <span class="wr-badge ${w.kind}">${esc(w.tag[lang])}</span>
+          </div>
+          <span class="wr-num">${w.count > 0 ? `+${w.count} ${lang === 'zh' ? '仓' : 'REPOS'}` : (lang === 'zh' ? '0 新仓 · 沉淀' : '0 · TROUGH')}</span>
         </div>
+        <div class="wr-title">${esc(w.title[lang])}</div>
+        ${w.repos.length ? `
+          <div class="tl-tags">
+            ${w.repos.map((item) => {
+              const r = ENTRIES.find((x) => x.id === item.id);
+              if (!r) return '';
+              return `<button type="button" data-open-entry="${esc(r.id)}">${r.visibility === 'private' ? '🔒 ' : ''}${esc(r.name)} <em>${esc(item.date)}</em></button>`;
+            }).join('')}
+            ${w.extraCount ? `<button type="button" class="tl-more" data-filter-agnes>${esc(w.extraLabel[lang])} ↗</button>` : ''}
+          </div>
+        ` : ''}
       </div>
     `).join('');
+
+    this.renderWaveFocusCard();
+    requestAnimationFrame(() => this.drawVerticalWaveSvg());
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => this.drawVerticalWaveSvg());
+    }
+    if (!this._waveRO && window.ResizeObserver && listEl) {
+      this._waveRO = new ResizeObserver(() => this.drawVerticalWaveSvg());
+      this._waveRO.observe(listEl);
+    }
+  }
+
+  renderWaveFocusCard() {
+    const lang = this.lang;
+    const card = document.getElementById('waveFocusCard');
+    if (!card) return;
+    const w = TIMELINE_WAVES.find((x) => x.month === this.activeWaveMonth) || TIMELINE_WAVES[TIMELINE_WAVES.length - 2];
+    card.innerHTML = `
+      <div class="wfc-head">
+        <span>${esc(w.month)} // ${esc(w.tag[lang])}</span>
+        <span>${w.count} ${lang === 'zh' ? '仓' : 'REPOS'}</span>
+      </div>
+      <h4>${esc(w.title[lang])}</h4>
+      <p>${esc(w.desc[lang])}</p>
+    `;
+  }
+
+  drawVerticalWaveSvg() {
+    const axisCol = document.getElementById('waveAxisCol');
+    const listEl = document.getElementById('timelineList');
+    if (!axisCol || !listEl) return;
+    const rows = [...listEl.querySelectorAll('.wave-row')];
+    if (!rows.length) return;
+
+    const totalH = Math.max(400, listEl.offsetHeight);
+    const colW = Math.max(90, axisCol.clientWidth || 186);
+    const baseX = 16;
+    const maxAmp = Math.max(40, colW - 56);
+    const maxCount = Math.max(...TIMELINE_WAVES.map((w) => w.count), 1);
+
+    // Map each row's exact vertical midpoint to (x, y)
+    const pts = rows.map((row, idx) => {
+      const w = TIMELINE_WAVES[idx];
+      const y = row.offsetTop + row.offsetHeight * 0.5;
+      const ratio = this.waveScale === 'linear'
+        ? (w.count / maxCount)
+        : (Math.sqrt(w.count) / Math.sqrt(maxCount));
+      const x = baseX + ratio * maxAmp;
+      return { x, y, w };
+    });
+
+    // Fritsch-Carlson Monotone Cubic Hermite Spline along Y (zero negative overshoot at 0-repo troughs!)
+    const n = pts.length;
+    const d = [];
+    for (let i = 0; i < n - 1; i++) {
+      const dy = Math.max(1, pts[i + 1].y - pts[i].y);
+      d.push((pts[i + 1].x - pts[i].x) / dy);
+    }
+    const m = new Array(n).fill(0);
+    m[0] = d[0] || 0;
+    m[n - 1] = d[n - 2] || 0;
+    for (let i = 1; i < n - 1; i++) {
+      if (d[i - 1] * d[i] <= 0) m[i] = 0;
+      else m[i] = (d[i - 1] + d[i]) * 0.5;
+    }
+    for (let i = 0; i < n - 1; i++) {
+      if (Math.abs(d[i]) < 1e-6) {
+        m[i] = 0;
+        m[i + 1] = 0;
+      } else {
+        const a = m[i] / d[i];
+        const b = m[i + 1] / d[i];
+        const s = Math.hypot(a, b);
+        if (s > 3) {
+          const t = 3 / s;
+          m[i] = t * a * d[i];
+          m[i + 1] = t * b * d[i];
+        }
+      }
+    }
+
+    let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < n - 1; i++) {
+      const dy = pts[i + 1].y - pts[i].y;
+      const cp1y = pts[i].y + dy / 3;
+      const cp1x = Math.max(baseX, pts[i].x + (m[i] * dy) / 3);
+      const cp2y = pts[i + 1].y - dy / 3;
+      const cp2x = Math.max(baseX, pts[i + 1].x - (m[i + 1] * dy) / 3);
+      lineD += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${pts[i + 1].x.toFixed(1)} ${pts[i + 1].y.toFixed(1)}`;
+    }
+    const areaD = `M ${baseX} ${pts[0].y.toFixed(1)} L ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)} ${lineD.slice(lineD.indexOf('C'))} L ${baseX} ${pts[n - 1].y.toFixed(1)} Z`;
+
+    const gridXs = [0.25, 0.5, 0.75, 1].map((f) => (baseX + f * maxAmp).toFixed(1));
+    axisCol.innerHTML = `
+      <svg class="wave-svg" viewBox="0 0 ${colW} ${totalH}" width="${colW}" height="${totalH}" aria-label="Vertical repository creation waveform">
+        <defs>
+          <linearGradient id="waveFillGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="rgba(244,61,63,0.10)"/>
+            <stop offset="55%" stop-color="rgba(244,61,63,0.28)"/>
+            <stop offset="100%" stop-color="rgba(244,61,63,0.52)"/>
+          </linearGradient>
+        </defs>
+        ${gridXs.map((gx) => `<line class="wave-gridline" x1="${gx}" y1="6" x2="${gx}" y2="${totalH - 6}"/>`).join('')}
+        <line class="wave-baseline" x1="${baseX}" y1="6" x2="${baseX}" y2="${totalH - 6}"/>
+        <path class="wave-area" d="${areaD}"/>
+        <path class="wave-line" d="${lineD}"/>
+        ${pts.map(({ x, y, w }) => {
+          const isPeak = w.kind === 'peak' || w.kind === 'super';
+          const isActive = w.month === this.activeWaveMonth;
+          const r = w.kind === 'super' ? 6.5 : isPeak ? 5.2 : w.kind === 'trough' ? 3.6 : 4.2;
+          return `
+            <line class="wave-leader" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${colW}" y2="${y.toFixed(1)}"/>
+            ${(isPeak || isActive) ? `<circle class="wave-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + 4.5).toFixed(1)}"/>` : ''}
+            <circle class="wave-dot ${w.kind}" data-wave-month="${esc(w.month)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>
+            <text class="wave-count-lbl ${w.kind}" x="${Math.min(colW - 22, x + 9).toFixed(1)}" y="${(y + 3.5).toFixed(1)}">${w.count > 0 ? `+${w.count}` : '0'}</text>
+          `;
+        }).join('')}
+      </svg>
+    `;
   }
 
   renderWritingCards() {
@@ -1211,6 +1371,32 @@ class CindyWangBoArchive {
       this.renderRepoFilters();
       this.renderRepoRows();
     });
+
+    // Vertical Waveform Timeline scale toggle, month focus & Agnes jump
+    document.addEventListener('click', (e) => {
+      const scaleBtn = e.target.closest('[data-wave-scale]');
+      if (scaleBtn) {
+        this.waveScale = scaleBtn.dataset.waveScale;
+        this.renderTimeline();
+        return;
+      }
+      if (e.target.closest('[data-filter-agnes]')) {
+        this.filter.domain = 'agnes';
+        this.filter.vis = 'all';
+        this.renderRepoFilters();
+        this.renderRepoRows();
+        document.getElementById('repos')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const waveHit = e.target.closest('[data-wave-month]');
+      if (waveHit && !e.target.closest('[data-open-entry]')) {
+        this.activeWaveMonth = waveHit.dataset.waveMonth;
+        document.querySelectorAll('.wave-row').forEach((r) => r.classList.toggle('active', r.dataset.waveMonth === this.activeWaveMonth));
+        this.renderWaveFocusCard();
+        this.drawVerticalWaveSvg();
+      }
+    });
+    window.addEventListener('resize', () => this.drawVerticalWaveSvg(), { passive: true });
 
     // Global open dossier modal, note readers, hub track filters & palette triggers
     document.addEventListener('click', (e) => {

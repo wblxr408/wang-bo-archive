@@ -2087,7 +2087,7 @@ img { display: block; max-width: 100%; }
 .sec-band {
   position: relative;
   padding: 124px 0 112px;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .section-ink {
@@ -2972,42 +2972,250 @@ img { display: block; max-width: 100%; }
 .mf-item p { font-size: 13px; color: var(--muted-ink); line-height: 1.6; }
 
 /* ==========================================================================
-   06. TIMELINE EVOLUTION (CREAM) & 07. WRITING MONOGRAPHS (INK)
+   06. VERTICAL WAVEFORM TIMELINE (PEAKS & TROUGHS ACROSS 16 REAL MONTHS)
    ========================================================================== */
 .team-intro {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 48px;
+  grid-template-columns: 0.68fr 1.32fr;
+  gap: 44px;
   align-items: start;
 }
-.team-list { display: flex; flex-direction: column; gap: 20px; }
-.tl-item {
-  padding-left: 22px;
-  border-left: 2px solid var(--red);
-  position: relative;
+.wave-sidebar {
+  position: sticky;
+  top: 102px;
 }
-.tl-item::before {
-  content: '◆';
-  position: absolute;
-  left: -7px;
-  top: 0;
-  color: var(--red);
-  font-size: 12px;
-  background: var(--cream);
-}
-.tl-period { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--red-deep); }
-.tl-item h3 { font-size: 18px; font-weight: 800; margin: 3px 0 6px; }
-.tl-item p { font-size: 14px; color: var(--muted-cream); margin-bottom: 10px; }
-.tl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tl-tags button {
-  border: 1px solid var(--line-cream);
+.wave-scale-switch {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 4px;
   background: var(--paper);
-  padding: 4px 9px;
+  border: 1px solid var(--line-cream);
+}
+.wave-scale-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted-cream);
+  padding: 6px 11px;
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.wave-scale-btn.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+.wave-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+.ws-box {
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line-cream);
+  border-left: 3px solid var(--red);
+}
+.ws-box span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted-cream);
+  letter-spacing: 0.1em;
+}
+.ws-box strong {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--fg-cream);
+}
+.wave-focus-card {
+  margin-top: 16px;
+  padding: 18px 18px;
+  background: var(--ink);
+  color: var(--cream);
+  border: 1.5px solid var(--red);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.wfc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--red);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.wave-focus-card h4 { font-size: 16px; font-weight: 800; line-height: 1.35; margin-bottom: 6px; }
+.wave-focus-card p { font-size: 12.8px; color: var(--lead-ink); line-height: 1.62; }
+
+.wave-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 186px minmax(0, 1fr);
+  gap: 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line-cream);
+  border-top: 3px solid var(--ink);
+  padding: 16px 20px 18px 12px;
+  box-shadow: 0 20px 48px rgba(15, 14, 21, 0.08);
+}
+.wave-axis-col {
+  position: relative;
+}
+.wave-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wave-gridline {
+  stroke: rgba(20, 19, 27, 0.11);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.wave-baseline {
+  stroke: rgba(20, 19, 27, 0.35);
+  stroke-width: 1.5;
+}
+.wave-area {
+  fill: url(#waveFillGrad);
+}
+.wave-line {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wave-leader {
+  stroke: rgba(244, 61, 63, 0.32);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.wave-dot {
+  cursor: pointer;
+  transition: r 0.18s;
+}
+.wave-dot.peak { fill: var(--red); stroke: var(--paper); stroke-width: 2.2; }
+.wave-dot.super { fill: var(--red-bright); stroke: var(--ink); stroke-width: 2.4; }
+.wave-dot.high { fill: var(--ink); stroke: var(--red); stroke-width: 2; }
+.wave-dot.normal { fill: var(--ink); stroke: var(--paper); stroke-width: 1.6; }
+.wave-dot.trough { fill: var(--paper); stroke: rgba(20, 19, 27, 0.42); stroke-width: 1.8; }
+.wave-pulse {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5;
+  opacity: 0.48;
+}
+.wave-count-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+.wave-count-lbl.peak,
+.wave-count-lbl.super { fill: var(--red-deep); }
+.wave-count-lbl.trough { fill: rgba(20, 19, 27, 0.42); font-weight: 600; }
+
+.wave-rows {
+  display: flex;
+  flex-direction: column;
+}
+.wave-row {
+  padding: 10px 12px;
+  border-bottom: 1px dashed rgba(20, 19, 27, 0.12);
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s;
+}
+.wave-row:last-child { border-bottom: 0; }
+.wave-row:hover,
+.wave-row.active {
+  background: rgba(244, 61, 63, 0.06);
+}
+.wave-row.trough {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  opacity: 0.72;
+}
+.wr-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.wr-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wr-month {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.wr-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  letter-spacing: 0.06em;
+}
+.wr-badge.peak,
+.wr-badge.super { background: var(--red); color: var(--cream); }
+.wr-badge.high { background: var(--ink); color: var(--cream); }
+.wr-badge.normal { background: rgba(20, 19, 27, 0.1); color: var(--fg-cream); }
+.wr-badge.trough { border: 1px dashed rgba(20, 19, 27, 0.32); color: var(--muted-cream); }
+.wr-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red-deep);
+}
+.wave-row.trough .wr-num { color: var(--muted-cream); }
+.wr-title {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: var(--fg-cream);
+  line-height: 1.35;
+}
+.wave-row.trough .wr-title {
+  font-size: 12.2px;
+  font-weight: 600;
+  color: var(--muted-cream);
+}
+.tl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tl-tags button {
+  border: 1px solid var(--line-cream);
+  background: var(--cream);
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--fg-cream);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tl-tags button em {
+  font-style: normal;
+  font-size: 9.5px;
+  color: var(--red-deep);
+  font-weight: 700;
 }
 .tl-tags button:hover { background: var(--red); border-color: var(--red); color: var(--cream); }
+.tl-tags button:hover em { color: var(--cream); }
+.tl-tags button.tl-more {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
 
 /* 07. 4-Column Cards (cindy.app #pricing sheen aesthetic) */
 .pricing-explainer {
@@ -3302,7 +3510,7 @@ dialog.cindy-modal::backdrop {
   .hub-portals, .pg-feature-card, .notes-split-grid { grid-template-columns: 1fr; }
   .scene-pill { right: 16px; bottom: 16px; }
   .experience-heading, .harness-grid, .ready-intro, .ecosystem-layout, .trust-layout, .team-intro, .faq-layout { grid-template-columns: 1fr; }
-  .trust-sticky, .faq-sticky { position: static; }
+  .trust-sticky, .faq-sticky, .wave-sidebar { position: static; }
   .pricing-grid, .mf-grid { grid-template-columns: repeat(2, 1fr); }
   .tool-groups .tg-card { grid-column: span 12 !important; margin: 0 !important; }
   .orca-stages { grid-template-columns: 1fr; }
@@ -3330,6 +3538,8 @@ dialog.cindy-modal::backdrop {
   .rw-table-head, .rw-row { grid-template-columns: minmax(0, 1fr) 74px; }
   .rw-table-head span:nth-child(2), .rw-table-head span:nth-child(3), .rw-table-head span:nth-child(5),
   .rw-row > :nth-child(2), .rw-row > :nth-child(3), .rw-row > :nth-child(5) { display: none; }
+  .wave-board { grid-template-columns: 92px minmax(0, 1fr); gap: 8px; padding: 12px 10px 12px 6px; }
+  .wave-stats { grid-template-columns: 1fr; }
   .trust-row { grid-template-columns: 60px 1fr; }
   .tr-arrow { display: none; }
 }

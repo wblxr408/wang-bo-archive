@@ -2456,44 +2456,260 @@ export const ENTRIES = [
   }
 ];
 
-export const TIMELINE = [
+/**
+ * 16-Month Chronological Creation Waves (2025.09 -> 2026.12)
+ * Strictly grounded in verified GitHub API `created_at` (40 owned public repos),
+ * verified first-commit dates (7 external repos), and milestone months (9 redacted private repos).
+ * Sum = 56 repos (explicitly preserving quiet trough months with 0 new repos).
+ */
+export const TIMELINE_WAVES = [
   {
-    period: '2025.09 – 2026.03',
-    phase: { zh: 'PHASE 01 · CS 根基与移动/后端全栈起步', en: 'PHASE 01 · CS Foundations & Full-Stack Launch' },
+    month: '2025.09',
+    count: 4,
+    kind: 'peak',
+    tag: { zh: '▲ 波峰 · SEU CS 建档起步', en: '▲ PEAK · SEU CS Foundations' },
+    title: { zh: '9 月集中建仓：Qt 工程、C++ 与 CS/AI 笔记体系', en: 'Sept Kickoff: Qt C++, Core CS & AI Math Notes' },
     desc: {
-      zh: '夯实 C++、Qt、AI 数学笔记与软件工程实践，完成鸿蒙/Java 双代记账应用 HarmonyExpense 与早期论文研究积累。',
-      en: 'Established C++, Qt, AI math archives and delivered the two-generation HarmonyOS/Java HarmonyExpense system alongside early research tracks.'
+      zh: '2025-09-25 单日集中建立 4 个基础仓：Qt 满分大作业、东南大学 CS 论文资料库、C++ 工程与 AI 数学笔记，奠定后续全部系统的底层功底。',
+      en: 'Established 4 foundational repos on Sep 25, 2025: Qt C++ app, SEU CS archives, C++ lab & AI math notes.'
     },
-    repos: ['studio-cpp-seu', 'notes-and-papers-seu', 'studio-ai-notes', 'harmony-expense', 'multi-conf-essay']
+    repos: [
+      { id: 'qt-seu', date: '09-25' },
+      { id: 'studio-cpp-seu', date: '09-25' },
+      { id: 'notes-and-papers-seu', date: '09-25' },
+      { id: 'studio-ai-notes', date: '09-25' }
+    ]
   },
   {
-    period: '2026.04 – 2026.07',
-    phase: { zh: 'PHASE 02 · 智能家居 RAG、全栈产品与自主研究萌芽', en: 'PHASE 02 · Smart Home RAG, Full-Stack Products & Research Agents' },
+    month: '2025.10',
+    count: 1,
+    kind: 'normal',
+    tag: { zh: '↘ 移动全栈深耕', en: '↘ HarmonyOS + Java Sprint' },
+    title: { zh: 'HarmonyExpense 鸿蒙/Java 双代记账应用立项', en: 'HarmonyExpense Dual-Gen App Launch' },
     desc: {
-      zh: '集中交付 HausRAGen、HomeMind、EchoStar（12★）、EmotionHub、SubmitFlow（5★），并在外部协作仓 github-research-agent 落地多 Agent 调研底座。',
-      en: 'Shipped HausRAGen, HomeMind, EchoStar (12★), EmotionHub, SubmitFlow (5★) and co-architected the multi-agent github-research-agent.'
+      zh: '2025-10-20 建立 SEU-SE-HarmonyExpense-App-（9★），深耕 ArkTS 鸿蒙端与 Java 后端完整工程闭环。',
+      en: 'Launched SEU-SE-HarmonyExpense-App- (9★) spanning ArkTS HarmonyOS and Java backend.'
     },
-    repos: ['hausragen', 'seu-sa-wb', 'seu-design-competition', 'emotionhub', 'github-research-agent', 'seu-sa-02', 'echostar', 'submitflow']
+    repos: [{ id: 'harmony-expense', date: '10-20' }]
   },
   {
-    period: '2026.08 – 2026.10',
-    phase: { zh: 'PHASE 03 · 昇腾 CANN 算子、ROS2 无人机与知识基础设施', en: 'PHASE 03 · Huawei Ascend CANN, ROS2 UAV & Knowledge Platforms' },
+    month: '2025.11',
+    count: 0,
+    kind: 'trough',
+    tag: { zh: '▽ 波谷 · 沉淀与持续迭代', en: '▽ TROUGH · Consolidation' },
+    title: { zh: '无新建公开仓 · 聚焦课程工程与鸿蒙项目打磨', en: 'Quiet Consolidation · Deepening Active Coursework' },
     desc: {
-      zh: '深入底层系统与边缘计算：向华为昇腾 hicann 三个官方仓提交 950PR Csyr2 等算子，构建 NEXUS 无人机定位、optiz-qwen、LLM Career Map、ATR 工具运行时与 WaterGuard 水力多 Agent 平台。',
-      en: 'Expanded into low-level systems and edge AI: merged Ascend 950PR Csyr2 kernels into Huawei hicann repos, built NEXUS ROS2 UAV, optiz-qwen, LLM Career Map, ATR runtime & WaterGuard.'
+      zh: '零新仓波谷期：专注推进已有工程迭代与软件工程核心课程积累。',
+      en: 'Zero new repos created — focused on refining ongoing coursework and existing projects.'
     },
-    repos: ['srtp-topology', 'qt-seu', 'hicann-cann-outreach', 'nexus', 'optiz-qwen', 'hicann-ops-blas', 'llm-career-map', 'atr', '4c-2027-solar-terms', 'hicann-cann-ops-competitions', 'waterguard']
+    repos: []
   },
   {
-    period: '2026.11 – 2026.12',
-    phase: { zh: 'PHASE 04 · Agnes 19 仓生态、AWR 虚拟化、AgentMonitor EDR 与 Skill-Lab V11', en: 'PHASE 04 · Agnes 19-Repo Ecosystem, AWR, AgentMonitor EDR & Skill-Lab V11' },
+    month: '2025.12',
+    count: 0,
+    kind: 'trough',
+    tag: { zh: '▽ 波谷 · 期末考核与蓄力', en: '▽ TROUGH · Finals & Reading' },
+    title: { zh: '期末季与论文文献前期积累', en: 'Semester Exams & Literature Preparation' },
     desc: {
-      zh: '爆发式构建完整 Agent 工程与治理体系：ADRS 推进至 219+ commits、向 AgnesAI-Labs 官方市场合并 18 个 PR 并开源 18 款插件、推出 ContextRail / Context Bridge / Skill Bookshelf（166 技能），并同步交付私有 Rust+WinFsp+IFC 工作区引擎 AWR、系统级行为监控 AgentMonitor、Skill-Lab V11（L0–L5 准入门禁）、ICT 挑战赛优化与 Godot 2.5D 游戏《灯影守望》。',
-      en: 'Built an end-to-end agent engineering & governance stack: ADRS, 18 PRs + 18 Agnes plugins, ContextRail, Context Bridge, Skill Bookshelf (166 skills), plus private Rust+WinFsp+IFC AWR, AgentMonitor EDR, Skill-Lab V11 (L0–L5 gate), ICT Challenge HPC & Godot 2.5D game Vigil by Lanternlight.'
+      zh: '零新仓波谷期：完成学期考核，同时阅读智能家居自动化与知识图谱方向早期文献。',
+      en: 'Zero new repos — completed finals while surveying smart-home automation & KG literature.'
     },
-    repos: ['adrs', 'agh-plugin-market', 'agh-desktop-pet', 'agh-mountain-gate', 'adopt-your-virtul-pet', 'icmr-experiments', 'vigil-by-lanternlight', 'ascend-com', 'homemind', 'skill-bookshelf', 'context-rail', 'context-bridge', 'agent-workspace-runtime', 'agent-monitor', 'skill-lab', 'wang-bo-archive']
+    repos: []
+  },
+  {
+    month: '2026.01',
+    count: 1,
+    kind: 'normal',
+    tag: { zh: '↗ 寒假全栈复苏', en: '↗ Winter Full-Stack Restart' },
+    title: { zh: 'EmotionHub 情绪地图全栈应用建仓', en: 'EmotionHub Spatial Full-Stack Launch' },
+    desc: {
+      zh: '2026-01-24 创建 EmotionHub（5★），落地地图交互、情感可视化与前后端全栈实践。',
+      en: 'Created EmotionHub (5★) on Jan 24, 2026 for interactive spatial emotion mapping.'
+    },
+    repos: [{ id: 'emotionhub', date: '01-24' }]
+  },
+  {
+    month: '2026.02',
+    count: 0,
+    kind: 'trough',
+    tag: { zh: '▽ 波谷 · 休整与春季构思', en: '▽ TROUGH · Ideation Pause' },
+    title: { zh: '春节休整与春季多项目架构构思', en: 'Break & Spring Architecture Planning' },
+    desc: {
+      zh: '零新仓波谷期：为 3–5 月连续交付的地图社区、软件体系结构与 RAG 引擎做技术预研。',
+      en: 'Quiet planning trough ahead of the March–May full-stack & RAG delivery wave.'
+    },
+    repos: []
+  },
+  {
+    month: '2026.03',
+    count: 4,
+    kind: 'peak',
+    tag: { zh: '▲ 波峰 · 春季产品与 RAG 爆发', en: '▲ PEAK · Full-Stack & RAG Surge' },
+    title: { zh: 'EchoStar（12★）、HausRAGen 与软件体系结构集中建仓', en: 'EchoStar (12★), HausRAGen & Software Arch Wave' },
+    desc: {
+      zh: '单月新建 4 仓：SEU_SA_WB（03-07）、高星空间音频地图社区 EchoStar（03-11，12★）、双服务语义 RAG 引擎 HausRAGen（03-29）及五会议科研综合归档。',
+      en: '4 repos launched: SEU_SA_WB, EchoStar (12★), HausRAGen dual-service TAP RAG & multi-conference research synthesis.'
+    },
+    repos: [
+      { id: 'seu-sa-wb', date: '03-07' },
+      { id: 'echostar', date: '03-11' },
+      { id: 'hausragen', date: '03-29' },
+      { id: 'multi-conf-essay', date: '私有' }
+    ]
+  },
+  {
+    month: '2026.04',
+    count: 3,
+    kind: 'high',
+    tag: { zh: '● 高位延续 · 智能家居 Agent', en: '● HIGH · Smart Home Agent OS' },
+    title: { zh: 'HomeMind 端侧智能家居 OS 与设计竞赛协作', en: 'HomeMind Edge OS & SEU Competition' },
+    desc: {
+      zh: '新建 HomeMind（04-12，BSR→LSR→LLM + Home Assistant 物理回执）、外部协作 SEU-design_competition（04-14）与 SEU_SA_02（04-19）。',
+      en: 'Launched HomeMind (Apr 12), contributed to SEU-design_competition (Apr 14) & SEU_SA_02 (Apr 19).'
+    },
+    repos: [
+      { id: 'homemind', date: '04-12' },
+      { id: 'seu-design-competition', date: '04-14' },
+      { id: 'seu-sa-02', date: '04-19' }
+    ]
+  },
+  {
+    month: '2026.05',
+    count: 3,
+    kind: 'high',
+    tag: { zh: '● 高位延续 · ADRS 旗舰启航', en: '● HIGH · ADRS Flagship Launch' },
+    title: { zh: 'SubmitFlow（5★）与 ADRS 自主深度研究引擎诞生', en: 'SubmitFlow (5★) & ADRS LangGraph DAG Born' },
+    desc: {
+      zh: '关键转折月：05-04 建仓 SubmitFlow（5★），05-13 同日启动旗舰仓 Agentic-Deep-Research-System（持续演化至 219 commits）及外部协作仓 github-research-agent。',
+      en: 'Pivotal month: created SubmitFlow (May 4), flagship ADRS (May 13, 219c) & co-built github-research-agent.'
+    },
+    repos: [
+      { id: 'submitflow', date: '05-04' },
+      { id: 'adrs', date: '05-13' },
+      { id: 'github-research-agent', date: '05-13' }
+    ]
+  },
+  {
+    month: '2026.06',
+    count: 2,
+    kind: 'normal',
+    tag: { zh: '↘ 端侧 VLM 与个人档案建仓', en: '↘ Edge VLM & Portfolio Origin' },
+    title: { zh: 'optiz-qwen 端侧大模型与 wang-bo-archive 建仓', en: 'optiz-qwen Edge VLM & Wang Bo Archive' },
+    desc: {
+      zh: '06-17 建立 Qwen3.5-2B 端侧部署评测框架 optiz-qwen，06-21 正式建立本个人作品集仓库 wang-bo-archive。',
+      en: 'Created optiz-qwen edge VLM harness (Jun 17) and initialized wang-bo-archive (Jun 21).'
+    },
+    repos: [
+      { id: 'optiz-qwen', date: '06-17' },
+      { id: 'wang-bo-archive', date: '06-21' }
+    ]
+  },
+  {
+    month: '2026.07',
+    count: 0,
+    kind: 'trough',
+    tag: { zh: '▽ 波谷 · ADRS 深挖与备赛蓄力', en: '▽ TROUGH · Deep Iteration' },
+    title: { zh: '无新建公开仓 · 集中打磨 ADRS 与暑期底层备赛', en: 'Deep Iteration on ADRS & Competition Prep' },
+    desc: {
+      zh: '零新仓波谷期：将精力收束到 ADRS 崩溃恢复状态机、MCP 策略网关重构及暑期无人机/昇腾算子预研。',
+      en: 'Zero new repos — focused on ADRS crash-safe state machine hardening and systems prep.'
+    },
+    repos: []
+  },
+  {
+    month: '2026.08',
+    count: 2,
+    kind: 'normal',
+    tag: { zh: '↗ 机器人与物理拓扑启动', en: '↗ ROS2 UAV & Topology Research' },
+    title: { zh: 'NEXUS 厘米级无人机定位与 SRTP 拓扑恢复启动', en: 'NEXUS ROS2 UAV & SRTP Topology' },
+    desc: {
+      zh: '08-18 建立 NEXUS（30 commits，FanciSwarm UWB + 视觉 + ROS2），同步推进团队 SRTP 物理网络拓扑恢复科研仓。',
+      en: 'Created NEXUS ROS2 UAV localization (Aug 18, 30c) alongside SRTP topology recovery research.'
+    },
+    repos: [
+      { id: 'nexus', date: '08-18' },
+      { id: 'srtp-topology', date: '私有' }
+    ]
+  },
+  {
+    month: '2026.09',
+    count: 4,
+    kind: 'peak',
+    tag: { zh: '▲ 波峰 · 昇腾 CANN 与上下文工程', en: '▲ PEAK · Ascend CANN & Context Infra' },
+    title: { zh: '切入华为昇腾官方算子仓，同步开创 ContextRail 与技能书橱', en: 'Huawei Ascend CANN, ContextRail & Skill Bookshelf' },
+    desc: {
+      zh: '09-04 与 09-10 连续向华为昇腾 hicann/cann-outreach 与 cann-ops-competitions 提交 Ascend C 算子与设计规范；月末连建 ContextRail（09-23）与 skill-bookshelf（09-27）。',
+      en: 'Contributed Ascend C operators to Huawei hicann repos (Sep 4/10), then launched ContextRail (Sep 23) & skill-bookshelf (Sep 27).'
+    },
+    repos: [
+      { id: 'hicann-cann-outreach', date: '09-04' },
+      { id: 'hicann-cann-ops-competitions', date: '09-10' },
+      { id: 'context-rail', date: '09-23' },
+      { id: 'skill-bookshelf', date: '09-27' }
+    ]
+  },
+  {
+    month: '2026.10',
+    count: 6,
+    kind: 'peak',
+    tag: { zh: '▲▲ 高波峰 · 算子、知识地图与 Agent 基建', en: '▲▲ HIGH PEAK · BLAS, Career Map & Infra' },
+    title: { zh: '单月 6 仓连发：昇腾 950PR Csyr2、WaterGuard、知识地图与 ATR', en: '6-Repo Surge: Ascend 950PR Csyr2, WaterGuard, Career Map & ATR' },
+    desc: {
+      zh: '秋季主力爆发月：WaterGuard（10-02，35c）、合入华为 hicann/ops-blas 950PR Csyr2（10-10）、llm-career-map（10-12）、context-bridge（10-13）、ATR 工具运行时（10-19）与 4C 节气多赛道工程。',
+      en: '6 launches: WaterGuard (Oct 2), hicann/ops-blas 950PR Csyr2 (Oct 10), llm-career-map (Oct 12), context-bridge (Oct 13), ATR (Oct 19) & 4C Solar Terms.'
+    },
+    repos: [
+      { id: 'waterguard', date: '10-02' },
+      { id: 'hicann-ops-blas', date: '10-10' },
+      { id: 'llm-career-map', date: '10-12' },
+      { id: 'context-bridge', date: '10-13' },
+      { id: 'atr', date: '10-19' },
+      { id: '4c-2027-solar-terms', date: '私有' }
+    ]
+  },
+  {
+    month: '2026.11',
+    count: 20,
+    kind: 'super',
+    tag: { zh: '▲▲▲ 超级波峰 · Agnes 19 仓生态爆发', en: '▲▲▲ SUPER PEAK · Agnes 19-Repo Ecosystem' },
+    title: { zh: '48 小时密集开源 18 款 Agnes 插件并合入官方市场 + 桌宠协作', en: '18 Original Agnes Plugins + Official Market PRs + Desktop Pet' },
+    desc: {
+      zh: '全年最高建仓波峰（20 仓）：2026-11-20/21 两日集中开源 18 款 Agnes Harness 原创插件并向 AgnesAI-Labs/agh-plugin-market 发起 19 个 PR（18 次合并），11-29 协作提交 WorkBuddy 桌宠。',
+      en: 'All-time creation peak (20 repos): open-sourced 18 Agnes Harness plugins on Nov 20–21, merged 18 PRs into AgnesAI-Labs/agh-plugin-market & contributed adopt-your-virtul-pet (Nov 29).'
+    },
+    repos: [
+      { id: 'agh-plugin-market', date: '11-21' },
+      { id: 'agh-mountain-gate', date: '11-20' },
+      { id: 'agh-video-editing-studio', date: '11-20' },
+      { id: 'agh-plugin-knowledge-graph', date: '11-20' },
+      { id: 'agh-desktop-pet', date: '11-21' },
+      { id: 'adopt-your-virtul-pet', date: '11-29' }
+    ],
+    extraCount: 14,
+    extraLabel: { zh: '+ 其余 14 个 Agnes 插件仓（11-20/21）', en: '+ 14 more Agnes plugin repos (Nov 20–21)' }
+  },
+  {
+    month: '2026.12',
+    count: 6,
+    kind: 'peak',
+    tag: { zh: '▲▲ 收官波峰 · EDR / V11 / 虚拟化闭环', en: '▲▲ PEAK · Agent EDR, V11 Gate & AWR' },
+    title: { zh: 'AgentMonitor EDR、Skill-Lab V11、AWR、ICT 挑战赛与《灯影守望》', en: 'AgentMonitor EDR, Skill-Lab V11, AWR, ICT HPC & Vigil Game' },
+    desc: {
+      zh: '年底高密度系统收官（6 项私有/在研工程 + 全线核心仓冲刺推送）：交付 Rust+WinFsp+IFC 引擎 AWR、系统级 AgentMonitor、Skill-Lab V11 准入门禁、华为 ICT 三赛道优化、2.5D 游戏《灯影守望》与 ICMR 基线。',
+      en: 'Year-end systems surge (6 private core systems + flagship pushes): AWR Rust/WinFsp/IFC, AgentMonitor EDR, Skill-Lab V11, Huawei ICT HPC, Vigil by Lanternlight & ICMR.'
+    },
+    repos: [
+      { id: 'agent-workspace-runtime', date: '12月' },
+      { id: 'agent-monitor', date: '12月' },
+      { id: 'skill-lab', date: '12月' },
+      { id: 'ascend-com', date: '12月' },
+      { id: 'vigil-by-lanternlight', date: '12月' },
+      { id: 'icmr-experiments', date: '12月' }
+    ]
   }
 ];
+
+export const TIMELINE = TIMELINE_WAVES;
 
 export const WRITING = [
   {
