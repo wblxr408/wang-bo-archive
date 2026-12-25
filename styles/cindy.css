@@ -1289,7 +1289,7 @@ img { display: block; max-width: 100%; }
 .cin-iris .cin-title-box {
   color: var(--cream);
   opacity: var(--iris-text-op, 0);
-  transform: scale(calc(0.84 + var(--r) * 0.2));
+  transform: scale(calc(0.86 + var(--iris-text-op, 0) * 0.14));
 }
 
 /* --- T2: DIAGONAL TWIN-BLADE SHEAR WIPE (02 -> 03) --- */

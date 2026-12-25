@@ -314,7 +314,7 @@ export function initCindyMotion(getPromptText) {
           const alphaRad = (alphaDeg * Math.PI) / 180;
           const apertureR = 520 * Math.sin(alphaRad);
           const fade = smoothstep(0.84, 0.98, r);
-          const textOp = smoothstep(0.24, 0.46, r) * (1 - smoothstep(0.86, 0.99, r));
+          const textOp = smoothstep(0.20, 0.44, r);
           const ringOp = smoothstep(0.04, 0.16, r) * (1 - smoothstep(0.80, 0.95, r));
           c.stage.style.setProperty('--iris-r', irisR.toFixed(4));
           c.stage.style.setProperty('--iris-fade', fade.toFixed(3));
@@ -334,41 +334,41 @@ export function initCindyMotion(getPromptText) {
             c.fstopEl.textContent = `f/${fVal.toFixed(1)}`;
           }
         } else if (c.type === 'shear') {
-          // Diagonal Twin-Blade Laser Shear Wipe
+          // Diagonal Twin-Blade Laser Shear Wipe (title locks in place at opacity 1)
           const beam = smoothstep(0.02, 0.24, r);
           const pSplit = Math.pow(smoothstep(0.18, 0.88, r), 1.38);
-          const textOp = smoothstep(0.28, 0.56, r) * (1 - smoothstep(0.88, 0.99, r));
+          const textOp = smoothstep(0.24, 0.52, r);
           c.stage.style.setProperty('--shear-beam', beam.toFixed(3));
           c.stage.style.setProperty('--shear-p', pSplit.toFixed(4));
           c.stage.style.setProperty('--shear-text-op', textOp.toFixed(3));
         } else if (c.type === 'slats') {
-          // 6-Slat Staggered Venetian Cinema Shutters
+          // 6-Slat Staggered Venetian Cinema Shutters (title locks in place at opacity 1)
           c.slats.forEach((slat, i) => {
             const s0 = i * 0.085;
             const sScale = 1 - smoothstep(s0 + 0.04, s0 + 0.48, r);
             slat.style.setProperty('--slat-s', sScale.toFixed(4));
           });
-          const textOp = smoothstep(0.32, 0.62, r) * (1 - smoothstep(0.88, 0.99, r));
+          const textOp = smoothstep(0.26, 0.56, r);
           c.stage.style.setProperty('--slats-text-op', textOp.toFixed(3));
         } else if (c.type === 'diamond') {
-          // 3-Layer Nested Diamond Prism Expansion
+          // 3-Layer Nested Diamond Prism Expansion (title locks in place at opacity 1)
           const dOut = Math.pow(smoothstep(0.04, 0.78, r), 1.25);
           const dIn = Math.pow(smoothstep(0.16, 0.90, r), 1.32);
-          const textOp = smoothstep(0.30, 0.58, r) * (1 - smoothstep(0.88, 0.99, r));
+          const textOp = smoothstep(0.26, 0.54, r);
           c.stage.style.setProperty('--d-out', dOut.toFixed(4));
           c.stage.style.setProperty('--d-in', dIn.toFixed(4));
           c.stage.style.setProperty('--dia-text-op', textOp.toFixed(3));
         } else if (c.type === 'gate') {
-          // Anamorphic 2.39:1 Film Sprocket Gate Opening
+          // Anamorphic 2.39:1 Film Sprocket Gate Opening (title locks in place at opacity 1)
           const openP = Math.pow(smoothstep(0.10, 0.86, r), 1.35);
-          const textOp = smoothstep(0.26, 0.54, r) * (1 - smoothstep(0.88, 0.99, r));
+          const textOp = smoothstep(0.22, 0.50, r);
           c.stage.style.setProperty('--gate-open', openP.toFixed(4));
           c.stage.style.setProperty('--gate-text-op', textOp.toFixed(3));
         } else if (c.type === 'viewfinder') {
-          // 4-Quadrant Precision Optical Viewfinder Split (07 -> 08 Playground & Notes Hub)
+          // 4-Quadrant Precision Optical Viewfinder Split (title locks in place at opacity 1)
           const openP = Math.pow(smoothstep(0.08, 0.86, r), 1.38);
           const crossOp = (1 - smoothstep(0.42, 0.78, r));
-          const textOp = smoothstep(0.24, 0.52, r) * (1 - smoothstep(0.88, 0.99, r));
+          const textOp = smoothstep(0.20, 0.48, r);
           c.stage.style.setProperty('--vf-open', openP.toFixed(4));
           c.stage.style.setProperty('--vf-cross-op', crossOp.toFixed(3));
           c.stage.style.setProperty('--vf-text-op', textOp.toFixed(3));
