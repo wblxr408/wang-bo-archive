@@ -5,6 +5,7 @@
  * local lazy Mermaid architecture renderer, ⌘K command palette, and hero click-to-glitch swap.
  */
 import { ARCHIVE_STATS, DOMAINS, ENTRIES, LANG_COLORS, PROFILE, TIMELINE, WRITING } from '../data/archive-data.js';
+import { BAGU_TRACKS, INTERVIEW_NOTES, PLAYGROUND_PORTAL, TEARDOWN_NOTES, TEARDOWN_TRACKS } from '../data/notes-data.js';
 import { initCindyMotion, initHarnessDeckHop } from './cindy-fx.js';
 
 let mermaidPromise = null;
@@ -30,7 +31,7 @@ function esc(str) {
 
 const I18N = {
   zh: {
-    nav: ['代表工程', 'Agent 架构', '系统与算子', `全量 ${ARCHIVE_STATS.totalEntries} 仓`, '科研主线', '演化历程', '手记与问答'],
+    nav: ['代表工程', 'Agent 架构', '系统与算子', `全量 ${ARCHIVE_STATS.totalEntries} 仓`, '科研主线', '演化历程', '工程手记', '游乐场·笔记'],
     navCta: `检索 ${ARCHIVE_STATS.totalGitHubRepos} 仓库`,
     heroTag: 'CONSIDER IT BUILT · SOUTHEAST UNIVERSITY',
     heroTitlePre: '探索知识，构建',
@@ -67,7 +68,12 @@ const I18N = {
     s07Name: 'FIELD NOTES & WRITING',
     s07Title: '工程手记与<span class="red">机制复盘</span>。',
     s07Lead: '把真实踩坑、架构取舍与硬件算子调优沉淀为可验证的文字记录，点击任意手记卡片可直接检视对应源码工程。',
-    dhLead: `${ARCHIVE_STATS.totalGitHubRepos} 个真实参与工程与仓库 · ${ARCHIVE_STATS.publicRepos} 公开 + ${ARCHIVE_STATS.privateRepos} 私有脱敏 · ${ARCHIVE_STATS.researchTracks} 条核心科研主线 · 持续演化中。`,
+    s08Name: 'PLAYGROUND & LIVING NOTES',
+    s08Title: '个人游乐场与<span class="red">持续更新的知识笔记</span>。',
+    s08Lead: '以 Vercel 生态为主阵地，打通 BO\'S PLAYGROUND 互动游乐场、持续演进的「面试八股文笔记」与以工程剖析为核心的「项目拆解笔记」三大活水版面。',
+    baguDesc: '聚焦大模型推理、Agent 运行时安全、MySQL/Redis、操作系统计网与 C++/Rust 底层——每篇浓缩核心机制、高频追问与常见反例，持续增量更新。',
+    teardownDesc: '以真实项目拆解为导向：统一按「场景瓶颈 → 架构链路 → 性能/安全/成本/自进化权衡 → 面试深挖追问」解剖工程决策，可一键直达源码架构图。',
+    dhLead: `Vercel 主阵地矩阵（Profile · Playground · Career Map · Skill Bookshelf）· ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库 + 持续更新笔记库。`,
     faqTitle: '关于这份档案的<span class="red">常见问题</span>。',
     faqs: [
       ['01', `为什么这里收录了 ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库 + ${ARCHIVE_STATS.researchTracks} 条研究线？`, `本档案全面核验了 GitHub 账号 wblxr408（含早期别名 Wblxr）下的全部 ${ARCHIVE_STATS.ownPublicRepos} 个自有原创公开仓、${ARCHIVE_STATS.externalPublicRepos} 个外部组织/团队实际提交仓（含 AgnesAI-Labs/agh-plugin-market 18 commits / 19 PRs 与华为昇腾 hicann 3 个 C++ 算子仓），并完整纳入 ${ARCHIVE_STATS.privateRepos} 个本机私有/在研核心工程（含最新 AgentMonitor、Skill-Lab V11、AWR）与 ${ARCHIVE_STATS.researchTracks} 条科研主线。`],
@@ -80,7 +86,7 @@ const I18N = {
     palPh: '输入仓库名、技术栈（AgentMonitor / Skill-Lab / Ascend / Agnes / Rust）或快速跳转...'
   },
   en: {
-    nav: ['Flagship', 'Agent Arch', 'Systems', `All ${ARCHIVE_STATS.totalEntries}`, 'Research', 'Timeline', 'Notes & FAQ'],
+    nav: ['Flagship', 'Agent Arch', 'Systems', `All ${ARCHIVE_STATS.totalEntries}`, 'Research', 'Timeline', 'Notes', 'Playground & Wiki'],
     navCta: `Explore ${ARCHIVE_STATS.totalGitHubRepos} Repos`,
     heroTag: 'CONSIDER IT BUILT · SOUTHEAST UNIVERSITY',
     heroTitlePre: 'Explore Knowledge. Build ',
@@ -117,7 +123,12 @@ const I18N = {
     s07Name: 'FIELD NOTES & WRITING',
     s07Title: 'Engineering notes & <span class="red">post-mortems</span>.',
     s07Lead: 'Distilling architecture trade-offs, context engineering lessons, and hardware kernel optimization into verifiable technical essays.',
-    dhLead: `${ARCHIVE_STATS.totalGitHubRepos} verified repos · ${ARCHIVE_STATS.publicRepos} public + ${ARCHIVE_STATS.privateRepos} redacted private · ${ARCHIVE_STATS.researchTracks} core research tracks.`,
+    s08Name: 'PLAYGROUND & LIVING NOTES',
+    s08Title: 'Personal Playground & <span class="red">Living Knowledge Notes</span>.',
+    s08Lead: 'Anchored on Vercel: connecting BO\'S PLAYGROUND with two continuously updated knowledge streams — Interview Core CS/AI Fundamentals and Architecture-First Project Teardowns.',
+    baguDesc: 'High-frequency core principles across LLM inference, Agent security, MySQL/Redis, OS/Networking & C++/Rust — distilled into takeaways, follow-up Q&As, and pitfalls.',
+    teardownDesc: 'Deconstructing real production systems through a 4-stage lens: Bottlenecks → Architecture → Perf/Security/Cost/Evolution Trade-offs → Deep Interview Follow-ups.',
+    dhLead: `Vercel-first Constellation (Profile · Playground · Career Map · Skill Bookshelf) · ${ARCHIVE_STATS.totalGitHubRepos} verified repos + living notes.`,
     faqTitle: 'Frequently asked <span class="red">questions</span>.',
     faqs: [
       ['01', `Why are ${ARCHIVE_STATS.totalGitHubRepos} repos + ${ARCHIVE_STATS.researchTracks} research tracks indexed here?`, `Audits every verified contribution under wblxr408 (including early alias Wblxr): ${ARCHIVE_STATS.ownPublicRepos} owned public repos, ${ARCHIVE_STATS.externalPublicRepos} external OSS/team repos, plus ${ARCHIVE_STATS.privateRepos} redacted private systems (including AgentMonitor, Skill-Lab V11, AWR) and ${ARCHIVE_STATS.researchTracks} core research lines.`],
@@ -136,6 +147,8 @@ class CindyWangBoArchive {
     this.lang = localStorage.getItem('wb_cindy_lang') || 'zh';
     this.charaAlt = false;
     this.activePillar = null;
+    this.baguTrack = 'all';
+    this.teardownTrack = 'all';
     this.filter = { q: '', domain: 'all', vis: 'all', sort: 'updated' };
     this.palOpen = false;
     this.palIdx = 0;
@@ -232,6 +245,12 @@ class CindyWangBoArchive {
     document.getElementById('s07Title').innerHTML = this.t('s07Title');
     document.getElementById('s07Lead').textContent = this.t('s07Lead');
     this.renderWritingCards();
+
+    // Section 08: Living Hub (BO'S PLAYGROUND + Interview Bagu Notes + Project Teardown Notes)
+    document.getElementById('s08Name').textContent = this.t('s08Name');
+    document.getElementById('s08Title').innerHTML = this.t('s08Title');
+    document.getElementById('s08Lead').textContent = this.t('s08Lead');
+    this.renderLivingHub();
 
     // Connect red block & FAQ
     document.getElementById('dhLead').textContent = this.t('dhLead');
@@ -902,6 +921,158 @@ class CindyWangBoArchive {
     `).join('');
   }
 
+  renderLivingHub() {
+    const lang = this.lang;
+    const pg = PLAYGROUND_PORTAL;
+    const pgCopy = pg[lang];
+
+    // Top 3-panel quick portal cards
+    const portalsEl = document.getElementById('hubPortals');
+    if (portalsEl) {
+      portalsEl.innerHTML = `
+        <a class="hp-card featured" href="${esc(pg.url)}" target="_blank" rel="noopener">
+          <div class="hp-top">
+            <span>01 // VERCEL PLAYGROUND</span>
+            <span class="hp-live"><i class="live-dot"></i>LIVE</span>
+          </div>
+          <h3>BO'S PLAYGROUND · ${lang === 'zh' ? '个人游乐场' : 'Interactive Hub'}</h3>
+          <p>${esc(pgCopy.subtitle)}</p>
+          <div class="hp-foot">${esc(pg.domainLabel)} ↗</div>
+        </a>
+        <button type="button" class="hp-card" data-jump-panel="baguPanel">
+          <div class="hp-top">
+            <span>02 // INTERVIEW BAGU</span>
+            <span class="hp-live"><i class="live-dot"></i>${INTERVIEW_NOTES.length} ${lang === 'zh' ? '篇 · 持续更新' : 'NOTES'}</span>
+          </div>
+          <h3>${lang === 'zh' ? '面试八股文笔记' : 'Interview Fundamentals'}</h3>
+          <p>${lang === 'zh' ? '大模型推理、Agent 安全、MySQL/Redis、OS 计网与 C++/Rust 底层核心考点与高频追问。' : 'LLM inference, Agent security, DB/Redis, OS/Net & C++/Rust distilled Q&As.'}</p>
+          <div class="hp-foot">${lang === 'zh' ? '直达八股文笔记面板 ↓' : 'Jump to Bagu Notes ↓'}</div>
+        </button>
+        <button type="button" class="hp-card" data-jump-panel="teardownPanel">
+          <div class="hp-top">
+            <span>03 // PROJECT TEARDOWN</span>
+            <span class="hp-live"><i class="live-dot"></i>${TEARDOWN_NOTES.length} ${lang === 'zh' ? '篇 · 持续更新' : 'CASES'}</span>
+          </div>
+          <h3>${lang === 'zh' ? '项目拆解笔记' : 'Project Teardown Notes'}</h3>
+          <p>${lang === 'zh' ? '以真实工程项目拆解为导向：背景瓶颈 → 架构链路 → 四维权衡 → 面试深挖追问。' : '4-stage engineering deconstructions: Bottlenecks → Arch → Trade-offs → Interview Hooks.'}</p>
+          <div class="hp-foot">${lang === 'zh' ? '直达项目拆解面板 ↓' : 'Jump to Teardown Notes ↓'}</div>
+        </button>
+      `;
+    }
+
+    // Panel 1: Featured BO'S PLAYGROUND Stage
+    const pgEl = document.getElementById('playgroundFeature');
+    if (pgEl) {
+      pgEl.innerHTML = `
+        <article class="pg-feature-card">
+          <div>
+            <div class="pg-badge-row">
+              <span>${esc(pgCopy.kicker)}</span>
+              <span class="pg-domain-pill">${esc(pg.domainLabel)}</span>
+            </div>
+            <div class="pg-display">SERIOUS ABOUT <span>PLAY.</span></div>
+            <div class="pg-cn-title">${esc(pgCopy.title)}</div>
+            <p class="pg-sub">${esc(pgCopy.subtitle)}</p>
+            <div class="pg-ticker-mini">${esc(pg.ticker)}</div>
+            <div class="pg-actions">
+              <a class="btn-red" href="${esc(pg.url)}" target="_blank" rel="noopener" data-magnetic>${esc(pgCopy.cta)}</a>
+              <a class="btn-line" href="https://bo-playground.vercel.app/study-companion/" target="_blank" rel="noopener">${esc(pgCopy.companionCta)}</a>
+            </div>
+          </div>
+          <div class="pg-stations">
+            ${pgCopy.stations.map((s) => `
+              <a class="pg-station" href="${esc(s.href)}" target="_blank" rel="noopener">
+                <span class="pg-st-code">${esc(s.code)} // STATION</span>
+                <strong>${esc(s.name)} ↗</strong>
+                <span>${esc(s.desc)}</span>
+              </a>
+            `).join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    // Panel 2 & 3 Headings
+    const bTitle = document.getElementById('baguPanelTitle');
+    const bDesc = document.getElementById('baguPanelDesc');
+    const bLive = document.getElementById('baguLiveLbl');
+    const tTitle = document.getElementById('teardownPanelTitle');
+    const tDesc = document.getElementById('teardownPanelDesc');
+    const tLive = document.getElementById('teardownLiveLbl');
+    if (bTitle) bTitle.textContent = lang === 'zh' ? '面试八股文笔记' : 'Interview Bagu Notes';
+    if (bDesc) bDesc.textContent = this.t('baguDesc');
+    if (bLive) bLive.textContent = lang === 'zh' ? `持续更新 · ${INTERVIEW_NOTES.length} 篇` : `LIVING · ${INTERVIEW_NOTES.length}`;
+    if (tTitle) tTitle.textContent = lang === 'zh' ? '项目拆解笔记' : 'Project Teardown Notes';
+    if (tDesc) tDesc.textContent = this.t('teardownDesc');
+    if (tLive) tLive.textContent = lang === 'zh' ? `持续更新 · ${TEARDOWN_NOTES.length} 篇` : `LIVING · ${TEARDOWN_NOTES.length}`;
+
+    this.renderBaguPanel();
+    this.renderTeardownPanel();
+
+    const bar = document.getElementById('hubUpdateBar');
+    if (bar) {
+      bar.innerHTML = lang === 'zh'
+        ? `<span><strong>LIVING NOTES // 持续更新接口</strong> — 在 <code>data/notes-data.js</code> 追加条目即可同步更新两个笔记版面与 ⌘K 检索</span><span>PRIMARY HOST: VERCEL (wblxr-profile.vercel.app)</span>`
+        : `<span><strong>LIVING NOTES // INCREMENTAL FEED</strong> — Append entries to <code>data/notes-data.js</code> to update both panels &amp; ⌘K search</span><span>PRIMARY HOST: VERCEL</span>`;
+    }
+  }
+
+  renderBaguPanel() {
+    const lang = this.lang;
+    const pillsEl = document.getElementById('baguTrackPills');
+    const listEl = document.getElementById('baguNoteList');
+    if (!pillsEl || !listEl) return;
+
+    pillsEl.innerHTML = BAGU_TRACKS.map((tr) => {
+      const cnt = tr.id === 'all' ? INTERVIEW_NOTES.length : INTERVIEW_NOTES.filter((n) => n.track === tr.id).length;
+      return `<button type="button" class="np-pill ${this.baguTrack === tr.id ? 'active' : ''}" data-bagu-track="${tr.id}">${esc(tr[lang])} (${cnt})</button>`;
+    }).join('');
+
+    const items = this.baguTrack === 'all' ? INTERVIEW_NOTES : INTERVIEW_NOTES.filter((n) => n.track === this.baguTrack);
+    listEl.innerHTML = items.map((n) => `
+      <button type="button" class="note-card" data-open-bagu="${esc(n.id)}">
+        <div class="nc-meta">
+          <span>${esc(n.tag)} · ${n.status === 'living' ? (lang === 'zh' ? '持续更新' : 'LIVING') : 'CORE'}</span>
+          <span>${esc(n.updated)} · ${lang === 'zh' ? '阅读 ↗' : 'READ ↗'}</span>
+        </div>
+        <h4>${esc(n[lang].title)}</h4>
+        <p>${esc(n[lang].summary)}</p>
+        <div class="nc-tags">
+          <span class="nc-tag">${n[lang].takeaways.length} ${lang === 'zh' ? '条核心机制' : 'Takeaways'}</span>
+          <span class="nc-tag red">${n[lang].qa.length} ${lang === 'zh' ? '道高频追问' : 'Q&As'}</span>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  renderTeardownPanel() {
+    const lang = this.lang;
+    const pillsEl = document.getElementById('teardownTrackPills');
+    const listEl = document.getElementById('teardownNoteList');
+    if (!pillsEl || !listEl) return;
+
+    pillsEl.innerHTML = TEARDOWN_TRACKS.map((tr) => {
+      const cnt = tr.id === 'all' ? TEARDOWN_NOTES.length : TEARDOWN_NOTES.filter((n) => n.track === tr.id).length;
+      return `<button type="button" class="np-pill ${this.teardownTrack === tr.id ? 'active' : ''}" data-td-track="${tr.id}">${esc(tr[lang])} (${cnt})</button>`;
+    }).join('');
+
+    const items = this.teardownTrack === 'all' ? TEARDOWN_NOTES : TEARDOWN_NOTES.filter((n) => n.track === this.teardownTrack);
+    listEl.innerHTML = items.map((n) => `
+      <button type="button" class="note-card" data-open-teardown="${esc(n.id)}">
+        <div class="nc-meta">
+          <span>${esc(n.badge)}</span>
+          <span>${esc(n.updated)} · ${lang === 'zh' ? '拆解 ↗' : 'INSPECT ↗'}</span>
+        </div>
+        <h4>${esc(n[lang].title)}</h4>
+        <p>${esc(n[lang].summary)}</p>
+        <div class="nc-tags">
+          ${(n.pillars || []).map((p) => `<span class="nc-tag red">${esc(p)}</span>`).join('')}
+          <span class="nc-tag">${lang === 'zh' ? '背景 · 架构 · 取舍 · 追问' : '4-Stage Teardown'}</span>
+        </div>
+      </button>
+    `).join('');
+  }
+
   renderFaq() {
     document.getElementById('faqList').innerHTML = this.t('faqs').map(([num, q, a], i) => `
       <details class="faq-item" ${i === 0 ? 'open' : ''}>
@@ -1041,8 +1212,38 @@ class CindyWangBoArchive {
       this.renderRepoRows();
     });
 
-    // Global open dossier modal & open palette triggers
+    // Global open dossier modal, note readers, hub track filters & palette triggers
     document.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-jump-panel]');
+      if (jumpBtn) {
+        const target = document.getElementById(jumpBtn.dataset.jumpPanel);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      const baguTrackBtn = e.target.closest('[data-bagu-track]');
+      if (baguTrackBtn) {
+        this.baguTrack = baguTrackBtn.dataset.baguTrack;
+        this.renderBaguPanel();
+        return;
+      }
+      const tdTrackBtn = e.target.closest('[data-td-track]');
+      if (tdTrackBtn) {
+        this.teardownTrack = tdTrackBtn.dataset.tdTrack;
+        this.renderTeardownPanel();
+        return;
+      }
+      const baguOpen = e.target.closest('[data-open-bagu]');
+      if (baguOpen) {
+        e.preventDefault();
+        this.openBaguModal(baguOpen.dataset.openBagu);
+        return;
+      }
+      const tdOpen = e.target.closest('[data-open-teardown]');
+      if (tdOpen) {
+        e.preventDefault();
+        this.openTeardownModal(tdOpen.dataset.openTeardown);
+        return;
+      }
       const entryTrigger = e.target.closest('[data-open-entry]');
       if (entryTrigger) {
         e.preventDefault();
@@ -1176,6 +1377,92 @@ class CindyWangBoArchive {
     }
   }
 
+  openBaguModal(noteId) {
+    const n = INTERVIEW_NOTES.find((x) => x.id === noteId);
+    if (!n) return;
+    const lang = this.lang;
+    const c = n[lang];
+    const dialog = document.getElementById('dossierDialog');
+    dialog.innerHTML = `
+      <div class="cm-head">
+        <span>INTERVIEW BAGU // ${esc(n.tag)} · ${esc(n.updated)}</span>
+        <button type="button" class="cm-close" data-close-modal>ESC ✕</button>
+      </div>
+      <div class="cm-body">
+        <div class="cm-pills">
+          <span class="cm-pill red">${lang === 'zh' ? '面试八股文笔记 · 持续更新' : 'INTERVIEW BAGU · LIVING'}</span>
+          <span class="cm-pill">${esc(n.tag)}</span>
+          <span class="cm-pill">${esc(n.updated)}</span>
+        </div>
+        <h2 class="cm-h2">${esc(c.title)}</h2>
+        <p class="cm-summary">${esc(c.summary)}</p>
+        ${n.externalUrl ? `<div class="cm-actions"><a class="btn-red" style="padding:9px 18px;font-size:13px" href="${esc(n.externalUrl)}" target="_blank" rel="noopener">${lang === 'zh' ? '打开外链完整笔记 ↗' : 'Open External Note ↗'}</a></div>` : ''}
+
+        <div class="cm-sec">${lang === 'zh' ? '// 01 核心机制与底层结论' : '// 01 CORE MECHANISMS'}</div>
+        <ul class="cm-list">${(c.takeaways || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+
+        <div class="cm-sec">${lang === 'zh' ? '// 02 面试高频追问与作答链路' : '// 02 HIGH-FREQUENCY INTERVIEW Q&A'}</div>
+        <div class="cm-qa-list">
+          ${(c.qa || []).map(([q, a]) => `
+            <div class="cm-qa-item">
+              <div class="cm-qa-q">Q: ${esc(q)}</div>
+              <div class="cm-qa-a">A: ${esc(a)}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${(c.pitfalls && c.pitfalls.length) ? `
+          <div class="cm-sec">${lang === 'zh' ? '// 03 易错反例与扣分坑点' : '// 03 COMMON PITFALLS'}</div>
+          <ul class="cm-list">${c.pitfalls.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+        ` : ''}
+      </div>
+    `;
+    if (!dialog.open) dialog.showModal();
+    history.replaceState(null, '', `#note/${n.id}`);
+  }
+
+  openTeardownModal(noteId) {
+    const n = TEARDOWN_NOTES.find((x) => x.id === noteId);
+    if (!n) return;
+    const lang = this.lang;
+    const c = n[lang];
+    const repo = ENTRIES.find((x) => x.id === n.relatedRepo);
+    const dialog = document.getElementById('dossierDialog');
+    dialog.innerHTML = `
+      <div class="cm-head">
+        <span>PROJECT TEARDOWN // ${esc(n.badge)} · ${esc(n.updated)}</span>
+        <button type="button" class="cm-close" data-close-modal>ESC ✕</button>
+      </div>
+      <div class="cm-body">
+        <div class="cm-pills">
+          <span class="cm-pill red">${lang === 'zh' ? '项目拆解笔记 · 持续更新' : 'PROJECT TEARDOWN · LIVING'}</span>
+          ${(n.pillars || []).map((p) => `<span class="cm-pill red">${esc(p)}</span>`).join('')}
+          <span class="cm-pill">${esc(n.updated)}</span>
+        </div>
+        <h2 class="cm-h2">${esc(c.title)}</h2>
+        <p class="cm-summary">${esc(c.summary)}</p>
+        <div class="cm-actions">
+          ${repo ? `<button type="button" class="btn-red" style="padding:9px 18px;font-size:13px" data-open-entry="${esc(repo.id)}">${lang === 'zh' ? `检视关联工程 ${repo.name} 架构图 ↗` : `Inspect Linked Repo ${repo.name} ↗`}</button>` : ''}
+          ${n.externalUrl ? `<a class="btn-line" style="padding:9px 18px;font-size:13px" href="${esc(n.externalUrl)}" target="_blank" rel="noopener">${lang === 'zh' ? '外链全文 ↗' : 'External Doc ↗'}</a>` : ''}
+        </div>
+
+        <div class="cm-sec">${lang === 'zh' ? '// 01 业务场景与核心瓶颈' : '// 01 CONTEXT & BOTTLENECKS'}</div>
+        <div class="cm-td-block">${esc(c.problem)}</div>
+
+        <div class="cm-sec">${lang === 'zh' ? '// 02 系统架构与关键链路' : '// 02 ARCHITECTURE & DATA FLOW'}</div>
+        <div class="cm-td-block">${esc(c.architecture)}</div>
+
+        <div class="cm-sec">${lang === 'zh' ? '// 03 性能 · 安全 · 成本 · 自进化权衡取舍' : '// 03 ENGINEERING TRADE-OFFS'}</div>
+        <ul class="cm-list">${(c.tradeoffs || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+
+        <div class="cm-sec">${lang === 'zh' ? '// 04 面试官深挖追问清单' : '// 04 DEEP INTERVIEW FOLLOW-UPS'}</div>
+        <ul class="cm-list">${(c.interviewHooks || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+      </div>
+    `;
+    if (!dialog.open) dialog.showModal();
+    history.replaceState(null, '', `#teardown/${n.id}`);
+  }
+
   openPalette() {
     this.palOpen = true;
     this.palIdx = 0;
@@ -1195,16 +1482,52 @@ class CindyWangBoArchive {
   renderPalette(query) {
     const lang = this.lang;
     const q = query.toLowerCase();
-    const hits = ENTRIES.filter((e) => {
+
+    const hubHits = [];
+    const pgHay = `playground 游乐场 bo-playground vercel 学习陪练 study-companion ${PLAYGROUND_PORTAL[lang].title} ${PLAYGROUND_PORTAL[lang].subtitle}`.toLowerCase();
+    if (!q || pgHay.includes(q)) {
+      hubHits.push({
+        label: PLAYGROUND_PORTAL[lang].title,
+        sub: `${PLAYGROUND_PORTAL.domainLabel} · ${PLAYGROUND_PORTAL[lang].subtitle}`,
+        kbd: 'PLAYGROUND',
+        run: () => window.open(PLAYGROUND_PORTAL.url, '_blank', 'noopener')
+      });
+    }
+    for (const n of INTERVIEW_NOTES) {
+      const hay = `八股 面试 bagu interview ${n.id} ${n.tag} ${n.zh.title} ${n.zh.summary} ${n.en.title}`.toLowerCase();
+      if (q && hay.includes(q)) {
+        hubHits.push({
+          label: n[lang].title,
+          sub: `${lang === 'zh' ? '面试八股文笔记' : 'Interview Bagu'} · ${n.tag}`,
+          kbd: 'BAGU',
+          run: () => this.openBaguModal(n.id)
+        });
+      }
+    }
+    for (const n of TEARDOWN_NOTES) {
+      const hay = `拆解 teardown 项目 笔记 ${n.id} ${n.badge} ${n.relatedRepo} ${n.zh.title} ${n.zh.summary} ${n.en.title}`.toLowerCase();
+      if (q && hay.includes(q)) {
+        hubHits.push({
+          label: n[lang].title,
+          sub: `${lang === 'zh' ? '项目拆解笔记' : 'Teardown'} · ${n.badge}`,
+          kbd: 'TEARDOWN',
+          run: () => this.openTeardownModal(n.id)
+        });
+      }
+    }
+
+    const repoHits = ENTRIES.filter((e) => {
       if (!q) return e.featured;
       const hay = [e.id, e.name, e.fullName, e.owner, e.language, ...(e.tech || []), e.zh.title, e.zh.subtitle, e.en.title, e.en.subtitle].join(' ').toLowerCase();
       return hay.includes(q);
-    }).slice(0, 14).map((e) => ({
+    }).map((e) => ({
       label: e[lang].title,
       sub: `${e.fullName} · ${e[lang].subtitle}`,
       kbd: e.visibility === 'private' ? 'LOCK' : (e.language || 'REPO'),
       run: () => this.openDossierModal(e.id)
     }));
+
+    const hits = [...hubHits, ...repoHits].slice(0, 14);
 
     this.palItems = hits;
     const listEl = document.getElementById('palList');
@@ -1241,6 +1564,12 @@ class CindyWangBoArchive {
     if (location.hash.startsWith('#repo/')) {
       const id = location.hash.slice(6);
       setTimeout(() => this.openDossierModal(id), 350);
+    } else if (location.hash.startsWith('#note/')) {
+      const id = location.hash.slice(6);
+      setTimeout(() => this.openBaguModal(id), 350);
+    } else if (location.hash.startsWith('#teardown/')) {
+      const id = location.hash.slice(10);
+      setTimeout(() => this.openTeardownModal(id), 350);
     }
   }
 }

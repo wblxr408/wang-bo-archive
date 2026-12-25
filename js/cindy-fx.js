@@ -364,6 +364,14 @@ export function initCindyMotion(getPromptText) {
           const textOp = smoothstep(0.26, 0.54, r) * (1 - smoothstep(0.88, 0.99, r));
           c.stage.style.setProperty('--gate-open', openP.toFixed(4));
           c.stage.style.setProperty('--gate-text-op', textOp.toFixed(3));
+        } else if (c.type === 'viewfinder') {
+          // 4-Quadrant Precision Optical Viewfinder Split (07 -> 08 Playground & Notes Hub)
+          const openP = Math.pow(smoothstep(0.08, 0.86, r), 1.38);
+          const crossOp = (1 - smoothstep(0.42, 0.78, r));
+          const textOp = smoothstep(0.24, 0.52, r) * (1 - smoothstep(0.88, 0.99, r));
+          c.stage.style.setProperty('--vf-open', openP.toFixed(4));
+          c.stage.style.setProperty('--vf-cross-op', crossOp.toFixed(3));
+          c.stage.style.setProperty('--vf-text-op', textOp.toFixed(3));
         }
       }
     }
@@ -377,7 +385,8 @@ export function initCindyMotion(getPromptText) {
         { id: 'cinSlats', lbl: '03 → 04 SHUTTER SLATS' },
         { id: 'cinDiamond', lbl: '04 → 05 DIAMOND PRISM' },
         { id: 'cinGate', lbl: '05 → 06 FILM GATE' },
-        { id: 'writing', lbl: '07 NOTES & CONNECT' }
+        { id: 'cinViewfinder', lbl: '07 → 08 VIEWFINDER HUB' },
+        { id: 'hub', lbl: '08 PLAYGROUND & NOTES' }
       ];
       let nextIdx = 0;
       for (let i = 0; i < stops.length; i++) {

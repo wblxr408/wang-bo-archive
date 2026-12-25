@@ -40,18 +40,18 @@
     <div class="side-rail-track">
       <div class="side-rail-group">
         <span>SOUTHEAST UNIVERSITY</span><em>◆</em>
+        <span>BO'S PLAYGROUND</span><em>◆</em>
         <span>56 VERIFIED REPOS</span><em>◆</em>
         <span>19 AGNES PLUGINS</span><em>◆</em>
-        <span>KNOWLEDGE DISCOVERY</span><em>◆</em>
-        <span>SEMANTIC CONSISTENCY</span><em>◆</em>
+        <span>LIVING NOTES</span><em>◆</em>
         <span>CONSIDER IT BUILT</span><em>◆</em>
       </div>
       <div class="side-rail-group">
         <span>SOUTHEAST UNIVERSITY</span><em>◆</em>
+        <span>BO'S PLAYGROUND</span><em>◆</em>
         <span>56 VERIFIED REPOS</span><em>◆</em>
         <span>19 AGNES PLUGINS</span><em>◆</em>
-        <span>KNOWLEDGE DISCOVERY</span><em>◆</em>
-        <span>SEMANTIC CONSISTENCY</span><em>◆</em>
+        <span>LIVING NOTES</span><em>◆</em>
         <span>CONSIDER IT BUILT</span><em>◆</em>
       </div>
     </div>
@@ -72,7 +72,8 @@
           <li><a href="#repos">全量 61 仓</a></li>
           <li><a href="#research">科研主线</a></li>
           <li><a href="#timeline">演化历程</a></li>
-          <li><a href="#writing">手记与问答</a></li>
+          <li><a href="#writing">工程手记</a></li>
+          <li><a href="#hub">游乐场·笔记</a></li>
         </ul>
 
         <div class="nav-tools">
@@ -718,6 +719,90 @@
     </div>
   </section>
 
+  <!-- ========================================================================
+       TRANSITION 07 -> 08: 4-QUADRANT PRECISION OPTICAL VIEWFINDER SPLIT
+       ======================================================================== -->
+  <div class="cin-pin" id="cinViewfinder">
+    <div class="cin-stage cin-vf" data-cin="viewfinder" aria-hidden="true">
+      <div class="vf-q q1"></div>
+      <div class="vf-q q2"></div>
+      <div class="vf-q q3"></div>
+      <div class="vf-q q4"></div>
+      <div class="vf-crosshair"></div>
+
+      <div class="cin-hud">
+        <div class="cin-hud-row">
+          <span>CUT 07→08 // 4-QUADRANT VIEWFINDER</span>
+          <span data-cin-pct>000%</span>
+        </div>
+        <div class="cin-hud-row">
+          <span>VERCEL LIVING CONSTELLATION</span>
+          <span>PLAYGROUND + NOTES</span>
+        </div>
+      </div>
+
+      <div class="cin-title-box">
+        <div class="cin-kicker">// CHAPTER 08 · LIVING HUB</div>
+        <div class="cin-giant">PLAYGROUND &amp; NOTES</div>
+        <div class="cin-sub">BO'S PLAYGROUND · 面试八股文笔记 · 项目拆解笔记（持续更新）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       08. LIVING HUB: BO'S PLAYGROUND + INTERVIEW BAGU + PROJECT TEARDOWNS (CREAM)
+       ======================================================================== -->
+  <section id="hub" class="sec-band section-cream">
+    <div class="chapter-mark" data-scrub aria-hidden="true">08</div>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">// 08</span>
+        <span class="sec-name" id="s08Name">PLAYGROUND &amp; LIVING NOTES</span>
+        <span class="sec-rule"></span>
+      </div>
+
+      <h2 class="h-cn" id="s08Title" data-reveal></h2>
+      <p style="margin-top:14px;color:var(--muted-cream);max-width:780px;font-size:15.5px;line-height:1.78" id="s08Lead" data-reveal></p>
+
+      <!-- 3-Panel Top Overview Portal Switcher -->
+      <div class="hub-portals" id="hubPortals" data-reveal></div>
+
+      <!-- Panel 1: BO'S PLAYGROUND Featured Showcase -->
+      <div id="playgroundFeature" data-reveal></div>
+
+      <!-- Panels 2 & 3: Continuously Updated Interview Bagu Notes & Project Teardown Notes -->
+      <div class="notes-split-grid" data-reveal>
+        <div class="notes-panel" id="baguPanel">
+          <div class="np-head">
+            <div>
+              <div class="np-kicker">02 // INTERVIEW BAGU WIKI</div>
+              <h3 id="baguPanelTitle">面试八股文笔记</h3>
+            </div>
+            <span class="np-status"><i class="live-dot"></i><span id="baguLiveLbl">持续更新</span></span>
+          </div>
+          <p class="np-desc" id="baguPanelDesc"></p>
+          <div class="np-pills" id="baguTrackPills"></div>
+          <div class="np-list" id="baguNoteList"></div>
+        </div>
+
+        <div class="notes-panel teardown" id="teardownPanel">
+          <div class="np-head">
+            <div>
+              <div class="np-kicker">03 // ARCHITECTURE TEARDOWNS</div>
+              <h3 id="teardownPanelTitle">项目拆解笔记</h3>
+            </div>
+            <span class="np-status"><i class="live-dot"></i><span id="teardownLiveLbl">持续更新</span></span>
+          </div>
+          <p class="np-desc" id="teardownPanelDesc"></p>
+          <div class="np-pills" id="teardownTrackPills"></div>
+          <div class="np-list" id="teardownNoteList"></div>
+        </div>
+      </div>
+
+      <div class="hub-update-bar" id="hubUpdateBar" data-reveal></div>
+    </div>
+  </section>
+
   <!-- DIAGONAL DARK OUTLINED REVERSE MARQUEE RIBBON 2 -->
   <div class="ticker-wrap reverse" data-velocity aria-hidden="true">
     <div class="ticker-track">
@@ -750,10 +835,11 @@
       </div>
       <p class="dh-lead" id="dhLead"></p>
       <div class="dh-actions">
-        <a class="btn-ink" href="https://github.com/wblxr408" target="_blank" rel="noopener">GitHub @wblxr408 ↗</a>
+        <a class="btn-ink" href="https://bo-playground.vercel.app/" target="_blank" rel="noopener">BO'S PLAYGROUND ↗</a>
         <a class="btn-cream-outline" href="https://llm-master-web.vercel.app" target="_blank" rel="noopener">LLM Career Map ↗</a>
         <a class="btn-cream-outline" href="https://bo-skill-bookshelf.vercel.app/" target="_blank" rel="noopener">Skill Bookshelf ↗</a>
-        <button type="button" class="btn-cream-outline" data-open-palette>⌘K Search All 61</button>
+        <a class="btn-cream-outline" href="https://github.com/wblxr408" target="_blank" rel="noopener">GitHub @wblxr408 ↗</a>
+        <button type="button" class="btn-cream-outline" data-open-palette>⌘K Search All</button>
       </div>
     </div>
   </section>
@@ -779,10 +865,12 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-links">
-          <a href="https://github.com/wblxr408" target="_blank" rel="noopener">GitHub @wblxr408</a>
+          <a href="https://wblxr-profile.vercel.app" target="_blank" rel="noopener">Vercel 主站</a>
+          <a href="https://bo-playground.vercel.app/" target="_blank" rel="noopener">BO'S PLAYGROUND</a>
           <a href="https://llm-master-web.vercel.app" target="_blank" rel="noopener">LLM Career Map</a>
           <a href="https://bo-skill-bookshelf.vercel.app/" target="_blank" rel="noopener">Skill Bookshelf</a>
-          <a href="#repos">All 61 Works</a>
+          <a href="#hub">八股与项目拆解</a>
+          <a href="https://github.com/wblxr408" target="_blank" rel="noopener">GitHub @wblxr408</a>
           <a href="#heroPin">Back to Top ↑</a>
         </div>
         <div class="footer-copy">© 2026 Wang Bo · Southeast University · Building Knowledge Systems</div>
