@@ -64,7 +64,7 @@ const I18N = {
     mfTitle: '从现象追到机制，从模型落到可复现工程。',
     s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
     s06Title: '16 个月真实建仓节律，<span class="red">波峰与波谷</span>一目了然。',
-    s06Lead: '严格按 GitHub API 真实 created_at 建仓日期与外部仓首次提交时间逐月校准（共 56 仓），用竖立连续波形如实呈现 6 个高产波峰与 4 个蓄力波谷——点击任意波峰节点或仓库徽章即可深入检视。',
+    s06Lead: `严格按 GitHub API 真实 created_at 建仓日期与外部仓首次提交时间逐月校准（共 ${ARCHIVE_STATS.totalGitHubRepos} 仓），用竖立连续波形如实呈现 6 个高产波峰与 3 个蓄力波谷——点击任意波峰节点或仓库徽章即可深入检视。`,
     s07Name: 'FIELD NOTES & WRITING',
     s07Title: '工程手记与<span class="red">机制复盘</span>。',
     s07Lead: '把真实踩坑、架构取舍与硬件算子调优沉淀为可验证的文字记录，点击任意手记卡片可直接检视对应源码工程。',
@@ -119,7 +119,7 @@ const I18N = {
     mfTitle: 'Phenomenon to mechanism. Model to reproducible engineering.',
     s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
     s06Title: '16-month creation rhythm: <span class="red">real peaks &amp; troughs</span>.',
-    s06Lead: 'Audited strictly by GitHub API created_at & external first-commit dates across all 56 repos — rendered as a vertical monotone waveform revealing 6 real sprint peaks and 4 quiet consolidation troughs.',
+    s06Lead: `Audited strictly by GitHub API created_at & external first-commit dates across all ${ARCHIVE_STATS.totalGitHubRepos} repos — rendered as a vertical monotone waveform revealing 6 real sprint peaks and 3 quiet consolidation troughs.`,
     s07Name: 'FIELD NOTES & WRITING',
     s07Title: 'Engineering notes & <span class="red">post-mortems</span>.',
     s07Lead: 'Distilling architecture trade-offs, context engineering lessons, and hardware kernel optimization into verifiable technical essays.',
@@ -489,16 +489,16 @@ class CindyWangBoArchive {
         num: '02 // SECURITY',
         icon: '🛡',
         title: { zh: '安全', en: 'Security' },
-        sub: 'A2ABREAK · IFC · WINFSP · SARIF',
+        sub: 'A2ABREAK · HARMONYOS · IFC · WINFSP',
         desc: {
-          zh: 'AgentMonitor 落地 A2ABreak v2.0 18 项控制 + WORM 哈希链 + 四级止损；AWR 实现 ContextVault IFC 自动隔离与 Rust/WinFsp CoW 写保护；ADRS McpPolicyProxy + Skill-Lab L0 静态安全门禁。',
-          en: 'AgentMonitor A2ABreak v2.0 (18 controls) + WORM hash-chain + 4-stage containment; AWR ContextVault IFC + WinFsp CoW; ADRS McpPolicyProxy & Skill-Lab SARIF gate.'
+          zh: 'AgentMonitor 落地 A2ABreak v2.0 18 项控制 + WORM 哈希链；华为鸿蒙 HUAWEI-OS 双进程零信任审计与状态胶囊可靠续接；AWR ContextVault IFC + WinFsp 写隔离与 Skill-Lab SARIF 门禁。',
+          en: 'AgentMonitor A2ABreak v2.0 + WORM hash-chain; HarmonyOS HUAWEI-OS dual-process zero-trust audit & stateful handoff; AWR ContextVault IFC + WinFsp CoW & Skill-Lab SARIF gate.'
         },
         refs: [
           { id: 'agent-monitor', lbl: 'AgentMonitor' },
+          { id: 'huawei-os', lbl: 'HUAWEI-OS 审计' },
           { id: 'agent-workspace-runtime', lbl: 'AWR IFC+CoW' },
-          { id: 'adrs', lbl: 'McpPolicyProxy' },
-          { id: 'skill-lab', lbl: 'SARIF L0' }
+          { id: 'adrs', lbl: 'McpPolicyProxy' }
         ]
       },
       {
@@ -647,10 +647,10 @@ class CindyWangBoArchive {
   renderSystemsAndBento() {
     const lang = this.lang;
     const accessItems = [
+      { id: 'huawei-os', tag: 'HARMONYOS // 42 COMMITS', zh: ['鸿蒙 OS 安全审计与可靠续接', '双进程零信任审计（Protobuf v2/mTLS）+ ArkTS 状态胶囊续执行'], en: ['HarmonyOS Audit & Handoff', 'Zero-trust dual-process audit + ArkTS State Capsule continuation'] },
       { id: 'hicann-ops-blas', tag: 'HUAWEI CANN // C++', zh: ['昇腾 950PR Csyr2 算子', '合入 hicann/ops-blas 官方 BLAS 算子库'], en: ['Ascend 950PR Csyr2', 'Merged into official hicann/ops-blas'] },
       { id: 'ascend-com', tag: 'ICT CHALLENGE // PRIVATE', zh: ['HPCG · CdistGrad · AReaL', '第十一届华为 ICT 挑战赛三赛道性能优化'], en: ['HPCG · CdistGrad · AReaL', '11th Huawei ICT Challenge 3-track perf'] },
-      { id: 'nexus', tag: 'ROS2 UAV // 30 COMMITS', zh: ['NEXUS 厘米级无人机定位', 'FanciSwarm UWB + 视觉 + fcu_core ROS2'], en: ['NEXUS UAV Localization', 'FanciSwarm UWB + Vision + ROS2 fcu_core'] },
-      { id: 'optiz-qwen', tag: 'EDGE VLM // 19 COMMITS', zh: ['optiz-qwen 端侧推理优化', 'Qwen3.5-2B VLM PPU 赛道评测与部署框架'], en: ['optiz-qwen Edge VLM', 'Qwen3.5-2B edge deployment & DNDX harness'] }
+      { id: 'nexus', tag: 'ROS2 UAV // 30 COMMITS', zh: ['NEXUS 厘米级无人机定位', 'FanciSwarm UWB + 视觉 + fcu_core ROS2'], en: ['NEXUS UAV Localization', 'FanciSwarm UWB + Vision + ROS2 fcu_core'] }
     ];
 
     document.getElementById('accessOptions').innerHTML = accessItems.map((it) => `
@@ -668,9 +668,9 @@ class CindyWangBoArchive {
         ids: ['adrs', 'agent-workspace-runtime', 'agent-monitor', 'skill-lab', 'context-rail', 'context-bridge', 'atr', 'waterguard', 'homemind', 'hausragen', 'github-research-agent', 'skill-bookshelf']
       },
       {
-        zh: ['昇腾 CANN 算子与端侧机器人', 'C++ 底层算子、HPCG、无人机 ROS2 与端侧视觉大模型'],
-        en: ['Ascend CANN, HPC & Robotics', 'Ascend C kernels, HPCG, ROS2 UAV localization & edge VLM optimization'],
-        ids: ['hicann-ops-blas', 'hicann-cann-ops-competitions', 'hicann-cann-outreach', 'ascend-com', 'nexus', 'optiz-qwen']
+        zh: ['鸿蒙 OS、昇腾 CANN 算子与端侧机器人', '鸿蒙安全审计与状态胶囊续接、C++ 底层算子、HPCG、无人机 ROS2 与端侧 VLM'],
+        en: ['HarmonyOS, Ascend CANN & Robotics', 'HarmonyOS security audit & handoff, Ascend C kernels, HPCG, ROS2 UAV & edge VLM'],
+        ids: ['huawei-os', 'hicann-ops-blas', 'hicann-cann-ops-competitions', 'hicann-cann-outreach', 'ascend-com', 'nexus', 'optiz-qwen']
       },
       {
         zh: ['软件架构与东南大学 CS 积淀', 'Qt 满分工程、软件体系结构多风格对比与学科笔记'],

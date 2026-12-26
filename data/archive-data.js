@@ -1475,6 +1475,55 @@ export const ENTRIES = [
     }
   },
   {
+    id: 'huawei-os',
+    name: 'HUAWEI-OS · 鸿蒙安全审计与可靠续接',
+    fullName: 'Private · HarmonyOS Distributed Security Audit & Stateful Handoff (HUAWEI-OS)',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'systems',
+    featured: true,
+    language: 'ArkTS / Python',
+    stars: 0,
+    commits: 42,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['HarmonyOS', 'ArkTS', 'Protobuf v2', 'mTLS', 'SQLite Atomic TX', 'ABAC', 'State Capsule', 'Tamper-Evident Audit'],
+    related: ['agent-monitor', 'agent-workspace-runtime', 'harmony-expense', 'context-rail'],
+    arch: `flowchart LR
+    SRC[Source Device · Control Plane] -->|Signed Protobuf v2 + Device Key Pinning| TR[Authenticated Loopback / Handoff Bus]
+    SRC -->|CapsuleBuilder.ets| CAP[System State Capsule · Policy + Risk + Epoch]
+    TR --> TGT[Target Device · Execution Plane]
+    CAP --> TGT
+    TGT -->|Fixed-Order 12-Step Re-Verify & Fail-Closed| EXE[Default-Deny Trusted Executor]
+    EXE --> AUD[Correlated Tamper-Evident Audit Ledgers]`,
+    zh: {
+      title: '华为鸿蒙 OS · 分布式安全审计与状态胶囊可靠续接',
+      subtitle: '控制面/执行面双进程零信任审计（Stage 1–3）+ 跨端任务带状态可靠续接（私有仓 · 脱敏）',
+      summary: '面向华为鸿蒙 OS 操作系统智能创新的系统级治理与流转框架，融合两大核心主线：一是基于确定性 Protobuf v2 签名、mTLS 语义审计、SQLite 原子事务与固定顺序 12 步目标端复核的分布式 Agent 访问控制与防篡改审计（daac / QBit Stage 1–3）；二是面向跨设备 AI/GUI 任务流转的 ArkTS 系统级状态胶囊（State Capsule）与可靠续执行框架，解决接续慢、上下文断裂与跨端治理失效问题。',
+      highlights: [
+        '控制面/执行面双进程零信任闭环：确定性 Protobuf v2 签名信封、设备密钥绑定、一次性用户确认（绑定策略版本/epoch/风险等级）、persist-before-ACK 幂等撤销与 fail-closed 健康锁存',
+        '双端独立防篡改审计账本关联：覆盖源端权限求交、目标端固定顺序复核（结构/重放/设备信任/ABAC/撤销）、受保护 opaque reference 结果隔离与 mTLS 语义审计桥接',
+        '系统级状态胶囊可靠续接（ArkTS 原型）：实现 CapsuleBuilder、CapsuleSerializer、AuditLogger 与 EvidenceExporter，将跨端任务流转从「重做」升级为「带状态续执行」',
+        '4 组可复现实验证据闭环：完成 EXP-001 正常恢复、EXP-002 页面漂移处理、EXP-003A 风险升级重确认与 EXP-003B 身份变更阻断验证（42 commits · 5 条核心分支，本地参考实现与模拟验证口径）'
+      ],
+      contributionNote: '私有系统创新工程核心作者（2026-07-03 建仓，跨 5 分支 42 commits，按隐私规范脱敏展示）'
+    },
+    en: {
+      title: 'HarmonyOS · Distributed Security Audit & Reliable Stateful Handoff',
+      subtitle: 'Dual-Process Zero-Trust Audit Control/Execution Planes + ArkTS State Capsule Continuation (Private · Redacted)',
+      summary: 'A HarmonyOS-oriented systems innovation framework combining two core pillars: (1) zero-trust distributed agent access control & correlated tamper-evident audit ledgers (deterministic Protobuf v2 signing, device-key pinning, SQLite atomic epochs/revocations, fail-closed health latches & mTLS semantic auditing across Stages 1–3), and (2) an ArkTS system-level State Capsule prototype upgrading cross-device task handoff from restart-from-scratch to verifiable stateful continuation.',
+      highlights: [
+        'Control & Execution Plane Zero-Trust Loop: deterministic signed Protobuf v2 envelopes, pinned device keys, one-time risk-bound confirmations, persist-before-ACK revocation & fail-closed persistence latches',
+        'Independent Tamper-Evident Audit Correlation: fixed-order target-side re-verification (replay, trust, signature, ABAC, revocation), opaque-reference result isolation & mTLS semantic audit bridge',
+        'ArkTS State Capsule Continuation: implements CapsuleBuilder, CapsuleSerializer, AuditLogger & EvidenceExporter for resumable cross-device AI/GUI state transfer',
+        '4 Verified Experiment Suites: EXP-001 normal recovery, EXP-002 page drift handling, EXP-003A risk-upgrade re-confirmation & EXP-003B identity-change blocking (42 commits across 5 branches; host-reference/simulated validation scope)'
+      ],
+      contributionNote: 'Core creator of private HarmonyOS systems repo (created Jul 3, 2026 · 42 commits · redacted)'
+    }
+  },
+  {
     id: 'nexus',
     name: 'NEXUS',
     fullName: 'wblxr408/NEXUS',
@@ -2606,15 +2655,15 @@ export const TIMELINE_WAVES = [
   },
   {
     month: '2026.07',
-    count: 0,
-    kind: 'trough',
-    tag: { zh: '▽ 波谷 · ADRS 深挖与备赛蓄力', en: '▽ TROUGH · Deep Iteration' },
-    title: { zh: '无新建公开仓 · 集中打磨 ADRS 与暑期底层备赛', en: 'Deep Iteration on ADRS & Competition Prep' },
+    count: 1,
+    kind: 'normal',
+    tag: { zh: '↗ 鸿蒙 OS 安全与续接', en: '↗ HarmonyOS Security & Handoff' },
+    title: { zh: 'HUAWEI-OS 鸿蒙分布式安全审计与状态胶囊可靠续接（42 commits）', en: 'HUAWEI-OS Distributed Security Audit & Stateful Handoff (42c)' },
     desc: {
-      zh: '零新仓波谷期：将精力收束到 ADRS 崩溃恢复状态机、MCP 策略网关重构及暑期无人机/昇腾算子预研。',
-      en: 'Zero new repos — focused on ADRS crash-safe state machine hardening and systems prep.'
+      zh: '2026-07-03 建仓私有系统创新工程 HUAWEI-OS，7 月内密集推进 42 次提交（5 条分支）：落地控制面/执行面双进程零信任安全审计（Stage 1–3）与 ArkTS 状态胶囊可靠续接 EXP-001~003B 实验。',
+      en: 'Launched private HarmonyOS systems repo HUAWEI-OS on Jul 3, 2026 (42 commits across 5 branches): dual-process zero-trust security audit & ArkTS State Capsule continuation experiments.'
     },
-    repos: []
+    repos: [{ id: 'huawei-os', date: '07-03' }]
   },
   {
     month: '2026.08',
