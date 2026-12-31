@@ -80,8 +80,8 @@ export const DOMAINS = [
   {
     id: 'research',
     color: '#F472B6',
-    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'GraphSci、ASCP / RuleFlow / TapSync 语义依赖、ICMR 多路检索与网络拓扑理解' },
-    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'GraphSci, ASCP/RuleFlow/TapSync semantic consistency, ICMR retrieval & VLM topology understanding' }
+    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'COLT 理论、SECON AirWeave、ICMR 多模态向量湖、CSCWD/ASCP 语义一致与 GraphSci' },
+    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'COLT learning theory, SECON AirWeave, ICMR vector lakes, CSCWD/ASCP consistency & GraphSci' }
   },
   {
     id: 'foundations',
@@ -2008,6 +2008,99 @@ export const ENTRIES = [
      5. RESEARCH LINES & PRIVATE RESEARCH REPOS
      ========================================================================= */
   {
+    id: 'colt-quantile-tracking',
+    name: 'COLT · Online Quantile Tracking',
+    fullName: 'Research Track · COLT 2027 (Learning Theory · Redacted)',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: true,
+    language: 'Research',
+    stars: 0,
+    commits: 0,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['Learning Theory', 'Online Quantile Tracking', 'Minimax Bounds', 'Conformal Prediction', 'Comparison Feedback', 'Lean Formalization'],
+    related: ['secon-airweave', 'icmr-experiments', 'multi-conf-essay'],
+    arch: `flowchart LR
+    FB["Comparison Feedback Bt + Budget K"] --> STAT["Stationary Benchmark BT = c*sqrt(T)"]
+    STAT -->|"Excess <= delta"| COST["Forced sqrt(T)/delta Checks + log(1/delta)^(1/3) Lag"]
+    COST --> PHASE["Variational Lag-Energy · Phase Transition at Ip"]`,
+    zh: {
+      title: 'COLT 2027 · 在线分位数追踪与平稳最优性代价',
+      subtitle: '学习理论研究（匿名送审中 · 脱敏）· 二元比对反馈、硬检查预算 K 与分布漂移适应的精确极小极大权衡',
+      summary: '面向在线校准、共形预测与自适应风险控制，建立二元比对反馈与路径硬检查预算 K 约束下「保护精确平稳最优性」与「适应分布漂移」之间的精确极小极大权衡：去除对数冗余刻画未知总 Kolmogorov 变差 V 的最优速率，证明将归一化平稳超额压至 δ 以内必同时付出 Ω(min{T, √T/δ}) 次检查与 Ω(min{T, log(1/δ)}^(1/3)) 漂移追踪倍数代价，并揭示临界指数 Iₚ 处的最坏漂移几何相变。',
+      highlights: [
+        '精确极小极大速率 R(T,K,V)：统一刻画全反馈速率 max{√T, T^(2/3)·V^(1/3)} 与受限检查代价 T/D、T√(V/D)，完全消除对数冗余',
+        '精确前导常数下界 Bₜ = √(8p(1-p)/π)·√T + O(1)：证明即便在有界密度下 0 检查可保 O(√T) 速率，逼近精确前导常数仍必耗 Θ(min{T, √T/δ}) 次检查',
+        '临界指数 Iₚ 几何相变：经由加权序贯秩检验转化为变分滞后能量问题，Iₚ 以上单次突变即达 1/e 天花板，Iₚ 以下渐进漂移以 Θ(s⁻²) 严格主导 s 次跳变',
+        '严谨形式化纪律：配套 Lean 定理声明映射与独立数学审计，严格隔离已证定理与受限单比特反馈探索边界'
+      ],
+      contributionNote: 'COLT 2027 学习理论主线（匿名送审 · 仅展示脱敏方法与定理结构）'
+    },
+    en: {
+      title: 'COLT 2027 · Stationary Optimality Price in Online Quantile Tracking',
+      subtitle: 'Learning Theory (Under Review · Redacted) · Comparison Feedback, Inspection Budget K & Drift Minimax Tradeoffs',
+      summary: 'Establishes the exact minimax tradeoff between protecting exact stationary optimality and adapting to distribution shift in online quantile tracking under comparison feedback and a hard pathwise budget of at most K inspections, uncovering an explicit constrained minimax curve and a phase transition in worst-case drift geometry.',
+      highlights: [
+        'Exact minimax rate R(T,K,V) for unknown total Kolmogorov variation V and arbitrary budget K without logarithmic overhead',
+        'Sharp stationary constant Bₜ = √(8p(1-p)/π)·√T + O(1): matching Bₜ within δ√T demands Θ(min{T, √T/δ}) inspections even on bounded densities',
+        'Variational lag-energy proof via weighted sequential-rank tests: exposes critical exponent Iₚ separating 1-jump saturation (1/e) from Θ(s⁻²) gradual-drift dominance',
+        'Accompanied by a Lean theorem statement map and disciplined boundary separation for bit-feedback extensions'
+      ],
+      contributionNote: 'COLT 2027 learning-theory track (under double-blind review · redacted summary)'
+    }
+  },
+  {
+    id: 'secon-airweave',
+    name: 'AirWeave (SECON 2027)',
+    fullName: 'Research Track · IEEE SECON 2027 (Wireless Edge FL · Redacted)',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: true,
+    language: 'Python',
+    stars: 0,
+    commits: 0,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['IEEE SECON', 'Multimodal Federated Learning', 'Wireless Uplink Scheduling', 'Paced UDP', 'Rank-1 Compression', 'ARM64 Profiling'],
+    related: ['colt-quantile-tracking', 'icmr-experiments', 'multi-conf-essay'],
+    arch: `flowchart LR
+    DL["Tight Wireless Deadline"] --> ENC["Priority 1: Sensor Encoders + Head"]
+    ENC --> AIR["Remaining Airtime · Paced UDP"]
+    AIR --> BM["Bitmask: Stalest Trunk Blocks (-90% Feedback)"]
+    AIR --> SP["Spec: Quantized Rank-1 (+3.39pp F1, -8.1% Bytes)"]`,
+    zh: {
+      title: 'AirWeave · 无线多模态联邦学习部分更新协同（SECON 2027）',
+      subtitle: '无线边缘系统研究（匿名送审中 · 脱敏）· 截止期感知限速 UDP、Bitmask 块优先与秩-1 频谱更新',
+      summary: '面向紧无线截止期下多模态联邦学习「本地训完却因截断反复丢失稀缺传感器更新」的系统难题，提出交付驱动部分更新协同机制 AirWeave：优先保障传感器编码器与预测头，再将剩余空口时间分配给可独立解码的共享主干更新（Bitmask 块优先与免调度反馈的量化秩-1 因子 Spec），并完成 378 次蜂窝迹回放、ARM64 端侧剖析与真实 Wi-Fi 实测验证。',
+      highlights: [
+        '分层交付与双编解码：优先护航传感器编码器与预测头；Bitmask 将持续反馈开销从 277.1 kB 压缩至 28.8 kB；Spec 无需反馈直接发送量化秩-1 因子更新整块矩阵',
+        '378 次真实蜂窝迹回放（PTB-XL / UCI-HAR / KU-HAR × 9 种蜂窝场景）：Spec 在第 200 轮稀缺模态 macro-F1 领先 Bitmask +3.39 pp（53.55% vs 50.16%），27 组配对胜出 22 组且上行字节再省 8.1%',
+        '实机 Wi-Fi 端到端验证：限速 UDP 协同上传将截止期内零字节交付率从 TCP 的 62–74% 骤降至 0.5–8.1%；5 客户端 PTB-XL 场景下 Bitmask 均在 39.8s 达成 35% 稀缺客户端 F1',
+        '理论与实验闭环：建立共享前缀交付空窗理论界与块误差分解，完成 ARM64 编解码实测，并诚实归档早期 ModalPulse 方案对照负结果'
+      ],
+      contributionNote: 'IEEE SECON 2027 无线边缘协同主线（匿名送审 · 仅展示脱敏系统与实测证据）'
+    },
+    en: {
+      title: 'AirWeave · Delivery-Based Partial-Update Wireless FL (SECON 2027)',
+      subtitle: 'Wireless Edge Systems (Under Review · Redacted) · Paced UDP, Bitmask Blocks & Quantized Rank-1 Updates',
+      summary: 'Tackles repeated wireless deadline truncation in multimodal federated learning that starves shared trunk parameters of scarce sensor updates. Sends sensor encoders and prediction heads first, then uses remaining airtime for independently decodable Bitmask blocks or feedback-free quantized rank-1 Spec updates.',
+      highlights: [
+        'Paced UDP + per-modality delivery tracking: Bitmask cuts continuous feedback from 277.1 kB to 28.8 kB while Spec updates full matrices via quantized rank-1 factors with zero scheduling feedback',
+        'Across 378 cellular trace replays on three sensing datasets, Spec lifts round-200 scarce-only macro-F1 by +3.39 pp over Bitmask (53.55% vs 50.16%), winning 22/27 paired runs with 8.1% fewer uplink bytes',
+        'Live Wi-Fi testbed cuts zero-byte deadline-miss rate from 62–74% (TCP) down to 0.5–8.1%; 5-client PTB-XL Bitmask hits 35% scarce-client F1 across all seeds in 39.8s average',
+        'Complete with lossless shared-prefix gap bounds, ARM64 codec profiling & archived ModalPulse ablation controls'
+      ],
+      contributionNote: 'IEEE SECON 2027 wireless edge research track (under double-blind review · redacted summary)'
+    }
+  },
+  {
     id: 'graphsci',
     name: 'GraphSci',
     fullName: 'Research Track · GraphSci',
@@ -2245,34 +2338,49 @@ export const ENTRIES = [
   },
   {
     id: 'icmr-experiments',
-    name: 'ICMR Four-Route Experiments',
-    fullName: 'Private · ICMR 2027 Multi-Route Evidence Suite',
+    name: 'ICMR 2027 · Multimodal Vector Lakes',
+    fullName: 'Private · ACM ICMR 2027 Nullspace Steering & Four-Route Archive',
     owner: 'Private Archive',
     visibility: 'private',
     role: 'creator',
     domain: 'research',
-    featured: false,
+    featured: true,
     language: 'Python',
     stars: 0,
     commits: 1,
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['Multimedia Retrieval', 'Literature Audit', 'Experimental Design', 'Reproducible Evidence'],
-    related: ['multi-conf-essay', 'adrs', 'agh-plugin-research-workflows'],
+    tech: ['ACM ICMR', 'Multimodal Retrieval', 'FAISS HNSW', 'Nullspace Steering', 'Dual QP', 'Fisher Gating', 'Zero-Reindex'],
+    related: ['colt-quantile-tracking', 'secon-airweave', 'multi-conf-essay', 'adrs'],
+    arch: `flowchart LR
+    Q["Raw Cross-Modal Query q"] --> S1["Stage 1: Σ_T^-1 + Dual QP Nullspace Steering"]
+    S1 -->|"Escapes 99.9% HNSW Island"| ANN["Frozen Unified FAISS HNSW (Zero Re-Index)"]
+    ANN -->|"Top-K (16–32)"| S2["Stage 2: Pooled-Fisher Gate + Raw Cosine (~20µs)"]
+    S2 --> OUT["98.5–100% Oracle Recovery · 12–34× Less Leakage"]`,
     zh: {
-      title: 'ICMR 2027 四路线实验与文献证据库',
-      subtitle: '学术科研私有仓（脱敏）· 多媒体检索方向调研与四路线基线归档',
-      summary: '面向 ACM SIGMM ICMR 2027 的系统性文献调研、反证检索日志、BibTeX 证据库与四路线对照实验归档，强调可复现实验边界与原文溯源。',
-      highlights: ['整合检索日志、文献卡片、反证记录与阶段性实验归档（2026-12）'],
-      contributionNote: '私有科研仓库作者（脱敏展示）'
+      title: 'ICMR 2027 · 统一多模态向量湖双平面零空间转向与图陷阱逃逸',
+      subtitle: '多媒体检索研究（匿名送审中 · 脱敏）· 零重索引零元数据逃逸 FAISS HNSW 模态孤岛图陷阱',
+      summary: '通过直接解剖 14,976 至 1,000,000 向量规模的真实 FAISS HNSW Level-0 邻接图，首次揭示统一多模态向量湖中的「模态孤岛图陷阱」：98.30%–99.998% 源模态顶点零跨模态连边，导致即便 100% 理想元数据预过滤（IDSelector）在 efSearch=1024（10.5–13.9 ms）下 Hit@1 仍坍塌至 0.0%–4.0%。提出无需重索引与元数据列的双平面最大间隔零空间转向，以 ~20 µs/query 开销实现跨 7 大冻结模型家族的近全量恢复与百万级 HNSW 逃逸（同步归档早期四路线对照实验库）。',
+      highlights: [
+        '解剖真实 FAISS Level-0 邻接图发现「模态孤岛图陷阱」：98.30%–99.998% 源顶点缺失跨模态出边，阐明为何原生元数据预过滤在冻结混合向量湖上彻底失灵',
+        'Stage 1 目标零空间转向：仅用目标协方差 Σₜ 最小化目标流形排序畸变（Theorem 1），并以侵入校准对偶二次规划推广至 M≥3 异构复合查询（Theorem 2）',
+        'Stage 2 混合 Fisher 联合门控与原余弦无损还原：仅在 Top-K（K=16–32）候选上以 ~20 µs/query 完成过滤与原始余弦恢复（Corollary 3），无需成对标注',
+        '实证覆盖 7 大冻结模型家族（含 7B 指令多模态大模型 VLM2Vec-Qwen2VL-7B 与音文 CLAP）：98.5%–100.0% 过滤理想恢复、真实四模态湖视觉泄漏降 12×–34×、1M 规模延迟降 1.6×–2.7×'
+      ],
+      contributionNote: 'ACM ICMR 2027 多媒体检索主线（匿名送审 · 私有仓脱敏展示，含早期四路线基线归档）'
     },
     en: {
-      title: 'ICMR 2027 Four-Route Experiments',
-      subtitle: 'Private Research Archive (Redacted) · Multimedia Retrieval Literature & Baselines',
-      summary: 'Structured ACM SIGMM ICMR 2027 literature audit, falsification search logs, BibTeX provenance archive, and four-route experimental foundation.',
-      highlights: ['Combines evidence cards, counter-evidence search logs & reproducible baseline archives'],
-      contributionNote: 'Private research repo author (redacted showcase)'
+      title: 'ICMR 2027 · Dual-Plane Nullspace Steering for Unified Multimodal Vector Lakes',
+      subtitle: 'Multimedia Retrieval (Under Review · Redacted) · Zero-Reindex Escape from FAISS HNSW Modality-Island Trapping',
+      summary: 'Direct level-0 adjacency anatomy on real FAISS HNSW indices (14,976 to 1,000,000 vectors) uncovers Modality-Island Graph Trapping: 98.30%–99.998% of source vertices have zero level-0 edges crossing into the target modality, causing even 100% oracle IDSelector pre-filtering to collapse to 0.0%–4.0% Hit@1. Introduces zero-reindex, zero-metadata Dual-Plane Max-Margin Nullspace Steering achieving 98.5%–100.0% oracle recovery in ~20 µs/query (alongside earlier 4-route baseline archive).',
+      highlights: [
+        'Uncovers Modality-Island Graph Trapping on real 14.9K–1M FAISS HNSW graphs (98.30%–99.998% zero cross-modal level-0 edges)',
+        'Stage 1 minimizes target-manifold distortion using target covariance Σₜ alone (Theorem 1), extended to M≥3 composite lakes via intrusion-calibrated dual QP (Theorem 2)',
+        'Stage 2 filters only top-K (16–32) candidates with pooled-covariance Fisher union gates & exact raw-cosine restoration in ~20 µs/query without paired labels (Corollary 3)',
+        '98.5%–100.0% filtered-oracle recovery across 7 frozen model families (incl. 7B MLLMs & CLAP), 12×–34× lower visual leakage in a 4-modality lake & 1.6×–2.7× lower latency at 1M scale'
+      ],
+      contributionNote: 'ACM ICMR 2027 multimedia retrieval track (under double-blind review · redacted private archive)'
     }
   },
   {

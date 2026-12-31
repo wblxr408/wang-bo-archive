@@ -385,8 +385,8 @@ export function initCindyMotion(getPromptText) {
         { id: 'cinSlats', lbl: '03 → 04 SHUTTER SLATS' },
         { id: 'cinDiamond', lbl: '04 → 05 DIAMOND PRISM' },
         { id: 'cinGate', lbl: '05 → 06 FILM GATE' },
-        { id: 'cinViewfinder', lbl: '07 → 08 VIEWFINDER HUB' },
-        { id: 'hub', lbl: '08 PLAYGROUND & NOTES' }
+        { id: 'cinViewfinder', lbl: '06 → 07 VIEWFINDER HUB' },
+        { id: 'hub', lbl: '07 PLAYGROUND & NOTES' }
       ];
       let nextIdx = 0;
       for (let i = 0; i < stops.length; i++) {

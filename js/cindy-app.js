@@ -4,12 +4,13 @@
  * + 5 research tracks (59 total) with full ZH/EN bilingual switching, chamfered Dossier modal,
  * local lazy Mermaid architecture renderer, ⌘K command palette, and hero click-to-glitch swap.
  */
-import { ARCHIVE_STATS, DOMAINS, ENTRIES, LANG_COLORS, PROFILE, TIMELINE_WAVES, WRITING } from '../data/archive-data.js';
+import { ARCHIVE_STATS, DOMAINS, ENTRIES, LANG_COLORS, PROFILE, WRITING } from '../data/archive-data.js';
 import { BAGU_TRACKS, INTERVIEW_NOTES, PLAYGROUND_PORTAL, TEARDOWN_NOTES, TEARDOWN_TRACKS } from '../data/notes-data.js';
 import { FIELD_HANDBOOKS, SEVEN_STACK_SPECS } from '../data/handbooks-data.js';
 import { initCindyMotion, initHarnessDeckHop } from './cindy-fx.js';
 
 let mermaidPromise = null;
+let mermaidReady = false;
 function loadMermaid() {
   if (window.mermaid) return Promise.resolve(window.mermaid);
   if (mermaidPromise) return mermaidPromise;
@@ -32,7 +33,7 @@ function esc(str) {
 
 const I18N = {
   zh: {
-    nav: ['代表工程', '七件套架构', '系统与算子', `全量 ${ARCHIVE_STATS.totalEntries} 仓`, '科研主线', '建仓波形', '六大手册', '游乐场·笔记'],
+    nav: ['代表工程', '七件套架构', '系统与算子', `全量 ${ARCHIVE_STATS.totalEntries} 仓`, '科研主线', '六大手册', '游乐场·笔记'],
     navCta: `检索 ${ARCHIVE_STATS.totalGitHubRepos} 仓库`,
     heroTag: 'CONSIDER IT BUILT · AI-NATIVE SYSTEMS ARCHITECT',
     heroTitlePre: '造系统，不止',
@@ -59,13 +60,10 @@ const I18N = {
     s04Lead: '覆盖全部自有公开仓、外部上游贡献、脱敏核心系统与科研主线——按领域、可见性或关键词毫秒级检索，点击任意行展开完整架构弹窗。',
     searchPh: '搜索七件套、六大手册、语言或组织（如 AWR / ADRS / AgentMonitor / HUAWEI-OS / Ascend / Hot100）...',
     s05Name: 'RESEARCH TRACKS',
-    s05Title: '从现象追到底层机制的<span class="red">五条科研主线</span>。',
-    s05Lead: '不堆叠表面功能，持续追问两个根问题：知识如何被结构化发现，隐式规则依赖如何在动态环境中维持语义一致。',
+    s05Title: '从理论下界到真实系统的<span class="red">九条科研主线</span>。',
+    s05Lead: '横跨学习理论（COLT 在线分位数追踪）、无线边缘联邦学习（SECON AirWeave）、多模态向量湖检索（ICMR 零空间转向）、语义一致性（CSCWD RuleFlow / TapSync / ASCP）与知识发现操作系统（GraphSci）。',
     mfKicker: 'ENGINEERING MANIFESTO // DETERMINISTIC SYSTEMS',
     mfTitle: '不靠 Prompt 祈祷，靠确定性系统兜底。',
-    s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
-    s06Title: '16 个月建仓脉冲：<span class="red">真实波峰与蓄力波谷</span>。',
-    s06Lead: `严格按 GitHub API 真实 created_at 建仓日期与外部仓首次提交时间逐月校准（共 ${ARCHIVE_STATS.totalGitHubRepos} 仓），用竖立连续波形如实呈现 6 个高产波峰与 3 个蓄力波谷——点击任意波峰节点或仓库徽章即可深入检视。`,
     s07Name: 'ORIGINAL FIELD HANDBOOKS',
     s07Title: '六部原创<span class="red">实战工程手册</span> · 目录与概要预览。',
     s07Lead: '把一线工程落地、底层算子调优、校招核心原理与复杂现场交付沉淀为六册体系化原典（Agent · Java 后端 · AI 大模型 · 算子开发 · Hot 100 · FDE）。下方开放各册核心主张、内容概要与完整章节目录大纲预览。',
@@ -78,7 +76,7 @@ const I18N = {
     faqTitle: '关于这份档案的<span class="red">常见问题</span>。',
     faqs: [
       ['01', `为什么这里收录了 ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库 + ${ARCHIVE_STATS.researchTracks} 条研究线？`, `本档案全面核验了 GitHub 账号 wblxr408（含早期别名 Wblxr）下的全部 ${ARCHIVE_STATS.ownPublicRepos} 个自有原创公开仓、${ARCHIVE_STATS.externalPublicRepos} 个外部组织/团队实际提交仓（含 AgnesAI-Labs/agh-plugin-market 18 commits / 19 PRs 与华为昇腾 hicann 3 个 C++ 算子仓），并完整纳入 ${ARCHIVE_STATS.privateRepos} 个本机私有/在研核心工程（含最新 AgentMonitor、Skill-Lab V11、AWR）与 ${ARCHIVE_STATS.researchTracks} 条科研主线。`],
-      ['02', '私有仓库（PRIVATE）卡片为什么没有 GitHub 链接？', '涉及核心在研基础设施（AgentMonitor 系统级 EDR、Skill-Lab SkillScope V11、AWR 工作区虚拟化引擎）、参赛工程（华为 ICT 挑战赛、2027 4C、《灯影守望》）与团队科研（SRTP 网络拓扑、ICMR 2027）的 9 个工程保持私有，本页严格按脱敏规范展示架构简介与核验成果，绝不暴露私有链接或敏感路径。'],
+      ['02', '私有仓库（PRIVATE）卡片为什么没有 GitHub 链接？', `涉及核心在研基础设施（AgentMonitor 系统级 EDR、Skill-Lab SkillScope V11、AWR 工作区虚拟化引擎、HUAWEI-OS）、参赛工程（华为 ICT 挑战赛、2027 4C、《灯影守望》）与团队科研（SRTP 网络拓扑、ICMR 2027）的 ${ARCHIVE_STATS.privateRepos} 个工程保持私有，本页严格按脱敏规范展示架构简介与核验成果，绝不暴露私有链接或敏感路径。`],
       ['03', '首页人物头像可以交互吗？', '可以！直接点击首页右侧的人物立绘，即可触发与 cindy.app 一致的 10 步 RGB 故障扫描切换动效，在「红蓝轮廓光主态（WANG BO // READY）」与「高对比深红异态（WANG BO // ALTER EGO）」之间切换。'],
       ['04', '翻页的红色带子拉扯动效怎么触发？', '在首页向下滚动鼠标滚轮（或直接点击红色主按钮 / 底部 SCROLL），字母右侧的红色光标方块会先横向射出变成斜切红带并跑马滚动，随后上下边缘撕开拉扯铺满全屏，呈现 7 行交错文字、实时 EXEC 进度 HUD 与盖章大字，再无缝切入下方的斜切速度感应横幅与奶油纸内容区。'],
       ['05', 'Agnes Harness 生态的 19 个仓库分别是什么？', '包括向官方市场 AgnesAI-Labs/agh-plugin-market 提交的 18 次合并提交 / 19 个 PR，以及 18 个独立开源的原创插件仓：涵盖 3D 山门壁纸、桌面宠物、视频分镜工坊、离线知识图谱、三级质性访谈工作台、Basic Memory MCP 桥接、安全审计（ARTEX/BugHunter）、文档对账与研究/求职工作流。'],
@@ -87,7 +85,7 @@ const I18N = {
     palPh: '输入仓库名、技术栈（AgentMonitor / Skill-Lab / Ascend / Agnes / Rust）或快速跳转...'
   },
   en: {
-    nav: ['Flagship', '7-System Stack', 'Systems', `All ${ARCHIVE_STATS.totalEntries}`, 'Research', 'Waveform', '6 Handbooks', 'Playground & Wiki'],
+    nav: ['Flagship', '7-System Stack', 'Systems', `All ${ARCHIVE_STATS.totalEntries}`, 'Research', '6 Handbooks', 'Playground & Wiki'],
     navCta: `Explore ${ARCHIVE_STATS.totalGitHubRepos} Repos`,
     heroTag: 'CONSIDER IT BUILT · AI-NATIVE SYSTEMS ARCHITECT',
     heroTitlePre: 'Build Systems. ',
@@ -114,13 +112,10 @@ const I18N = {
     s04Lead: 'Filter instantaneously by domain, visibility, or keyword across owned public repos, upstream OSS PRs, redacted core runtimes, and research tracks.',
     searchPh: 'Search 7-system stack, 6 handbooks, languages or orgs (AWR / ADRS / HUAWEI-OS / Hot100 / FDE)...',
     s05Name: 'RESEARCH TRACKS',
-    s05Title: 'Five long-horizon <span class="red">first-principles tracks</span>.',
-    s05Lead: 'Asking two foundational questions: how structured graphs drive discovery, and how hidden rule dependencies stay consistent under dynamic execution.',
+    s05Title: 'Nine research tracks from <span class="red">theory to systems</span>.',
+    s05Lead: 'Spanning online learning theory (COLT), wireless multimodal federated learning (SECON AirWeave), zero-reindex multimodal vector lakes (ICMR), TAP semantic consistency (CSCWD/ASCP), and knowledge discovery (GraphSci).',
     mfKicker: 'ENGINEERING MANIFESTO // DETERMINISTIC SYSTEMS',
     mfTitle: 'Stop praying to prompts. Back agents with deterministic systems.',
-    s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
-    s06Title: '16-month creation pulse: <span class="red">real peaks &amp; troughs</span>.',
-    s06Lead: `Audited strictly by GitHub API created_at & external first-commit dates across all ${ARCHIVE_STATS.totalGitHubRepos} repos — rendered as a vertical monotone waveform revealing 6 real sprint peaks and 3 quiet consolidation troughs.`,
     s07Name: 'ORIGINAL FIELD HANDBOOKS',
     s07Title: 'Six original <span class="red">engineering handbooks</span> · TOC previews.',
     s07Lead: 'Distilling production agent runtimes, Java backend internals, LLM inference, Ascend C kernels, Algorithms Hot 100, and FDE field delivery into six structured monographs. Preview titles, overviews, and full chapter outlines below.',
@@ -149,8 +144,6 @@ class CindyWangBoArchive {
     this.charaAlt = false;
     this.activePillar = null;
     this.activeStackId = 'agent-workspace-runtime';
-    this.waveScale = 'sqrt';
-    this.activeWaveMonth = '2026.11';
     this.baguTrack = 'all';
     this.teardownTrack = 'all';
     this.filter = { q: '', domain: 'all', vis: 'all', sort: 'updated' };
@@ -240,13 +233,7 @@ class CindyWangBoArchive {
     document.getElementById('mfTitle').textContent = this.t('mfTitle');
     this.renderManifestoCards();
 
-    // Section 06: Timeline
-    document.getElementById('s06Name').textContent = this.t('s06Name');
-    document.getElementById('s06Title').innerHTML = this.t('s06Title');
-    document.getElementById('s06Lead').textContent = this.t('s06Lead');
-    this.renderTimeline();
-
-    // Section 07: Six Original Field Handbooks (TOC Preview) + 4 Field Monographs
+    // Section 06: Six Original Field Handbooks (TOC Preview) + 4 Field Monographs
     document.getElementById('s07Name').textContent = this.t('s07Name');
     document.getElementById('s07Title').innerHTML = this.t('s07Title');
     document.getElementById('s07Lead').textContent = this.t('s07Lead');
@@ -955,12 +942,23 @@ class CindyWangBoArchive {
 
   renderResearchRows() {
     const lang = this.lang;
-    const ids = ['graphsci', 'ascp', 'ruleflow', 'tapsync', 'agent-re', 'srtp-topology', 'icmr-experiments'];
+    const ids = [
+      'colt-quantile-tracking',
+      'secon-airweave',
+      'icmr-experiments',
+      'ruleflow',
+      'tapsync',
+      'ascp',
+      'graphsci',
+      'srtp-topology',
+      'agent-re'
+    ];
     document.getElementById('researchList').innerHTML = ids.map((id, i) => {
       const e = ENTRIES.find((x) => x.id === id);
+      if (!e) return '';
       return `
         <article class="trust-row" data-open-entry="${esc(e.id)}">
-          <div class="tr-num">0${i + 1}</div>
+          <div class="tr-num">${String(i + 1).padStart(2, '0')}</div>
           <div class="tr-body">
             <h3>${esc(e[lang].title)} ${e.visibility === 'private' ? '<span class="rw-tag priv" style="vertical-align:middle;margin-left:6px">PRIVATE</span>' : ''}</h3>
             <p>${esc(e[lang].subtitle)}</p>
@@ -980,182 +978,6 @@ class CindyWangBoArchive {
         <p>${esc(p.desc)}</p>
       </div>
     `).join('');
-  }
-
-  renderTimeline() {
-    const lang = this.lang;
-    const sqrtBtn = document.getElementById('waveScaleSqrt');
-    const linBtn = document.getElementById('waveScaleLin');
-    if (sqrtBtn) {
-      sqrtBtn.textContent = lang === 'zh' ? '平滑波幅 √N' : 'Balanced √N';
-      sqrtBtn.classList.toggle('active', this.waveScale === 'sqrt');
-    }
-    if (linBtn) {
-      linBtn.textContent = lang === 'zh' ? '线性比例 1:1' : 'Linear 1:1';
-      linBtn.classList.toggle('active', this.waveScale === 'linear');
-    }
-
-    const statsEl = document.getElementById('waveStats');
-    if (statsEl) {
-      const peaks = TIMELINE_WAVES.filter((w) => w.kind === 'peak' || w.kind === 'super').length;
-      const troughs = TIMELINE_WAVES.filter((w) => w.kind === 'trough').length;
-      const total = TIMELINE_WAVES.reduce((s, w) => s + w.count, 0);
-      statsEl.innerHTML = lang === 'zh' ? `
-        <div class="ws-box"><span>SUPER PEAK</span><strong>2026.11 · 20 仓</strong></div>
-        <div class="ws-box"><span>PEAKS / TROUGHS</span><strong>${peaks} 波峰 · ${troughs} 波谷</strong></div>
-        <div class="ws-box"><span>TIME SPAN</span><strong>16 个连续自然月</strong></div>
-        <div class="ws-box"><span>VERIFIED SUM</span><strong>${total} 仓建仓核验</strong></div>
-      ` : `
-        <div class="ws-box"><span>SUPER PEAK</span><strong>2026.11 · 20 Repos</strong></div>
-        <div class="ws-box"><span>PEAKS / TROUGHS</span><strong>${peaks} Peaks · ${troughs} Troughs</strong></div>
-        <div class="ws-box"><span>TIME SPAN</span><strong>16 Calendar Months</strong></div>
-        <div class="ws-box"><span>VERIFIED SUM</span><strong>${total} Verified Repos</strong></div>
-      `;
-    }
-
-    const listEl = document.getElementById('timelineList');
-    if (!listEl) return;
-    listEl.innerHTML = TIMELINE_WAVES.map((w) => `
-      <div class="wave-row ${w.kind} ${this.activeWaveMonth === w.month ? 'active' : ''}" data-wave-month="${esc(w.month)}">
-        <div class="wr-top">
-          <div class="wr-left">
-            <span class="wr-month">${esc(w.month)}</span>
-            <span class="wr-badge ${w.kind}">${esc(w.tag[lang])}</span>
-          </div>
-          <span class="wr-num">${w.count > 0 ? `+${w.count} ${lang === 'zh' ? '仓' : 'REPOS'}` : (lang === 'zh' ? '0 新仓 · 沉淀' : '0 · TROUGH')}</span>
-        </div>
-        <div class="wr-title">${esc(w.title[lang])}</div>
-        ${w.repos.length ? `
-          <div class="tl-tags">
-            ${w.repos.map((item) => {
-              const r = ENTRIES.find((x) => x.id === item.id);
-              if (!r) return '';
-              return `<button type="button" data-open-entry="${esc(r.id)}">${r.visibility === 'private' ? '🔒 ' : ''}${esc(r.name)} <em>${esc(item.date)}</em></button>`;
-            }).join('')}
-            ${w.extraCount ? `<button type="button" class="tl-more" data-filter-agnes>${esc(w.extraLabel[lang])} ↗</button>` : ''}
-          </div>
-        ` : ''}
-      </div>
-    `).join('');
-
-    this.renderWaveFocusCard();
-    requestAnimationFrame(() => this.drawVerticalWaveSvg());
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => this.drawVerticalWaveSvg());
-    }
-    if (!this._waveRO && window.ResizeObserver && listEl) {
-      this._waveRO = new ResizeObserver(() => this.drawVerticalWaveSvg());
-      this._waveRO.observe(listEl);
-    }
-  }
-
-  renderWaveFocusCard() {
-    const lang = this.lang;
-    const card = document.getElementById('waveFocusCard');
-    if (!card) return;
-    const w = TIMELINE_WAVES.find((x) => x.month === this.activeWaveMonth) || TIMELINE_WAVES[TIMELINE_WAVES.length - 2];
-    card.innerHTML = `
-      <div class="wfc-head">
-        <span>${esc(w.month)} // ${esc(w.tag[lang])}</span>
-        <span>${w.count} ${lang === 'zh' ? '仓' : 'REPOS'}</span>
-      </div>
-      <h4>${esc(w.title[lang])}</h4>
-      <p>${esc(w.desc[lang])}</p>
-    `;
-  }
-
-  drawVerticalWaveSvg() {
-    const axisCol = document.getElementById('waveAxisCol');
-    const listEl = document.getElementById('timelineList');
-    if (!axisCol || !listEl) return;
-    const rows = [...listEl.querySelectorAll('.wave-row')];
-    if (!rows.length) return;
-
-    const totalH = Math.max(400, listEl.offsetHeight);
-    const colW = Math.max(90, axisCol.clientWidth || 186);
-    const baseX = 16;
-    const maxAmp = Math.max(40, colW - 56);
-    const maxCount = Math.max(...TIMELINE_WAVES.map((w) => w.count), 1);
-
-    // Map each row's exact vertical midpoint to (x, y)
-    const pts = rows.map((row, idx) => {
-      const w = TIMELINE_WAVES[idx];
-      const y = row.offsetTop + row.offsetHeight * 0.5;
-      const ratio = this.waveScale === 'linear'
-        ? (w.count / maxCount)
-        : (Math.sqrt(w.count) / Math.sqrt(maxCount));
-      const x = baseX + ratio * maxAmp;
-      return { x, y, w };
-    });
-
-    // Fritsch-Carlson Monotone Cubic Hermite Spline along Y (zero negative overshoot at 0-repo troughs!)
-    const n = pts.length;
-    const d = [];
-    for (let i = 0; i < n - 1; i++) {
-      const dy = Math.max(1, pts[i + 1].y - pts[i].y);
-      d.push((pts[i + 1].x - pts[i].x) / dy);
-    }
-    const m = new Array(n).fill(0);
-    m[0] = d[0] || 0;
-    m[n - 1] = d[n - 2] || 0;
-    for (let i = 1; i < n - 1; i++) {
-      if (d[i - 1] * d[i] <= 0) m[i] = 0;
-      else m[i] = (d[i - 1] + d[i]) * 0.5;
-    }
-    for (let i = 0; i < n - 1; i++) {
-      if (Math.abs(d[i]) < 1e-6) {
-        m[i] = 0;
-        m[i + 1] = 0;
-      } else {
-        const a = m[i] / d[i];
-        const b = m[i + 1] / d[i];
-        const s = Math.hypot(a, b);
-        if (s > 3) {
-          const t = 3 / s;
-          m[i] = t * a * d[i];
-          m[i + 1] = t * b * d[i];
-        }
-      }
-    }
-
-    let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-    for (let i = 0; i < n - 1; i++) {
-      const dy = pts[i + 1].y - pts[i].y;
-      const cp1y = pts[i].y + dy / 3;
-      const cp1x = Math.max(baseX, pts[i].x + (m[i] * dy) / 3);
-      const cp2y = pts[i + 1].y - dy / 3;
-      const cp2x = Math.max(baseX, pts[i + 1].x - (m[i + 1] * dy) / 3);
-      lineD += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${pts[i + 1].x.toFixed(1)} ${pts[i + 1].y.toFixed(1)}`;
-    }
-    const areaD = `M ${baseX} ${pts[0].y.toFixed(1)} L ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)} ${lineD.slice(lineD.indexOf('C'))} L ${baseX} ${pts[n - 1].y.toFixed(1)} Z`;
-
-    const gridXs = [0.25, 0.5, 0.75, 1].map((f) => (baseX + f * maxAmp).toFixed(1));
-    axisCol.innerHTML = `
-      <svg class="wave-svg" viewBox="0 0 ${colW} ${totalH}" width="${colW}" height="${totalH}" aria-label="Vertical repository creation waveform">
-        <defs>
-          <linearGradient id="waveFillGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="rgba(244,61,63,0.10)"/>
-            <stop offset="55%" stop-color="rgba(244,61,63,0.28)"/>
-            <stop offset="100%" stop-color="rgba(244,61,63,0.52)"/>
-          </linearGradient>
-        </defs>
-        ${gridXs.map((gx) => `<line class="wave-gridline" x1="${gx}" y1="6" x2="${gx}" y2="${totalH - 6}"/>`).join('')}
-        <line class="wave-baseline" x1="${baseX}" y1="6" x2="${baseX}" y2="${totalH - 6}"/>
-        <path class="wave-area" d="${areaD}"/>
-        <path class="wave-line" d="${lineD}"/>
-        ${pts.map(({ x, y, w }) => {
-          const isPeak = w.kind === 'peak' || w.kind === 'super';
-          const isActive = w.month === this.activeWaveMonth;
-          const r = w.kind === 'super' ? 6.5 : isPeak ? 5.2 : w.kind === 'trough' ? 3.6 : 4.2;
-          return `
-            <line class="wave-leader" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${colW}" y2="${y.toFixed(1)}"/>
-            ${(isPeak || isActive) ? `<circle class="wave-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + 4.5).toFixed(1)}"/>` : ''}
-            <circle class="wave-dot ${w.kind}" data-wave-month="${esc(w.month)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>
-            <text class="wave-count-lbl ${w.kind}" x="${Math.min(colW - 22, x + 9).toFixed(1)}" y="${(y + 3.5).toFixed(1)}">${w.count > 0 ? `+${w.count}` : '0'}</text>
-          `;
-        }).join('')}
-      </svg>
-    `;
   }
 
   renderHandbooks() {
@@ -1541,32 +1363,6 @@ class CindyWangBoArchive {
       this.renderRepoRows();
     });
 
-    // Vertical Waveform Timeline scale toggle, month focus & Agnes jump
-    document.addEventListener('click', (e) => {
-      const scaleBtn = e.target.closest('[data-wave-scale]');
-      if (scaleBtn) {
-        this.waveScale = scaleBtn.dataset.waveScale;
-        this.renderTimeline();
-        return;
-      }
-      if (e.target.closest('[data-filter-agnes]')) {
-        this.filter.domain = 'agnes';
-        this.filter.vis = 'all';
-        this.renderRepoFilters();
-        this.renderRepoRows();
-        document.getElementById('repos')?.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      const waveHit = e.target.closest('[data-wave-month]');
-      if (waveHit && !e.target.closest('[data-open-entry]')) {
-        this.activeWaveMonth = waveHit.dataset.waveMonth;
-        document.querySelectorAll('.wave-row').forEach((r) => r.classList.toggle('active', r.dataset.waveMonth === this.activeWaveMonth));
-        this.renderWaveFocusCard();
-        this.drawVerticalWaveSvg();
-      }
-    });
-    window.addEventListener('resize', () => this.drawVerticalWaveSvg(), { passive: true });
-
     // Global open dossier modal, 7-system deep dive switcher, handbook TOC, note readers & palette
     document.addEventListener('click', (e) => {
       const stackBtn = e.target.closest('[data-select-stack]');
@@ -1728,25 +1524,30 @@ class CindyWangBoArchive {
     history.replaceState(null, '', `#repo/${e.id}`);
 
     if (e.arch) {
+      const node = dialog.querySelector('#modalMermaid');
       try {
         const mermaid = await loadMermaid();
-        mermaid.initialize({
-          startOnLoad: false,
-          theme: 'base',
-          securityLevel: 'loose',
-          flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
-          themeVariables: {
-            primaryColor: '#16151e',
-            primaryBorderColor: '#f43d3f',
-            primaryTextColor: '#f3ede2',
-            lineColor: '#a9c6e8',
-            secondaryColor: '#0f0e15',
-            edgeLabelBackground: '#16151e'
-          }
-        });
-        const node = document.getElementById('modalMermaid');
-        if (node) await mermaid.run({ nodes: [node] });
-      } catch {}
+        if (!mermaidReady) {
+          mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            securityLevel: 'loose',
+            flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+            themeVariables: {
+              primaryColor: '#16151e',
+              primaryBorderColor: '#f43d3f',
+              primaryTextColor: '#f3ede2',
+              lineColor: '#a9c6e8',
+              secondaryColor: '#0f0e15',
+              edgeLabelBackground: '#16151e'
+            }
+          });
+          mermaidReady = true;
+        }
+        if (node && node.isConnected) await mermaid.run({ nodes: [node] });
+      } catch (err) {
+        console.error('Mermaid render error:', err);
+      }
     }
   }
 

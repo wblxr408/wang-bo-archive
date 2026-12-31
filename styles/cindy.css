@@ -1412,17 +1412,20 @@ img { display: block; max-width: 100%; }
   transform: scale(calc(1.16 - var(--dia-text-op, 0) * 0.16));
 }
 
-/* --- T5: ANAMORPHIC CINEMA LETTERBOX GATE (05/Manifesto -> 06) --- */
+/* --- T5: ANAMORPHIC CINEMA LETTERBOX GATE (05/Manifesto Red -> 06 Handbooks Ink) --- */
 .cin-gate {
-  background: var(--cream);
-  color: var(--fg-cream);
+  background:
+    radial-gradient(rgba(243, 237, 226, 0.08) 1px, transparent 1.5px),
+    var(--ink);
+  background-size: 20px 20px;
+  color: var(--fg-ink);
 }
 .gate-bar {
   position: absolute;
   left: 0;
   right: 0;
   height: 52%;
-  background: var(--ink);
+  background: var(--red);
   z-index: 4;
   display: flex;
   align-items: center;
@@ -1431,21 +1434,22 @@ img { display: block; max-width: 100%; }
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.16em;
-  color: rgba(243, 237, 226, 0.55);
+  color: rgba(15, 14, 21, 0.82);
+  font-weight: 700;
   will-change: transform;
 }
 .gate-top {
   top: 0;
   align-items: flex-end;
   padding-bottom: 24px;
-  border-bottom: 3px solid var(--red);
+  border-bottom: 3px solid var(--ink);
   transform: translate3d(0, calc(var(--gate-open, 0) * -102%), 0);
 }
 .gate-bot {
   bottom: 0;
   align-items: flex-start;
   padding-top: 24px;
-  border-top: 3px solid var(--red);
+  border-top: 3px solid var(--ink);
   transform: translate3d(0, calc(var(--gate-open, 0) * 102%), 0);
 }
 .gate-sprockets {
@@ -1455,11 +1459,11 @@ img { display: block; max-width: 100%; }
 .gate-sprockets i {
   width: 14px;
   height: 8px;
-  border: 1px solid rgba(244, 61, 63, 0.65);
+  border: 1.5px solid rgba(15, 14, 21, 0.72);
   display: inline-block;
 }
 .cin-gate .cin-title-box {
-  color: var(--fg-cream);
+  color: var(--fg-ink);
   opacity: var(--gate-text-op, 0);
   transform: scale(calc(0.92 + var(--gate-text-op, 0) * 0.08));
 }
