@@ -80,8 +80,8 @@ export const DOMAINS = [
   {
     id: 'research',
     color: '#F472B6',
-    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'COLT 理论、SECON AirWeave、ICMR 向量湖、ICME 三篇多媒体研究、CSCWD/ASCP 与 GraphSci' },
-    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'COLT theory, SECON AirWeave, ICMR vector lakes, 3 ICME multimedia papers, CSCWD/ASCP & GraphSci' }
+    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'COLT、SECON AirWeave、ICMR 向量湖、ICME 三篇、CSCWD 无人机主动巡检与语义一致、GraphSci' },
+    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'COLT, SECON AirWeave, ICMR vector lakes, 3 ICME papers, CSCWD UAV inspection & TAP consistency, GraphSci' }
   },
   {
     id: 'foundations',
@@ -2236,6 +2236,53 @@ export const ENTRIES = [
         'Audits real stratified human noise: global quotas lift accuracy across all 6/6 SigLIP noisy panels while separating recognition accuracy from ECE calibration'
       ],
       contributionNote: 'IEEE ICME 2027 research track (3 of 3 ICME papers · Noisy Few-Shot Reconstruction)'
+    }
+  },
+  {
+    id: 'lightweight-uav-active-inspection',
+    name: 'Lightweight UAV Active Inspection',
+    fullName: 'Private · CSCWD 2027 UAV Active Identification & Abstention',
+    owner: 'Private Archive',
+    visibility: 'private',
+    role: 'creator',
+    domain: 'research',
+    featured: true,
+    language: 'Python',
+    stars: 0,
+    commits: 3,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['CSCWD', 'ROS 2 Humble', 'Gazebo 11', 'IMU/GNSS/UWB Fusion', 'NLOS Filtering', 'Next-Best-View', 'Selective Abstention'],
+    related: ['nexus', 'srtp-topology', 'ruleflow', 'secon-airweave'],
+    arch: `flowchart LR
+    REF["Reference Image + 1.25s / 10cm Bound"] --> MATCH["Panel-Masked Wear Matching"]
+    MATCH --> FUSE["NLOS & Maneuver-Aware IMU/GNSS/UWB Filter"]
+    FUSE -->|"<=1 Feasible NBV"| CHECK["Dual Independent Identity & Pose Checks"]
+    CHECK --> OUT["92.1–95.0% Recall · 0 False Accepts / Safe Abstain"]`,
+    zh: {
+      title: 'CSCWD 2027 · 轻量无人机带拒识的主动目标识别与定位',
+      subtitle: '具身无人机视觉巡检研究 · 面板掩码磨损匹配、NLOS 融合滤波、单步 NBV 与双独立拒识校准',
+      summary: '面向严格时限（1.25 s）与误差上界（10 cm）下的轻量无人机视觉巡检难题：针对同型号目标仅在被遮挡表面磨损处有差异、机动引入位姿漂移叠加 GNSS/UWB 非视距（NLOS）噪声以及视觉误配与位姿漂移相互污染阈值的三重耦合挑战，提出纯 CPU 机载主动巡检闭环——融合面板掩码磨损匹配、NLOS/机动感知融合滤波、至多一步可行最佳视角（NBV）机动与身份/位姿双独立校准拒识机制，完成 4,608 次在线仿真与室内四旋翼实机验证。',
+      highlights: [
+        '纯 CPU 主动巡检闭环：面板掩码磨损匹配隔离同款外框干扰，结合 NLOS/机动感知 IMU/GNSS/UWB 混合滤波与至多一步可行 NBV 机动暴露遮挡特征',
+        '双独立校准安全拒识：将视觉身份校验与位姿漂移校验解耦标定，高不确定场景主动拒识交由人工复核，防止耦合阈值崩溃',
+        '大规模在线与消融实证（4,608 次在线试验 + 144 次校准 + 864 次消融）：10 cm / 1.25 s 约束下召回率达 92.1%–95.0%，120 基准与 240 NBV/压力负查询实现 0 误接受',
+        '强基线领先与实机飞行验证：三组独立测试集领先 5 个基线 43.0–76.9 pp（主测试集领先 40.4–67.5 pp），并在室内四旋翼实机完成机载 CPU 实时运行验证'
+      ],
+      contributionNote: '第一作者 · CSCWD 2027 轻量无人机主动巡检研究（私有仓脱敏展示，ROS 2 / Gazebo + 实机验证）'
+    },
+    en: {
+      title: 'CSCWD 2027 · Active Object Identification & Localization with Abstention on Lightweight UAVs',
+      subtitle: 'Embodied UAV Inspection · Panel-Masked Wear Matching, NLOS/Maneuver Fusion, 1-Step NBV & Dual Calibrated Abstention',
+      summary: 'A CPU-only active UAV inspection loop solving strict 1.25 s / 10 cm localization of identical-model objects differing only in occluded wear under GNSS/UWB NLOS noise and maneuver drift. Combines panel-masked wear matching, NLOS- and maneuver-aware IMU/GNSS/UWB mixture filtering, at most one feasible NBV move, and two independently calibrated identity/pose checks for safe abstention.',
+      highlights: [
+        'CPU-only active loop pairing panel-masked wear matching with NLOS/maneuver-aware IMU/GNSS/UWB mixture filtering and <=1 feasible NBV move',
+        'Decoupled identity and pose calibration checks enable safe abstention for human follow-up without coupled-threshold corruption',
+        '4,608 online trials (10 cm, 1.25 s), 144 calibration runs & 864 ablations reach 92.1%–95.0% recall with zero false acceptances across 120 benchmark + 240 NBV/stress negative queries',
+        'Beats 5 baselines by 43.0–76.9 pp on 3 independent sets (40.4–67.5 pp primary), confirmed via physical indoor quadrotor onboard flights'
+      ],
+      contributionNote: 'First author · CSCWD 2027 lightweight UAV active inspection (redacted private repo, ROS 2 / Gazebo + real flights)'
     }
   },
   {
