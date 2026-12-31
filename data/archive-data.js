@@ -80,8 +80,8 @@ export const DOMAINS = [
   {
     id: 'research',
     color: '#F472B6',
-    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'COLT 理论、SECON AirWeave、ICMR 多模态向量湖、CSCWD/ASCP 语义一致与 GraphSci' },
-    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'COLT learning theory, SECON AirWeave, ICMR vector lakes, CSCWD/ASCP consistency & GraphSci' }
+    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'COLT 理论、SECON AirWeave、ICMR 向量湖、ICME 三篇多媒体研究、CSCWD/ASCP 与 GraphSci' },
+    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'COLT theory, SECON AirWeave, ICMR vector lakes, 3 ICME multimedia papers, CSCWD/ASCP & GraphSci' }
   },
   {
     id: 'foundations',
@@ -2010,7 +2010,7 @@ export const ENTRIES = [
   {
     id: 'colt-quantile-tracking',
     name: 'COLT · Online Quantile Tracking',
-    fullName: 'Research Track · COLT 2027 (Learning Theory · Redacted)',
+    fullName: 'Research Track · COLT 2027 (Learning Theory)',
     owner: 'Research Track',
     visibility: 'research',
     role: 'research',
@@ -2023,14 +2023,14 @@ export const ENTRIES = [
     githubUrl: null,
     demoUrl: null,
     tech: ['Learning Theory', 'Online Quantile Tracking', 'Minimax Bounds', 'Conformal Prediction', 'Comparison Feedback', 'Lean Formalization'],
-    related: ['secon-airweave', 'icmr-experiments', 'multi-conf-essay'],
+    related: ['secon-airweave', 'icmr-experiments', 'icme-reranking', 'multi-conf-essay'],
     arch: `flowchart LR
     FB["Comparison Feedback Bt + Budget K"] --> STAT["Stationary Benchmark BT = c*sqrt(T)"]
     STAT -->|"Excess <= delta"| COST["Forced sqrt(T)/delta Checks + log(1/delta)^(1/3) Lag"]
     COST --> PHASE["Variational Lag-Energy · Phase Transition at Ip"]`,
     zh: {
       title: 'COLT 2027 · 在线分位数追踪与平稳最优性代价',
-      subtitle: '学习理论研究（匿名送审中 · 脱敏）· 二元比对反馈、硬检查预算 K 与分布漂移适应的精确极小极大权衡',
+      subtitle: '学习理论研究 · 二元比对反馈、硬检查预算 K 与分布漂移适应的精确极小极大权衡',
       summary: '面向在线校准、共形预测与自适应风险控制，建立二元比对反馈与路径硬检查预算 K 约束下「保护精确平稳最优性」与「适应分布漂移」之间的精确极小极大权衡：去除对数冗余刻画未知总 Kolmogorov 变差 V 的最优速率，证明将归一化平稳超额压至 δ 以内必同时付出 Ω(min{T, √T/δ}) 次检查与 Ω(min{T, log(1/δ)}^(1/3)) 漂移追踪倍数代价，并揭示临界指数 Iₚ 处的最坏漂移几何相变。',
       highlights: [
         '精确极小极大速率 R(T,K,V)：统一刻画全反馈速率 max{√T, T^(2/3)·V^(1/3)} 与受限检查代价 T/D、T√(V/D)，完全消除对数冗余',
@@ -2038,11 +2038,11 @@ export const ENTRIES = [
         '临界指数 Iₚ 几何相变：经由加权序贯秩检验转化为变分滞后能量问题，Iₚ 以上单次突变即达 1/e 天花板，Iₚ 以下渐进漂移以 Θ(s⁻²) 严格主导 s 次跳变',
         '严谨形式化纪律：配套 Lean 定理声明映射与独立数学审计，严格隔离已证定理与受限单比特反馈探索边界'
       ],
-      contributionNote: 'COLT 2027 学习理论主线（匿名送审 · 仅展示脱敏方法与定理结构）'
+      contributionNote: 'COLT 2027 学习理论主线（含完整定理证明与 Lean 形式化声明映射）'
     },
     en: {
       title: 'COLT 2027 · Stationary Optimality Price in Online Quantile Tracking',
-      subtitle: 'Learning Theory (Under Review · Redacted) · Comparison Feedback, Inspection Budget K & Drift Minimax Tradeoffs',
+      subtitle: 'Learning Theory · Comparison Feedback, Inspection Budget K & Drift Minimax Tradeoffs',
       summary: 'Establishes the exact minimax tradeoff between protecting exact stationary optimality and adapting to distribution shift in online quantile tracking under comparison feedback and a hard pathwise budget of at most K inspections, uncovering an explicit constrained minimax curve and a phase transition in worst-case drift geometry.',
       highlights: [
         'Exact minimax rate R(T,K,V) for unknown total Kolmogorov variation V and arbitrary budget K without logarithmic overhead',
@@ -2050,13 +2050,13 @@ export const ENTRIES = [
         'Variational lag-energy proof via weighted sequential-rank tests: exposes critical exponent Iₚ separating 1-jump saturation (1/e) from Θ(s⁻²) gradual-drift dominance',
         'Accompanied by a Lean theorem statement map and disciplined boundary separation for bit-feedback extensions'
       ],
-      contributionNote: 'COLT 2027 learning-theory track (under double-blind review · redacted summary)'
+      contributionNote: 'COLT 2027 learning-theory track (complete proofs & Lean theorem map)'
     }
   },
   {
     id: 'secon-airweave',
     name: 'AirWeave (SECON 2027)',
-    fullName: 'Research Track · IEEE SECON 2027 (Wireless Edge FL · Redacted)',
+    fullName: 'Research Track · IEEE SECON 2027 (Wireless Edge FL)',
     owner: 'Research Track',
     visibility: 'research',
     role: 'research',
@@ -2069,7 +2069,7 @@ export const ENTRIES = [
     githubUrl: null,
     demoUrl: null,
     tech: ['IEEE SECON', 'Multimodal Federated Learning', 'Wireless Uplink Scheduling', 'Paced UDP', 'Rank-1 Compression', 'ARM64 Profiling'],
-    related: ['colt-quantile-tracking', 'icmr-experiments', 'multi-conf-essay'],
+    related: ['colt-quantile-tracking', 'icmr-experiments', 'icme-reranking', 'multi-conf-essay'],
     arch: `flowchart LR
     DL["Tight Wireless Deadline"] --> ENC["Priority 1: Sensor Encoders + Head"]
     ENC --> AIR["Remaining Airtime · Paced UDP"]
@@ -2077,7 +2077,7 @@ export const ENTRIES = [
     AIR --> SP["Spec: Quantized Rank-1 (+3.39pp F1, -8.1% Bytes)"]`,
     zh: {
       title: 'AirWeave · 无线多模态联邦学习部分更新协同（SECON 2027）',
-      subtitle: '无线边缘系统研究（匿名送审中 · 脱敏）· 截止期感知限速 UDP、Bitmask 块优先与秩-1 频谱更新',
+      subtitle: '无线边缘系统研究 · 截止期感知限速 UDP、Bitmask 块优先与秩-1 频谱更新',
       summary: '面向紧无线截止期下多模态联邦学习「本地训完却因截断反复丢失稀缺传感器更新」的系统难题，提出交付驱动部分更新协同机制 AirWeave：优先保障传感器编码器与预测头，再将剩余空口时间分配给可独立解码的共享主干更新（Bitmask 块优先与免调度反馈的量化秩-1 因子 Spec），并完成 378 次蜂窝迹回放、ARM64 端侧剖析与真实 Wi-Fi 实测验证。',
       highlights: [
         '分层交付与双编解码：优先护航传感器编码器与预测头；Bitmask 将持续反馈开销从 277.1 kB 压缩至 28.8 kB；Spec 无需反馈直接发送量化秩-1 因子更新整块矩阵',
@@ -2085,11 +2085,11 @@ export const ENTRIES = [
         '实机 Wi-Fi 端到端验证：限速 UDP 协同上传将截止期内零字节交付率从 TCP 的 62–74% 骤降至 0.5–8.1%；5 客户端 PTB-XL 场景下 Bitmask 均在 39.8s 达成 35% 稀缺客户端 F1',
         '理论与实验闭环：建立共享前缀交付空窗理论界与块误差分解，完成 ARM64 编解码实测，并诚实归档早期 ModalPulse 方案对照负结果'
       ],
-      contributionNote: 'IEEE SECON 2027 无线边缘协同主线（匿名送审 · 仅展示脱敏系统与实测证据）'
+      contributionNote: 'IEEE SECON 2027 无线边缘协同主线（378 次蜂窝回放 + Wi-Fi 实机 + ARM64 剖析）'
     },
     en: {
       title: 'AirWeave · Delivery-Based Partial-Update Wireless FL (SECON 2027)',
-      subtitle: 'Wireless Edge Systems (Under Review · Redacted) · Paced UDP, Bitmask Blocks & Quantized Rank-1 Updates',
+      subtitle: 'Wireless Edge Systems · Paced UDP, Bitmask Blocks & Quantized Rank-1 Updates',
       summary: 'Tackles repeated wireless deadline truncation in multimodal federated learning that starves shared trunk parameters of scarce sensor updates. Sends sensor encoders and prediction heads first, then uses remaining airtime for independently decodable Bitmask blocks or feedback-free quantized rank-1 Spec updates.',
       highlights: [
         'Paced UDP + per-modality delivery tracking: Bitmask cuts continuous feedback from 277.1 kB to 28.8 kB while Spec updates full matrices via quantized rank-1 factors with zero scheduling feedback',
@@ -2097,7 +2097,145 @@ export const ENTRIES = [
         'Live Wi-Fi testbed cuts zero-byte deadline-miss rate from 62–74% (TCP) down to 0.5–8.1%; 5-client PTB-XL Bitmask hits 35% scarce-client F1 across all seeds in 39.8s average',
         'Complete with lossless shared-prefix gap bounds, ARM64 codec profiling & archived ModalPulse ablation controls'
       ],
-      contributionNote: 'IEEE SECON 2027 wireless edge research track (under double-blind review · redacted summary)'
+      contributionNote: 'IEEE SECON 2027 wireless edge research track (378 cellular replays + live Wi-Fi)'
+    }
+  },
+  {
+    id: 'icme-reranking',
+    name: 'ICME · Best-of-N T2I Reranking',
+    fullName: 'Research Track · IEEE ICME 2027 (T2I Reranking)',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: true,
+    language: 'Python',
+    stars: 0,
+    commits: 0,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['IEEE ICME', 'Text-to-Image Reranking', 'Best-of-N Selection', 'VLM Verification', 'Score Calibration', 'HodgeRank'],
+    related: ['icme-fewshot-iqa', 'icme-noisy-fewshot', 'icmr-experiments'],
+    arch: `flowchart LR
+    P["Pool N · BLIP-224 Stage 1"] -->|"Top-K"| VLM["Qwen2-VL-2B Anchored Log-Odds"]
+    VLM -->|"Semantic Veto δ=0.5"| F["Final Eligible Set F"]
+    F -->|"Post-Veto z-Norm"| WIN["0/187 Flips · -51.4% Reward Calls"]`,
+    zh: {
+      title: 'ICME 2027 · 文生图免训练 Best-of-N 重排：尺度解耦与两阶段淘汰不变性',
+      subtitle: '多媒体生成评测研究 · 翻转阈值 τₓ、后否决可行集标准化与 51.4% 奖励模型省算',
+      summary: '系统剖析免训练文生图 Best-of-N 两阶段重排（BLIP 初筛 + Qwen2-VL-2B 语义校验 + PickScore/HPS 偏好融合）中的尺度耦合与淘汰候选泄露问题：推导精确池级翻转阈值 τₓ，证实传统入围集标准化会让已否决候选反过来翻转最终胜者（187/678 组合翻转），提出最终可行集后否决标准化规则，一举清零两阶段翻转并将偏好模型调用削减 51.4%。',
+      highlights: [
+        '精确翻转阈值与权重解耦：推导池级翻转临界值 τₓ，在 GenAI-Rank（SDXL / DALL-E 3）与 TS2 回放中分离平均权重强度与池内标准差耦合效应',
+        '两阶段淘汰候选不变性：初筛入围标准化消除第一阶段 28/1,731 次替换翻转；进一步在语义否决后的最终可行集 F 上标准化，彻底消除第二阶段 187/678（765/4,678）次否决泄露翻转',
+        '预算省算与诚实权衡：单图可行时跳过偏好打分可将奖励评估从 5,646 次降至 2,742 次（−51.4%），同时显式量化双候选固定间距权衡 tanh(0.5)≈0.462 与四项人评 MOS 差异边界',
+        '端到端预算拆解与昇腾评测：分离初筛剪枝误差与下游重排误差，对比点式 / 循环列表式 / HodgeRank 2B 评审及昇腾/CPU 实测加速（2.37–2.96×）'
+      ],
+      contributionNote: 'IEEE ICME 2027 多媒体研究（三篇 ICME 之一 · 文生图 Best-of-N 重排）'
+    },
+    en: {
+      title: 'ICME 2027 · Semantic Score Scaling & Candidate Budgets in Best-of-N T2I Reranking',
+      subtitle: 'Multimedia Generation · Switch Threshold τₓ, Post-Veto Invariance & 51.4% Reward Savings',
+      summary: 'Analyzes score-scale coupling and rejected-candidate leakage in training-free two-stage Best-of-N text-to-image reranking (BLIP + Qwen2-VL-2B + PickScore/HPS). Derives exact switch thresholds τₓ and a post-veto normalization rule over the final eligible set F, eliminating all 187/678 veto-induced winner flips while cutting reward calls by 51.4%.',
+      highlights: [
+        'Exact switch threshold τₓ decoupling reward weight strength from pool-dispersion coupling on GenAI-Rank (SDXL, DALL-E 3) & TS2',
+        'Strict two-stage rejected-candidate invariance: eliminates all 28/1,731 Stage-1 and 187/678 Stage-2 veto-induced winner flips',
+        'Cuts shortlist preference-reward evaluations by 51.4% (5,646 → 2,742) while explicitly documenting the two-finalist tanh(0.5) trade-off',
+        'Budget error decomposition comparing pointwise, cyclic listwise & HodgeRank 2B judges alongside Ascend/CPU timing (2.37–2.96×)'
+      ],
+      contributionNote: 'IEEE ICME 2027 research track (1 of 3 ICME papers · Best-of-N T2I Reranking)'
+    }
+  },
+  {
+    id: 'icme-fewshot-iqa',
+    name: 'ICME · Few-Shot Generated IQA',
+    fullName: 'Research Track · IEEE ICME 2027 (Few-Shot IQA · R-TED + PPEB-BMA)',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: true,
+    language: 'Python',
+    stars: 0,
+    commits: 0,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['IEEE ICME', 'Generated IQA', 'Experimental Design', 'R-TED', 'Bayesian Model Averaging', 'Few-Shot Adaptation'],
+    related: ['icme-reranking', 'icme-noisy-fewshot', 'icmr-experiments'],
+    arch: `flowchart LR
+    POOL["Unlabeled Pool U · Frozen Cues"] --> RTED["R-TED: Min Pairwise Gap Var 2tr(Σ·P_S,xx)"]
+    RTED -->|"k=4..16 MOS"| BMA["PPEB-BMA: Truncated-t Sign-Constrained Closed Form"]
+    BMA --> RES["4-MOS SRCC 0.7107 vs D-opt 0.6996 · Mean vs Evidence Audit"]`,
+    zh: {
+      title: 'ICME 2027 · 生成图像少标注质量评价：R-TED 主动选样与 PPEB-BMA',
+      subtitle: '少样本质量评价研究 · 差值导向转导实验设计与闭式正先验贝叶斯模型平均',
+      summary: '面向新生成模型或新评价维度仅有 4–16 个聚合 MOS 评分的极限预算，提出无标签主动选样规则 R-TED 与闭式正斜率约束估计器 PPEB-BMA：在保留截距观测的同时将其排除出排序方差目标，以 O(k|C|d²) 贪心降低两两分差不确定度，并用截断 Student-t 后验解析分离先验缩放与正交残差，跨 5,382 张图像验证少样本排序增益并独立拆解均值修正与证据权重效应。',
+      highlights: [
+        '差值导向主动选样 R-TED：面向排序任务最小化期望两两分差方差 2tr(Σ·P_S,xx)，规避 D-optimal 过度偏好高范数离群点的问题，复杂度 O(k|C|d²)',
+        '闭式符号约束估计 PPEB-BMA：通过尖峰-半柯西残差与截断 Student-t 后验严格保持正先验斜率，无需微调编码器或迭代采样',
+        '双基准五标尺实测（5,382 图）：4-MOS 下平均 SRCC 达 0.7107，稳定领先同预测器 D-optimal（0.6996，配对增益 +0.0111 [0.0032, 0.0197]）与随机选样（0.6905）',
+        '诚实拆解与边界审计：在固定支持集上独立拆解均值修正（0.7124）与证据加权（0.7018），并完整标注 k=8/16 增益收窄与冻结 HPSv2.1 竞争边界'
+      ],
+      contributionNote: 'IEEE ICME 2027 多媒体研究（三篇 ICME 之一 · 生成图像少标注质量评价）'
+    },
+    en: {
+      title: 'ICME 2027 · Few-Shot Generated Image Quality Assessment (R-TED & PPEB-BMA)',
+      subtitle: 'Few-Shot IQA · Difference-Targeted Active Design & Sign-Constrained Bayesian Averaging',
+      summary: 'Adapts frozen image-quality predictors to new generated-image rubrics from just 4–16 aggregate MOS ratings via Ranking-Targeted Transductive Experimental Design (R-TED) and closed-form Prior-Projected Bayesian Model Averaging (PPEB-BMA), isolating mean vs evidence sign constraints across 5,382 images.',
+      highlights: [
+        'R-TED minimizes pairwise score-gap variance 2tr(Σ·P_S,xx) in O(k|C|d²) without spending scarce labels on intercept variance or outliers',
+        'Closed-form PPEB-BMA enforces a strictly positive prior slope via truncated Student-t posteriors without iterative sampling or encoder tuning',
+        'Across 5 rubric-dataset panels (5,382 images), 4-MOS mean SRCC reaches 0.7107 vs 0.6996 D-optimal (+0.0111 [0.0032, 0.0197]) and 0.6905 random',
+        'Isolates truncated coefficient means (0.7124) from evidence reweighting (0.7018) and honestly maps k=8,16 and zero-shot HPSv2.1 boundaries'
+      ],
+      contributionNote: 'IEEE ICME 2027 research track (2 of 3 ICME papers · Few-Shot Generated IQA)'
+    }
+  },
+  {
+    id: 'icme-noisy-fewshot',
+    name: 'ICME · Noisy Few-Shot Reconstruction',
+    fullName: 'Research Track · IEEE ICME 2027 (Noisy Labels & Class Counts)',
+    owner: 'Research Track',
+    visibility: 'research',
+    role: 'research',
+    domain: 'research',
+    featured: true,
+    language: 'Python',
+    stars: 0,
+    commits: 0,
+    updated: '2026-12',
+    githubUrl: null,
+    demoUrl: null,
+    tech: ['IEEE ICME', 'Noisy Few-Shot', 'Class-Count Quotas', 'Graph Flow Balance', 'Optimal Transport', 'NLL Risk Guards'],
+    related: ['icme-fewshot-iqa', 'icme-reranking', 'icmr-experiments'],
+    arch: `flowchart LR
+    HIST["Noisy Histogram + True Class Counts"] --> PEEL["O(C) Leaf Peeling -> Within-Label Quotas"]
+    PEEL --> DP["Joint Soft Membership (Exact DP / Sinkhorn OT)"]
+    DP --> GDA["Rebuilt GDA (71.66% -> 75.35%) + 0.05-nat NLL Guard"]`,
+    zh: {
+      title: 'ICME 2027 · 噪声标注与类别计数驱动的免训练少样本分类器重建',
+      subtitle: '鲁棒少样本识别研究 · O(C) 图流配额识别、DP/OT 联合归属与 0.05-nat 逐查询风险护栏',
+      summary: '针对冻结视觉-语言少样本高斯判别式（GDA）易受单张错标支持图拖垮均值与协方差的问题，利用独立记录的真实类别总数与单邻错误图流量平衡，以 O(C) 剥叶算法识别所有非环错标配额，结合精确动态规划（DP）与最优传输（OT）求解组内槽位竞争并重建分类器，同时配备图失配可信度诊断与 0.05-nat 逐查询 NLL 确定性护栏。',
+      highlights: [
+        '有限样本直方图可识别性：单邻错误图下证明 O(C) 剥叶唯一识别所有非环错标计数，刻画有向环零空间歧义并给出配额偏差的 L₁ 分配误差下界',
+        '计数约束判别式重建：用精确 DP / Sinkhorn OT 建模组内槽位竞争并重建类均值与共享散度，10 数据集 4-shot 错标准确率由 71.66% 提至 75.35%（NLL 0.927 → 0.791），优于同计数独立重建（74.47% / 0.824）',
+        '图失配保护与 306,060 次查询审计：构建支持集可信度诊断 ρ、选择性全局回退与 0.05-nat 逐查询逐类 NLL 上限护栏，覆盖 84 组失配场景',
+        '真实人工错标诚实评估：在分层人工标注上全局配额使全部 6/6 SigLIP 噪声面板精度提升，同时严格区分识别准确率、NLL 与校准 ECE 的不同行为'
+      ],
+      contributionNote: 'IEEE ICME 2027 多媒体研究（三篇 ICME 之一 · 错标少样本分类器重建）'
+    },
+    en: {
+      title: 'ICME 2027 · Reconstructing Few-Shot Classifiers from Noisy Labels & Class Counts',
+      subtitle: 'Robust Few-Shot Learning · O(C) Graph-Flow Quotas, Exact DP/OT & 0.05-nat NLL Guards',
+      summary: 'Uses recorded true support class totals and flow balance on a single-neighbor error graph to identify off-cycle mislabel quotas in O(C) time, infer joint soft memberships via exact DP or optimal transport, and rebuild frozen vision-language GDA classifiers with deterministic 0.05-nat query-wise NLL guards.',
+      highlights: [
+        'Proves O(C) leaf-peeling identifiability of all off-cycle flip counts, characterizes cycle null-space ambiguity & derives L₁ quota-error lower bounds',
+        'Count-constrained DP/OT discriminant rebuilding lifts 10-dataset 4-shot accuracy from 71.66% to 75.35% (NLL 0.927 → 0.791), beating independent same-count rebuilding (74.47% / 0.824)',
+        'Evaluates credibility diagnostic ρ, selective global fallback & 0.05-nat query-wise NLL guards across 84 mismatch episodes (306,060 queries)',
+        'Audits real stratified human noise: global quotas lift accuracy across all 6/6 SigLIP noisy panels while separating recognition accuracy from ECE calibration'
+      ],
+      contributionNote: 'IEEE ICME 2027 research track (3 of 3 ICME papers · Noisy Few-Shot Reconstruction)'
     }
   },
   {
@@ -2360,7 +2498,7 @@ export const ENTRIES = [
     S2 --> OUT["98.5–100% Oracle Recovery · 12–34× Less Leakage"]`,
     zh: {
       title: 'ICMR 2027 · 统一多模态向量湖双平面零空间转向与图陷阱逃逸',
-      subtitle: '多媒体检索研究（匿名送审中 · 脱敏）· 零重索引零元数据逃逸 FAISS HNSW 模态孤岛图陷阱',
+      subtitle: '多媒体检索研究 · 零重索引零元数据逃逸 FAISS HNSW 模态孤岛图陷阱',
       summary: '通过直接解剖 14,976 至 1,000,000 向量规模的真实 FAISS HNSW Level-0 邻接图，首次揭示统一多模态向量湖中的「模态孤岛图陷阱」：98.30%–99.998% 源模态顶点零跨模态连边，导致即便 100% 理想元数据预过滤（IDSelector）在 efSearch=1024（10.5–13.9 ms）下 Hit@1 仍坍塌至 0.0%–4.0%。提出无需重索引与元数据列的双平面最大间隔零空间转向，以 ~20 µs/query 开销实现跨 7 大冻结模型家族的近全量恢复与百万级 HNSW 逃逸（同步归档早期四路线对照实验库）。',
       highlights: [
         '解剖真实 FAISS Level-0 邻接图发现「模态孤岛图陷阱」：98.30%–99.998% 源顶点缺失跨模态出边，阐明为何原生元数据预过滤在冻结混合向量湖上彻底失灵',
@@ -2368,11 +2506,11 @@ export const ENTRIES = [
         'Stage 2 混合 Fisher 联合门控与原余弦无损还原：仅在 Top-K（K=16–32）候选上以 ~20 µs/query 完成过滤与原始余弦恢复（Corollary 3），无需成对标注',
         '实证覆盖 7 大冻结模型家族（含 7B 指令多模态大模型 VLM2Vec-Qwen2VL-7B 与音文 CLAP）：98.5%–100.0% 过滤理想恢复、真实四模态湖视觉泄漏降 12×–34×、1M 规模延迟降 1.6×–2.7×'
       ],
-      contributionNote: 'ACM ICMR 2027 多媒体检索主线（匿名送审 · 私有仓脱敏展示，含早期四路线基线归档）'
+      contributionNote: 'ACM ICMR 2027 多媒体检索主线（私有仓脱敏展示，含早期四路线基线归档）'
     },
     en: {
       title: 'ICMR 2027 · Dual-Plane Nullspace Steering for Unified Multimodal Vector Lakes',
-      subtitle: 'Multimedia Retrieval (Under Review · Redacted) · Zero-Reindex Escape from FAISS HNSW Modality-Island Trapping',
+      subtitle: 'Multimedia Retrieval · Zero-Reindex Escape from FAISS HNSW Modality-Island Trapping',
       summary: 'Direct level-0 adjacency anatomy on real FAISS HNSW indices (14,976 to 1,000,000 vectors) uncovers Modality-Island Graph Trapping: 98.30%–99.998% of source vertices have zero level-0 edges crossing into the target modality, causing even 100% oracle IDSelector pre-filtering to collapse to 0.0%–4.0% Hit@1. Introduces zero-reindex, zero-metadata Dual-Plane Max-Margin Nullspace Steering achieving 98.5%–100.0% oracle recovery in ~20 µs/query (alongside earlier 4-route baseline archive).',
       highlights: [
         'Uncovers Modality-Island Graph Trapping on real 14.9K–1M FAISS HNSW graphs (98.30%–99.998% zero cross-modal level-0 edges)',
@@ -2380,7 +2518,7 @@ export const ENTRIES = [
         'Stage 2 filters only top-K (16–32) candidates with pooled-covariance Fisher union gates & exact raw-cosine restoration in ~20 µs/query without paired labels (Corollary 3)',
         '98.5%–100.0% filtered-oracle recovery across 7 frozen model families (incl. 7B MLLMs & CLAP), 12×–34× lower visual leakage in a 4-modality lake & 1.6×–2.7× lower latency at 1M scale'
       ],
-      contributionNote: 'ACM ICMR 2027 multimedia retrieval track (under double-blind review · redacted private archive)'
+      contributionNote: 'ACM ICMR 2027 multimedia retrieval track (redacted private archive)'
     }
   },
   {
