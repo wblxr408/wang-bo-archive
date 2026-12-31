@@ -61,7 +61,7 @@ const I18N = {
     searchPh: '搜索七件套、六大手册、语言或组织（如 AWR / ADRS / AgentMonitor / HUAWEI-OS / Ascend / Hot100）...',
     s05Name: 'RESEARCH TRACKS',
     s05Title: '从理论下界到真实系统的<span class="red">十三条科研主线</span>。',
-    s05Lead: '横跨学习理论（COLT 在线分位数追踪）、无线边缘联邦学习（SECON AirWeave）、多模态向量湖检索（ICMR 零空间转向）、多媒体生成评测与鲁棒少样本（ICME 三篇）、无人机主动巡检拒识与语义一致性（CSCWD / ASCP）及知识发现操作系统（GraphSci）。',
+    s05Lead: '前 8 项论文主线（COLT · SECON · ICMR · ICME ×3 · CSCWD ×2）的技术问题、研究缺口与解决思路均已锁定不对外公开；其余 5 项展示系统架构与开放探索方向。',
     mfKicker: 'ENGINEERING MANIFESTO // DETERMINISTIC SYSTEMS',
     mfTitle: '不靠 Prompt 祈祷，靠确定性系统兜底。',
     s07Name: 'ORIGINAL FIELD HANDBOOKS',
@@ -113,7 +113,7 @@ const I18N = {
     searchPh: 'Search 7-system stack, 6 handbooks, languages or orgs (AWR / ADRS / HUAWEI-OS / Hot100 / FDE)...',
     s05Name: 'RESEARCH TRACKS',
     s05Title: 'Thirteen research tracks from <span class="red">theory to systems</span>.',
-    s05Lead: 'Spanning online learning theory (COLT), wireless multimodal federated learning (SECON AirWeave), zero-reindex vector lakes (ICMR), generative reranking & few-shot adaptation (3 ICME papers), active UAV inspection & TAP consistency (CSCWD/ASCP), and knowledge discovery (GraphSci).',
+    s05Lead: 'The first 8 paper tracks (COLT · SECON · ICMR · ICME ×3 · CSCWD ×2) have all technical problems, research gaps, and solution designs sealed from public view; the remaining 5 tracks cover open systems & exploratory work.',
     mfKicker: 'ENGINEERING MANIFESTO // DETERMINISTIC SYSTEMS',
     mfTitle: 'Stop praying to prompts. Back agents with deterministic systems.',
     s07Name: 'ORIGINAL FIELD HANDBOOKS',
@@ -884,13 +884,15 @@ class CindyWangBoArchive {
 
     rowsEl.innerHTML = list.map((e) => {
       const dom = DOMAINS.find((d) => d.id === e.domain);
-      const badge = e.visibility === 'private'
-        ? '<span class="rw-tag priv">PRIVATE</span>'
-        : e.visibility === 'research'
-          ? '<span class="rw-tag res">RESEARCH</span> <span class="rw-tag priv">PRIVATE</span>'
-          : e.owner !== 'wblxr408'
-            ? `<span class="rw-tag ext">${esc(e.owner)}</span>`
-            : '';
+      const badge = e.locked
+        ? '<span class="rw-tag lock">🔒 LOCKED</span> <span class="rw-tag priv">PRIVATE</span>'
+        : e.visibility === 'private'
+          ? '<span class="rw-tag priv">PRIVATE</span>'
+          : e.visibility === 'research'
+            ? '<span class="rw-tag res">RESEARCH</span> <span class="rw-tag priv">PRIVATE</span>'
+            : e.owner !== 'wblxr408'
+              ? `<span class="rw-tag ext">${esc(e.owner)}</span>`
+              : '';
       return `
         <div class="rw-row" data-open-entry="${esc(e.id)}" tabindex="0" role="button">
           <div>
@@ -943,14 +945,14 @@ class CindyWangBoArchive {
   renderResearchRows() {
     const lang = this.lang;
     const ids = [
-      'colt-quantile-tracking',
-      'secon-airweave',
-      'icmr-experiments',
-      'icme-reranking',
-      'icme-fewshot-iqa',
-      'icme-noisy-fewshot',
-      'lightweight-uav-active-inspection',
-      'ruleflow',
+      'research-colt',
+      'research-secon',
+      'research-icmr',
+      'research-icme-1',
+      'research-icme-2',
+      'research-icme-3',
+      'research-cscwd-1',
+      'research-cscwd-2',
       'tapsync',
       'ascp',
       'graphsci',
@@ -960,14 +962,18 @@ class CindyWangBoArchive {
     document.getElementById('researchList').innerHTML = ids.map((id, i) => {
       const e = ENTRIES.find((x) => x.id === id);
       if (!e) return '';
+      const isLocked = Boolean(e.locked);
+      const tags = isLocked
+        ? '<span class="rw-tag lock" style="vertical-align:middle;margin-left:6px">🔒 LOCKED</span><span class="rw-tag priv" style="vertical-align:middle;margin-left:5px">PRIVATE</span>'
+        : '<span class="rw-tag priv" style="vertical-align:middle;margin-left:6px">PRIVATE</span>';
       return `
-        <article class="trust-row" data-open-entry="${esc(e.id)}">
+        <article class="trust-row ${isLocked ? 'locked-row' : ''}" data-open-entry="${esc(e.id)}">
           <div class="tr-num">${String(i + 1).padStart(2, '0')}</div>
           <div class="tr-body">
-            <h3>${esc(e[lang].title)} <span class="rw-tag priv" style="vertical-align:middle;margin-left:6px">PRIVATE</span></h3>
+            <h3>${esc(e[lang].title)} ${tags}</h3>
             <p>${esc(e[lang].subtitle)}</p>
           </div>
-          <div class="tr-arrow">${lang === 'zh' ? '检视 ↗' : 'INSPECT ↗'}</div>
+          <div class="tr-arrow">${isLocked ? (lang === 'zh' ? '🔒 已锁定' : '🔒 LOCKED') : (lang === 'zh' ? '检视 ↗' : 'INSPECT ↗')}</div>
         </article>
       `;
     }).join('');
@@ -1475,6 +1481,32 @@ class CindyWangBoArchive {
     const dom = DOMAINS.find((d) => d.id === e.domain);
     const dialog = document.getElementById('dossierDialog');
 
+    if (e.locked) {
+      dialog.innerHTML = `
+        <div class="cm-head">
+          <span>${esc(e.fullName)} · SEALED</span>
+          <button type="button" class="cm-close" data-close-modal>ESC ✕</button>
+        </div>
+        <div class="cm-body">
+          <div class="cm-pills">
+            <span class="cm-pill red">🔒 LOCKED · PRIVATE</span>
+            <span class="cm-pill">${esc(dom?.[lang].short || '')}</span>
+          </div>
+          <h2 class="cm-h2">${esc(copy.title)}</h2>
+          <div class="cm-locked-vault">
+            <div class="cm-locked-icon">🔒 ACCESS RESTRICTED // SEALED MANUSCRIPT TRACK</div>
+            <h3>${lang === 'zh' ? '论文技术细节已锁定，暂不对公网开放' : 'Paper Technical Details Sealed'}</h3>
+            <p>${lang === 'zh'
+              ? '该研究方向涉及的技术问题、研究缺口（Gap）、解决思路、算法设计与实验数据均已从公网展示中锁定移除，不提供源码链接与架构图预览。'
+              : 'All technical problem statements, research gaps, methodology, architecture diagrams, and experimental results for this manuscript track are sealed and omitted from the public build.'}</p>
+          </div>
+        </div>
+      `;
+      if (!dialog.open) dialog.showModal();
+      history.replaceState(null, '', `#repo/${e.id}`);
+      return;
+    }
+
     const actions = [];
     if (e.githubUrl) {
       actions.push(`<a class="btn-red" style="padding:10px 20px;font-size:13.5px" href="${esc(e.githubUrl)}" target="_blank" rel="noopener">GitHub Repository ↗</a>`);
@@ -1712,7 +1744,7 @@ class CindyWangBoArchive {
     }).map((e) => ({
       label: e[lang].title,
       sub: `${e.fullName} · ${e[lang].subtitle}`,
-      kbd: (e.visibility === 'private' || e.visibility === 'research') ? 'LOCK' : (e.language || 'REPO'),
+      kbd: e.locked ? 'SEALED' : ((e.visibility === 'private' || e.visibility === 'research') ? 'LOCK' : (e.language || 'REPO')),
       run: () => this.openDossierModal(e.id)
     }));
 

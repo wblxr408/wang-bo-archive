@@ -3042,7 +3042,11 @@ img { display: block; max-width: 100%; }
   font-weight: 700;
 }
 .rw-tag.ext { background: rgba(169, 198, 232, 0.2); color: var(--blue); }
-.rw-tag.priv { background: rgba(244, 61, 63, 0.22); color: var(--red-warm); border: 1px dashed var(--red); }
+.rw-tag.priv { background: rgba(244, 61, 63, 0.22); color: var(--red-warm); border: 1px dashed var(--red); white-space: nowrap; }
+.rw-tag.lock { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; background: var(--ink); color: var(--red-bright); border: 1px solid var(--red); font-weight: 700; }
+.trust-row.locked-row { background: rgba(15, 14, 21, 0.025); }
+.trust-row.locked-row:hover { background: rgba(15, 14, 21, 0.06); }
+.trust-row.locked-row .tr-arrow { color: var(--muted-cream); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; }
 .rw-tag.res { background: rgba(243, 237, 226, 0.14); color: var(--cream); }
 .rw-mono { font-family: var(--font-mono); font-size: 12px; color: var(--muted-ink); }
 .rw-right { text-align: right; }
@@ -3836,6 +3840,33 @@ dialog.cindy-modal::backdrop {
   background: rgba(244, 61, 63, 0.08);
   font-size: 13px;
   margin-bottom: 18px;
+}
+.cm-locked-vault {
+  margin: 18px 0 6px;
+  padding: 28px 24px;
+  border: 1px dashed rgba(244, 61, 63, 0.65);
+  background: rgba(244, 61, 63, 0.06);
+  text-align: center;
+}
+.cm-locked-icon {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--red-bright);
+  margin-bottom: 10px;
+}
+.cm-locked-vault h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--fg-ink);
+  margin-bottom: 10px;
+}
+.cm-locked-vault p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted-ink);
+  max-width: 520px;
+  margin: 0 auto;
 }
 .cm-sec { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--red); text-transform: uppercase; margin: 18px 0 10px; }
 .cm-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }

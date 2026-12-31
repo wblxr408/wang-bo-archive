@@ -80,8 +80,8 @@ export const DOMAINS = [
   {
     id: 'research',
     color: '#F472B6',
-    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'COLT、SECON AirWeave、ICMR 向量湖、ICME 三篇、CSCWD 无人机主动巡检与语义一致、GraphSci' },
-    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'COLT, SECON AirWeave, ICMR vector lakes, 3 ICME papers, CSCWD UAV inspection & TAP consistency, GraphSci' }
+    zh: { label: '语义一致性与前沿科研', short: '科研主线', desc: 'COLT / SECON / ICMR / ICME ×3 / CSCWD ×2（细节锁定）及 TapSync、ASCP、GraphSci、SRTP' },
+    en: { label: 'Research & Semantic Systems', short: 'Research', desc: 'COLT / SECON / ICMR / ICME ×3 / CSCWD ×2 (sealed) plus TapSync, ASCP, GraphSci & SRTP' }
   },
   {
     id: 'foundations',
@@ -519,7 +519,7 @@ export const ENTRIES = [
     githubUrl: 'https://github.com/wblxr408/HomeMind',
     demoUrl: null,
     tech: ['Python', 'LangGraph', 'RAG', 'Home Assistant', 'SQLite', 'MCP', 'Vosk', 'DQN', 'A2A'],
-    related: ['hausragen', 'ascp', 'ruleflow', 'tapsync'],
+    related: ['hausragen', 'ascp', 'tapsync'],
     arch: `flowchart TD
     IN[Voice / NL Command] --> BSR[BSR Multi-Route Recall]
     BSR --> LSR[LSR Local Rerank]
@@ -569,7 +569,7 @@ export const ENTRIES = [
     githubUrl: 'https://github.com/wblxr408/HausRAGen_JSPY',
     demoUrl: null,
     tech: ['Node.js', 'Express', 'Python', 'Flask', 'Sentence-Transformers', 'RAG', 'TAP Rules', 'Docker', 'PM2'],
-    related: ['homemind', 'ruleflow', 'tapsync'],
+    related: ['homemind', 'tapsync'],
     arch: `flowchart LR
     U[User Intent] --> EXP[Node.js Express :3000]
     EXP --> FLK[Python Flask ML :5001]
@@ -1134,7 +1134,7 @@ export const ENTRIES = [
     githubUrl: 'https://github.com/wblxr408/agh-plugin-research-workflows',
     demoUrl: null,
     tech: ['Claim Tracing', 'Data Figure Redraw', 'Defense Slides', 'Agnes Plugin'],
-    related: ['agh-plugin-market', 'agh-plugin-adrs', 'icmr-experiments'],
+    related: ['agh-plugin-market', 'agh-plugin-adrs', 'research-icmr'],
     zh: {
       title: 'AGH Research Workflows',
       subtitle: '研究论断溯源、数据重绘图与答辩幻灯修订插件（v1.0.0）',
@@ -2006,13 +2006,16 @@ export const ENTRIES = [
 
   /* =========================================================================
      5. RESEARCH LINES & PRIVATE RESEARCH REPOS
+     (First 8 conference paper tracks are SEALED: no technical problem,
+      research gap, methodology, metrics, or architecture diagrams exposed.)
      ========================================================================= */
   {
-    id: 'colt-quantile-tracking',
-    name: 'COLT · Online Quantile Tracking',
-    fullName: 'Research Track · COLT (Learning Theory)',
-    owner: 'Research Track',
+    id: 'research-colt',
+    name: 'COLT · Learning Theory Track',
+    fullName: 'Locked Research · COLT',
+    owner: 'Private Research',
     visibility: 'research',
+    locked: true,
     role: 'research',
     domain: 'research',
     featured: true,
@@ -2022,267 +2025,186 @@ export const ENTRIES = [
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['Learning Theory', 'Online Quantile Tracking', 'Minimax Bounds', 'Conformal Prediction', 'Comparison Feedback', 'Lean Formalization'],
-    related: ['secon-airweave', 'icmr-experiments', 'icme-reranking', 'multi-conf-essay'],
-    arch: `flowchart LR
-    FB["Comparison Feedback Bt + Budget K"] --> STAT["Stationary Benchmark BT = c*sqrt(T)"]
-    STAT -->|"Excess <= delta"| COST["Forced sqrt(T)/delta Checks + log(1/delta)^(1/3) Lag"]
-    COST --> PHASE["Variational Lag-Energy · Phase Transition at Ip"]`,
+    tech: ['COLT', 'Learning Theory', 'Locked'],
+    related: [],
     zh: {
-      title: 'COLT · 在线分位数追踪与平稳最优性代价',
-      subtitle: '学习理论研究 · 二元比对反馈、硬检查预算 K 与分布漂移适应的精确极小极大权衡',
-      summary: '面向在线校准、共形预测与自适应风险控制，建立二元比对反馈与路径硬检查预算 K 约束下「保护精确平稳最优性」与「适应分布漂移」之间的精确极小极大权衡：去除对数冗余刻画未知总 Kolmogorov 变差 V 的最优速率，证明将归一化平稳超额压至 δ 以内必同时付出 Ω(min{T, √T/δ}) 次检查与 Ω(min{T, log(1/δ)}^(1/3)) 漂移追踪倍数代价，并揭示临界指数 Iₚ 处的最坏漂移几何相变。',
-      highlights: [
-        '精确极小极大速率 R(T,K,V)：统一刻画全反馈速率 max{√T, T^(2/3)·V^(1/3)} 与受限检查代价 T/D、T√(V/D)，完全消除对数冗余',
-        '精确前导常数下界 Bₜ = √(8p(1-p)/π)·√T + O(1)：证明即便在有界密度下 0 检查可保 O(√T) 速率，逼近精确前导常数仍必耗 Θ(min{T, √T/δ}) 次检查',
-        '临界指数 Iₚ 几何相变：经由加权序贯秩检验转化为变分滞后能量问题，Iₚ 以上单次突变即达 1/e 天花板，Iₚ 以下渐进漂移以 Θ(s⁻²) 严格主导 s 次跳变',
-        '严谨形式化纪律：配套 Lean 定理声明映射与独立数学审计，严格隔离已证定理与受限单比特反馈探索边界'
-      ],
-      contributionNote: 'COLT 学习理论主线（含完整定理证明与 Lean 形式化声明映射）'
+      title: 'COLT · 在线学习理论研究',
+      subtitle: '学习理论方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'COLT · Stationary Optimality Price in Online Quantile Tracking',
-      subtitle: 'Learning Theory · Comparison Feedback, Inspection Budget K & Drift Minimax Tradeoffs',
-      summary: 'Establishes the exact minimax tradeoff between protecting exact stationary optimality and adapting to distribution shift in online quantile tracking under comparison feedback and a hard pathwise budget of at most K inspections, uncovering an explicit constrained minimax curve and a phase transition in worst-case drift geometry.',
-      highlights: [
-        'Exact minimax rate R(T,K,V) for unknown total Kolmogorov variation V and arbitrary budget K without logarithmic overhead',
-        'Sharp stationary constant Bₜ = √(8p(1-p)/π)·√T + O(1): matching Bₜ within δ√T demands Θ(min{T, √T/δ}) inspections even on bounded densities',
-        'Variational lag-energy proof via weighted sequential-rank tests: exposes critical exponent Iₚ separating 1-jump saturation (1/e) from Θ(s⁻²) gradual-drift dominance',
-        'Accompanied by a Lean theorem statement map and disciplined boundary separation for bit-feedback extensions'
-      ],
-      contributionNote: 'COLT learning-theory track (complete proofs & Lean theorem map)'
+      title: 'COLT · Online Learning Theory Research',
+      subtitle: 'Learning Theory · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
-    id: 'secon-airweave',
-    name: 'AirWeave (SECON)',
-    fullName: 'Research Track · IEEE SECON (Wireless Edge FL)',
-    owner: 'Research Track',
+    id: 'research-secon',
+    name: 'SECON · Wireless Edge Track',
+    fullName: 'Locked Research · IEEE SECON',
+    owner: 'Private Research',
     visibility: 'research',
+    locked: true,
     role: 'research',
     domain: 'research',
     featured: true,
-    language: 'Python',
+    language: 'Research',
     stars: 0,
     commits: 0,
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['IEEE SECON', 'Multimodal Federated Learning', 'Wireless Uplink Scheduling', 'Paced UDP', 'Rank-1 Compression', 'ARM64 Profiling'],
-    related: ['colt-quantile-tracking', 'icmr-experiments', 'icme-reranking', 'multi-conf-essay'],
-    arch: `flowchart LR
-    DL["Tight Wireless Deadline"] --> ENC["Priority 1: Sensor Encoders + Head"]
-    ENC --> AIR["Remaining Airtime · Paced UDP"]
-    AIR --> BM["Bitmask: Stalest Trunk Blocks (-90% Feedback)"]
-    AIR --> SP["Spec: Quantized Rank-1 (+3.39pp F1, -8.1% Bytes)"]`,
+    tech: ['IEEE SECON', 'Wireless Edge', 'Locked'],
+    related: [],
     zh: {
-      title: 'AirWeave · 无线多模态联邦学习部分更新协同（SECON）',
-      subtitle: '无线边缘系统研究 · 截止期感知限速 UDP、Bitmask 块优先与秩-1 频谱更新',
-      summary: '面向紧无线截止期下多模态联邦学习「本地训完却因截断反复丢失稀缺传感器更新」的系统难题，提出交付驱动部分更新协同机制 AirWeave：优先保障传感器编码器与预测头，再将剩余空口时间分配给可独立解码的共享主干更新（Bitmask 块优先与免调度反馈的量化秩-1 因子 Spec），并完成 378 次蜂窝迹回放、ARM64 端侧剖析与真实 Wi-Fi 实测验证。',
-      highlights: [
-        '分层交付与双编解码：优先护航传感器编码器与预测头；Bitmask 将持续反馈开销从 277.1 kB 压缩至 28.8 kB；Spec 无需反馈直接发送量化秩-1 因子更新整块矩阵',
-        '378 次真实蜂窝迹回放（PTB-XL / UCI-HAR / KU-HAR × 9 种蜂窝场景）：Spec 在第 200 轮稀缺模态 macro-F1 领先 Bitmask +3.39 pp（53.55% vs 50.16%），27 组配对胜出 22 组且上行字节再省 8.1%',
-        '实机 Wi-Fi 端到端验证：限速 UDP 协同上传将截止期内零字节交付率从 TCP 的 62–74% 骤降至 0.5–8.1%；5 客户端 PTB-XL 场景下 Bitmask 均在 39.8s 达成 35% 稀缺客户端 F1',
-        '理论与实验闭环：建立共享前缀交付空窗理论界与块误差分解，完成 ARM64 编解码实测，并诚实归档早期 ModalPulse 方案对照负结果'
-      ],
-      contributionNote: 'IEEE SECON 无线边缘协同主线（378 次蜂窝回放 + Wi-Fi 实机 + ARM64 剖析）'
+      title: 'SECON · 无线边缘系统研究',
+      subtitle: '无线边缘与传感网络方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'AirWeave · Delivery-Based Partial-Update Wireless FL (SECON)',
-      subtitle: 'Wireless Edge Systems · Paced UDP, Bitmask Blocks & Quantized Rank-1 Updates',
-      summary: 'Tackles repeated wireless deadline truncation in multimodal federated learning that starves shared trunk parameters of scarce sensor updates. Sends sensor encoders and prediction heads first, then uses remaining airtime for independently decodable Bitmask blocks or feedback-free quantized rank-1 Spec updates.',
-      highlights: [
-        'Paced UDP + per-modality delivery tracking: Bitmask cuts continuous feedback from 277.1 kB to 28.8 kB while Spec updates full matrices via quantized rank-1 factors with zero scheduling feedback',
-        'Across 378 cellular trace replays on three sensing datasets, Spec lifts round-200 scarce-only macro-F1 by +3.39 pp over Bitmask (53.55% vs 50.16%), winning 22/27 paired runs with 8.1% fewer uplink bytes',
-        'Live Wi-Fi testbed cuts zero-byte deadline-miss rate from 62–74% (TCP) down to 0.5–8.1%; 5-client PTB-XL Bitmask hits 35% scarce-client F1 across all seeds in 39.8s average',
-        'Complete with lossless shared-prefix gap bounds, ARM64 codec profiling & archived ModalPulse ablation controls'
-      ],
-      contributionNote: 'IEEE SECON wireless edge research track (378 cellular replays + live Wi-Fi)'
+      title: 'SECON · Wireless Edge Systems Research',
+      subtitle: 'Wireless Edge Systems · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
-    id: 'icme-reranking',
-    name: 'ICME · Best-of-N T2I Reranking',
-    fullName: 'Research Track · IEEE ICME (T2I Reranking)',
-    owner: 'Research Track',
+    id: 'research-icme-1',
+    name: 'ICME · Track I',
+    fullName: 'Locked Research · IEEE ICME · Track I',
+    owner: 'Private Research',
     visibility: 'research',
+    locked: true,
     role: 'research',
     domain: 'research',
     featured: true,
-    language: 'Python',
+    language: 'Research',
     stars: 0,
     commits: 0,
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['IEEE ICME', 'Text-to-Image Reranking', 'Best-of-N Selection', 'VLM Verification', 'Score Calibration', 'HodgeRank'],
-    related: ['icme-fewshot-iqa', 'icme-noisy-fewshot', 'icmr-experiments'],
-    arch: `flowchart LR
-    P["Pool N · BLIP-224 Stage 1"] -->|"Top-K"| VLM["Qwen2-VL-2B Anchored Log-Odds"]
-    VLM -->|"Semantic Veto δ=0.5"| F["Final Eligible Set F"]
-    F -->|"Post-Veto z-Norm"| WIN["0/187 Flips · -51.4% Reward Calls"]`,
+    tech: ['IEEE ICME', 'Multimedia', 'Locked'],
+    related: [],
     zh: {
-      title: 'ICME · 文生图免训练 Best-of-N 重排：尺度解耦与两阶段淘汰不变性',
-      subtitle: '多媒体生成评测研究 · 翻转阈值 τₓ、后否决可行集标准化与 51.4% 奖励模型省算',
-      summary: '系统剖析免训练文生图 Best-of-N 两阶段重排（BLIP 初筛 + Qwen2-VL-2B 语义校验 + PickScore/HPS 偏好融合）中的尺度耦合与淘汰候选泄露问题：推导精确池级翻转阈值 τₓ，证实传统入围集标准化会让已否决候选反过来翻转最终胜者（187/678 组合翻转），提出最终可行集后否决标准化规则，一举清零两阶段翻转并将偏好模型调用削减 51.4%。',
-      highlights: [
-        '精确翻转阈值与权重解耦：推导池级翻转临界值 τₓ，在 GenAI-Rank（SDXL / DALL-E 3）与 TS2 回放中分离平均权重强度与池内标准差耦合效应',
-        '两阶段淘汰候选不变性：初筛入围标准化消除第一阶段 28/1,731 次替换翻转；进一步在语义否决后的最终可行集 F 上标准化，彻底消除第二阶段 187/678（765/4,678）次否决泄露翻转',
-        '预算省算与诚实权衡：单图可行时跳过偏好打分可将奖励评估从 5,646 次降至 2,742 次（−51.4%），同时显式量化双候选固定间距权衡 tanh(0.5)≈0.462 与四项人评 MOS 差异边界',
-        '端到端预算拆解与昇腾评测：分离初筛剪枝误差与下游重排误差，对比点式 / 循环列表式 / HodgeRank 2B 评审及昇腾/CPU 实测加速（2.37–2.96×）'
-      ],
-      contributionNote: 'IEEE ICME 多媒体研究（三篇 ICME 之一 · 文生图 Best-of-N 重排）'
+      title: 'ICME · 多媒体计算研究（方向一）',
+      subtitle: '多媒体生成与评测方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'ICME · Semantic Score Scaling & Candidate Budgets in Best-of-N T2I Reranking',
-      subtitle: 'Multimedia Generation · Switch Threshold τₓ, Post-Veto Invariance & 51.4% Reward Savings',
-      summary: 'Analyzes score-scale coupling and rejected-candidate leakage in training-free two-stage Best-of-N text-to-image reranking (BLIP + Qwen2-VL-2B + PickScore/HPS). Derives exact switch thresholds τₓ and a post-veto normalization rule over the final eligible set F, eliminating all 187/678 veto-induced winner flips while cutting reward calls by 51.4%.',
-      highlights: [
-        'Exact switch threshold τₓ decoupling reward weight strength from pool-dispersion coupling on GenAI-Rank (SDXL, DALL-E 3) & TS2',
-        'Strict two-stage rejected-candidate invariance: eliminates all 28/1,731 Stage-1 and 187/678 Stage-2 veto-induced winner flips',
-        'Cuts shortlist preference-reward evaluations by 51.4% (5,646 → 2,742) while explicitly documenting the two-finalist tanh(0.5) trade-off',
-        'Budget error decomposition comparing pointwise, cyclic listwise & HodgeRank 2B judges alongside Ascend/CPU timing (2.37–2.96×)'
-      ],
-      contributionNote: 'IEEE ICME research track (1 of 3 ICME papers · Best-of-N T2I Reranking)'
+      title: 'ICME · Multimedia Computing Research (Track I)',
+      subtitle: 'Multimedia Generation · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
-    id: 'icme-fewshot-iqa',
-    name: 'ICME · Few-Shot Generated IQA',
-    fullName: 'Research Track · IEEE ICME (Few-Shot IQA · R-TED + PPEB-BMA)',
-    owner: 'Research Track',
+    id: 'research-icme-2',
+    name: 'ICME · Track II',
+    fullName: 'Locked Research · IEEE ICME · Track II',
+    owner: 'Private Research',
     visibility: 'research',
+    locked: true,
     role: 'research',
     domain: 'research',
     featured: true,
-    language: 'Python',
+    language: 'Research',
     stars: 0,
     commits: 0,
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['IEEE ICME', 'Generated IQA', 'Experimental Design', 'R-TED', 'Bayesian Model Averaging', 'Few-Shot Adaptation'],
-    related: ['icme-reranking', 'icme-noisy-fewshot', 'icmr-experiments'],
-    arch: `flowchart LR
-    POOL["Unlabeled Pool U · Frozen Cues"] --> RTED["R-TED: Min Pairwise Gap Var 2tr(Σ·P_S,xx)"]
-    RTED -->|"k=4..16 MOS"| BMA["PPEB-BMA: Truncated-t Sign-Constrained Closed Form"]
-    BMA --> RES["4-MOS SRCC 0.7107 vs D-opt 0.6996 · Mean vs Evidence Audit"]`,
+    tech: ['IEEE ICME', 'Multimedia', 'Locked'],
+    related: [],
     zh: {
-      title: 'ICME · 生成图像少标注质量评价：R-TED 主动选样与 PPEB-BMA',
-      subtitle: '少样本质量评价研究 · 差值导向转导实验设计与闭式正先验贝叶斯模型平均',
-      summary: '面向新生成模型或新评价维度仅有 4–16 个聚合 MOS 评分的极限预算，提出无标签主动选样规则 R-TED 与闭式正斜率约束估计器 PPEB-BMA：在保留截距观测的同时将其排除出排序方差目标，以 O(k|C|d²) 贪心降低两两分差不确定度，并用截断 Student-t 后验解析分离先验缩放与正交残差，跨 5,382 张图像验证少样本排序增益并独立拆解均值修正与证据权重效应。',
-      highlights: [
-        '差值导向主动选样 R-TED：面向排序任务最小化期望两两分差方差 2tr(Σ·P_S,xx)，规避 D-optimal 过度偏好高范数离群点的问题，复杂度 O(k|C|d²)',
-        '闭式符号约束估计 PPEB-BMA：通过尖峰-半柯西残差与截断 Student-t 后验严格保持正先验斜率，无需微调编码器或迭代采样',
-        '双基准五标尺实测（5,382 图）：4-MOS 下平均 SRCC 达 0.7107，稳定领先同预测器 D-optimal（0.6996，配对增益 +0.0111 [0.0032, 0.0197]）与随机选样（0.6905）',
-        '诚实拆解与边界审计：在固定支持集上独立拆解均值修正（0.7124）与证据加权（0.7018），并完整标注 k=8/16 增益收窄与冻结 HPSv2.1 竞争边界'
-      ],
-      contributionNote: 'IEEE ICME 多媒体研究（三篇 ICME 之一 · 生成图像少标注质量评价）'
+      title: 'ICME · 多媒体计算研究（方向二）',
+      subtitle: '多媒体质量评价方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'ICME · Few-Shot Generated Image Quality Assessment (R-TED & PPEB-BMA)',
-      subtitle: 'Few-Shot IQA · Difference-Targeted Active Design & Sign-Constrained Bayesian Averaging',
-      summary: 'Adapts frozen image-quality predictors to new generated-image rubrics from just 4–16 aggregate MOS ratings via Ranking-Targeted Transductive Experimental Design (R-TED) and closed-form Prior-Projected Bayesian Model Averaging (PPEB-BMA), isolating mean vs evidence sign constraints across 5,382 images.',
-      highlights: [
-        'R-TED minimizes pairwise score-gap variance 2tr(Σ·P_S,xx) in O(k|C|d²) without spending scarce labels on intercept variance or outliers',
-        'Closed-form PPEB-BMA enforces a strictly positive prior slope via truncated Student-t posteriors without iterative sampling or encoder tuning',
-        'Across 5 rubric-dataset panels (5,382 images), 4-MOS mean SRCC reaches 0.7107 vs 0.6996 D-optimal (+0.0111 [0.0032, 0.0197]) and 0.6905 random',
-        'Isolates truncated coefficient means (0.7124) from evidence reweighting (0.7018) and honestly maps k=8,16 and zero-shot HPSv2.1 boundaries'
-      ],
-      contributionNote: 'IEEE ICME research track (2 of 3 ICME papers · Few-Shot Generated IQA)'
+      title: 'ICME · Multimedia Computing Research (Track II)',
+      subtitle: 'Visual Quality · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
-    id: 'icme-noisy-fewshot',
-    name: 'ICME · Noisy Few-Shot Reconstruction',
-    fullName: 'Research Track · IEEE ICME (Noisy Labels & Class Counts)',
-    owner: 'Research Track',
+    id: 'research-icme-3',
+    name: 'ICME · Track III',
+    fullName: 'Locked Research · IEEE ICME · Track III',
+    owner: 'Private Research',
     visibility: 'research',
+    locked: true,
     role: 'research',
     domain: 'research',
     featured: true,
-    language: 'Python',
+    language: 'Research',
     stars: 0,
     commits: 0,
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['IEEE ICME', 'Noisy Few-Shot', 'Class-Count Quotas', 'Graph Flow Balance', 'Optimal Transport', 'NLL Risk Guards'],
-    related: ['icme-fewshot-iqa', 'icme-reranking', 'icmr-experiments'],
-    arch: `flowchart LR
-    HIST["Noisy Histogram + True Class Counts"] --> PEEL["O(C) Leaf Peeling -> Within-Label Quotas"]
-    PEEL --> DP["Joint Soft Membership (Exact DP / Sinkhorn OT)"]
-    DP --> GDA["Rebuilt GDA (71.66% -> 75.35%) + 0.05-nat NLL Guard"]`,
+    tech: ['IEEE ICME', 'Multimedia', 'Locked'],
+    related: [],
     zh: {
-      title: 'ICME · 噪声标注与类别计数驱动的免训练少样本分类器重建',
-      subtitle: '鲁棒少样本识别研究 · O(C) 图流配额识别、DP/OT 联合归属与 0.05-nat 逐查询风险护栏',
-      summary: '针对冻结视觉-语言少样本高斯判别式（GDA）易受单张错标支持图拖垮均值与协方差的问题，利用独立记录的真实类别总数与单邻错误图流量平衡，以 O(C) 剥叶算法识别所有非环错标配额，结合精确动态规划（DP）与最优传输（OT）求解组内槽位竞争并重建分类器，同时配备图失配可信度诊断与 0.05-nat 逐查询 NLL 确定性护栏。',
-      highlights: [
-        '有限样本直方图可识别性：单邻错误图下证明 O(C) 剥叶唯一识别所有非环错标计数，刻画有向环零空间歧义并给出配额偏差的 L₁ 分配误差下界',
-        '计数约束判别式重建：用精确 DP / Sinkhorn OT 建模组内槽位竞争并重建类均值与共享散度，10 数据集 4-shot 错标准确率由 71.66% 提至 75.35%（NLL 0.927 → 0.791），优于同计数独立重建（74.47% / 0.824）',
-        '图失配保护与 306,060 次查询审计：构建支持集可信度诊断 ρ、选择性全局回退与 0.05-nat 逐查询逐类 NLL 上限护栏，覆盖 84 组失配场景',
-        '真实人工错标诚实评估：在分层人工标注上全局配额使全部 6/6 SigLIP 噪声面板精度提升，同时严格区分识别准确率、NLL 与校准 ECE 的不同行为'
-      ],
-      contributionNote: 'IEEE ICME 多媒体研究（三篇 ICME 之一 · 错标少样本分类器重建）'
+      title: 'ICME · 多媒体计算研究（方向三）',
+      subtitle: '鲁棒视觉识别方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'ICME · Reconstructing Few-Shot Classifiers from Noisy Labels & Class Counts',
-      subtitle: 'Robust Few-Shot Learning · O(C) Graph-Flow Quotas, Exact DP/OT & 0.05-nat NLL Guards',
-      summary: 'Uses recorded true support class totals and flow balance on a single-neighbor error graph to identify off-cycle mislabel quotas in O(C) time, infer joint soft memberships via exact DP or optimal transport, and rebuild frozen vision-language GDA classifiers with deterministic 0.05-nat query-wise NLL guards.',
-      highlights: [
-        'Proves O(C) leaf-peeling identifiability of all off-cycle flip counts, characterizes cycle null-space ambiguity & derives L₁ quota-error lower bounds',
-        'Count-constrained DP/OT discriminant rebuilding lifts 10-dataset 4-shot accuracy from 71.66% to 75.35% (NLL 0.927 → 0.791), beating independent same-count rebuilding (74.47% / 0.824)',
-        'Evaluates credibility diagnostic ρ, selective global fallback & 0.05-nat query-wise NLL guards across 84 mismatch episodes (306,060 queries)',
-        'Audits real stratified human noise: global quotas lift accuracy across all 6/6 SigLIP noisy panels while separating recognition accuracy from ECE calibration'
-      ],
-      contributionNote: 'IEEE ICME research track (3 of 3 ICME papers · Noisy Few-Shot Reconstruction)'
+      title: 'ICME · Multimedia Computing Research (Track III)',
+      subtitle: 'Visual Recognition · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
-    id: 'lightweight-uav-active-inspection',
-    name: 'Lightweight UAV Active Inspection',
-    fullName: 'Private · CSCWD UAV Active Identification & Abstention',
-    owner: 'Private Archive',
+    id: 'research-cscwd-1',
+    name: 'CSCWD · Track I',
+    fullName: 'Locked Research · CSCWD · Track I',
+    owner: 'Private Research',
     visibility: 'private',
+    locked: true,
     role: 'creator',
     domain: 'research',
     featured: true,
-    language: 'Python',
+    language: 'Research',
     stars: 0,
-    commits: 3,
+    commits: 0,
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['CSCWD', 'ROS 2 Humble', 'Gazebo 11', 'IMU/GNSS/UWB Fusion', 'NLOS Filtering', 'Next-Best-View', 'Selective Abstention'],
-    related: ['nexus', 'srtp-topology', 'ruleflow', 'secon-airweave'],
-    arch: `flowchart LR
-    REF["Reference Image + 1.25s / 10cm Bound"] --> MATCH["Panel-Masked Wear Matching"]
-    MATCH --> FUSE["NLOS & Maneuver-Aware IMU/GNSS/UWB Filter"]
-    FUSE -->|"<=1 Feasible NBV"| CHECK["Dual Independent Identity & Pose Checks"]
-    CHECK --> OUT["92.1–95.0% Recall · 0 False Accepts / Safe Abstain"]`,
+    tech: ['CSCWD', 'UAV Systems', 'Locked'],
+    related: [],
     zh: {
-      title: 'CSCWD · 轻量无人机带拒识的主动目标识别与定位',
-      subtitle: '具身无人机视觉巡检研究 · 面板掩码磨损匹配、NLOS 融合滤波、单步 NBV 与双独立拒识校准',
-      summary: '面向严格时限（1.25 s）与误差上界（10 cm）下的轻量无人机视觉巡检难题：针对同型号目标仅在被遮挡表面磨损处有差异、机动引入位姿漂移叠加 GNSS/UWB 非视距（NLOS）噪声以及视觉误配与位姿漂移相互污染阈值的三重耦合挑战，提出纯 CPU 机载主动巡检闭环——融合面板掩码磨损匹配、NLOS/机动感知融合滤波、至多一步可行最佳视角（NBV）机动与身份/位姿双独立校准拒识机制，完成 4,608 次在线仿真与室内四旋翼实机验证。',
-      highlights: [
-        '纯 CPU 主动巡检闭环：面板掩码磨损匹配隔离同款外框干扰，结合 NLOS/机动感知 IMU/GNSS/UWB 混合滤波与至多一步可行 NBV 机动暴露遮挡特征',
-        '双独立校准安全拒识：将视觉身份校验与位姿漂移校验解耦标定，高不确定场景主动拒识交由人工复核，防止耦合阈值崩溃',
-        '大规模在线与消融实证（4,608 次在线试验 + 144 次校准 + 864 次消融）：10 cm / 1.25 s 约束下召回率达 92.1%–95.0%，120 基准与 240 NBV/压力负查询实现 0 误接受',
-        '强基线领先与实机飞行验证：三组独立测试集领先 5 个基线 43.0–76.9 pp（主测试集领先 40.4–67.5 pp），并在室内四旋翼实机完成机载 CPU 实时运行验证'
-      ],
-      contributionNote: '第一作者 · CSCWD 轻量无人机主动巡检研究（私有仓脱敏展示，ROS 2 / Gazebo + 实机验证）'
+      title: 'CSCWD · 智能无人机系统研究（一）',
+      subtitle: '具身感知与协同方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'CSCWD · Active Object Identification & Localization with Abstention on Lightweight UAVs',
-      subtitle: 'Embodied UAV Inspection · Panel-Masked Wear Matching, NLOS/Maneuver Fusion, 1-Step NBV & Dual Calibrated Abstention',
-      summary: 'A CPU-only active UAV inspection loop solving strict 1.25 s / 10 cm localization of identical-model objects differing only in occluded wear under GNSS/UWB NLOS noise and maneuver drift. Combines panel-masked wear matching, NLOS- and maneuver-aware IMU/GNSS/UWB mixture filtering, at most one feasible NBV move, and two independently calibrated identity/pose checks for safe abstention.',
-      highlights: [
-        'CPU-only active loop pairing panel-masked wear matching with NLOS/maneuver-aware IMU/GNSS/UWB mixture filtering and <=1 feasible NBV move',
-        'Decoupled identity and pose calibration checks enable safe abstention for human follow-up without coupled-threshold corruption',
-        '4,608 online trials (10 cm, 1.25 s), 144 calibration runs & 864 ablations reach 92.1%–95.0% recall with zero false acceptances across 120 benchmark + 240 NBV/stress negative queries',
-        'Beats 5 baselines by 43.0–76.9 pp on 3 independent sets (40.4–67.5 pp primary), confirmed via physical indoor quadrotor onboard flights'
-      ],
-      contributionNote: 'First author · CSCWD lightweight UAV active inspection (redacted private repo, ROS 2 / Gazebo + real flights)'
+      title: 'CSCWD · UAV Systems Research (Track I)',
+      subtitle: 'Embodied Sensing · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
@@ -2346,39 +2268,40 @@ export const ENTRIES = [
     githubUrl: null,
     demoUrl: null,
     tech: ['Formal Methods', 'Dependency Modeling', 'Temporal Logic', 'Constraint Solving', 'IoT Middleware'],
-    related: ['ruleflow', 'tapsync', 'homemind'],
+    related: ['tapsync', 'homemind'],
     arch: `flowchart LR
-    RF[RuleFlow: Static Dependency Discovery] --> TS[TapSync: Constrained Execution]
+    DM[Dependency Modeling] --> TS[TapSync: Constrained Execution]
     TS --> ASCP[ASCP: Adaptive Consistency Evolution]`,
     zh: {
       title: 'ASCP · 自适应语义一致性保持',
       subtitle: '研究主线 · 动态依赖建模、约束执行与规则演化三层理论框架',
-      summary: '突破既有工作仅做静态冲突检测的局限，构建 RuleFlow（依赖发现）→ TapSync（约束执行）→ ASCP（自适应演化）三层框架，在规则集动态增删变更下持续维持物联网/智能体系统的语义一致性。',
+      summary: '突破既有工作仅做静态冲突检测的局限，构建依赖建模 → TapSync（约束执行）→ ASCP（自适应演化）三层框架，在规则集动态增删变更下持续维持物联网/智能体系统的语义一致性。',
       highlights: [
-        '三层闭环：静态隐式依赖发现、运行时拓扑有序约束执行、环境变化下的自适应边界重算',
+        '三层闭环：依赖建模、运行时拓扑有序约束执行、环境变化下的自适应边界重算',
         '连接形式化方法（时序逻辑、约束求解）与真实智能家居/分布式中间件工程',
-        '与 CSCWD 录用工作一脉相承的核心学术主线'
+        '面向动态自动化与多智能体规则系统的长期学术主线'
       ],
       contributionNote: '核心科研主线框架'
     },
     en: {
       title: 'ASCP · Adaptive Semantic Consistency Preservation',
       subtitle: 'Research Track · 3-Layer Dynamic Dependency & Adaptive Evolution Framework',
-      summary: 'Goes beyond static conflict detection by unifying RuleFlow (dependency discovery), TapSync (runtime constraint enforcement), and ASCP (adaptive boundary evolution) to preserve semantic consistency under dynamic rule changes.',
+      summary: 'Goes beyond static conflict detection by unifying dependency modeling, TapSync (runtime constraint enforcement), and ASCP (adaptive boundary evolution) to preserve semantic consistency under dynamic rule changes.',
       highlights: [
-        'Three-layer formal architecture: Discovery → Constrained Execution → Adaptive Evolution',
+        'Three-layer formal architecture: Dependency Modeling → Constrained Execution → Adaptive Evolution',
         'Bridges temporal logic & constraint solving with practical IoT / multi-agent middleware',
-        'Extends peer-reviewed CSCWD dependency research into adaptive runtime consistency'
+        'Long-horizon research track for dynamic automation and multi-agent rule consistency'
       ],
       contributionNote: 'Core academic research framework'
     }
   },
   {
-    id: 'ruleflow',
-    name: 'RuleFlow',
-    fullName: 'Research Track · RuleFlow (CSCWD)',
-    owner: 'Research Track',
+    id: 'research-cscwd-2',
+    name: 'CSCWD · Track II',
+    fullName: 'Locked Research · CSCWD · Track II',
+    owner: 'Private Research',
     visibility: 'research',
+    locked: true,
     role: 'research',
     domain: 'research',
     featured: false,
@@ -2388,29 +2311,21 @@ export const ENTRIES = [
     updated: '2025-11',
     githubUrl: null,
     demoUrl: null,
-    tech: ['Static Analysis', 'Dependency Graph', 'TAP Rules', 'Graph Algorithms', 'CSCWD'],
-    related: ['tapsync', 'ascp', 'homemind', 'hausragen'],
+    tech: ['CSCWD', 'Rule Systems', 'Locked'],
+    related: [],
     zh: {
-      title: 'RuleFlow · TAP 语义依赖发现',
-      subtitle: '研究主线 · 面向触发-动作规则系统的隐式依赖静态发现（CSCWD）',
-      summary: '针对触发-动作编程（TAP）中「规则 A 隐式影响规则 B」引发的级联故障，通过静态解析触发域与动作副作用构建有向语义依赖图，并对冲突类型与严重性进行形式化分类。',
-      highlights: [
-        '自动挖掘直接矛盾、资源争用、顺序敏感与级联副作用四类隐式耦合',
-        '方法已获国际计算机支持协同设计大会（CSCWD）同行评审录用',
-        '导出结构化依赖图直接驱动 TapSync 运行时执行守护'
-      ],
-      contributionNote: 'CSCWD 科研成果核心方法'
+      title: 'CSCWD · 协同规则系统研究（二）',
+      subtitle: '触发-动作规则系统方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'RuleFlow · Semantic Dependency Discovery',
-      subtitle: 'Research Track · Static Hidden-Dependency Analysis for TAP Systems (CSCWD)',
-      summary: 'Statically analyzes Trigger-Action Programming (TAP) rule sets to uncover hidden couplings where Rule A’s action side-effects silently perturb Rule B’s trigger domain, classifying cascading conflicts before deployment.',
-      highlights: [
-        'Classifies contradiction, resource contention, ordering sensitivity & cascading side effects',
-        'Accepted at the International Conference on Computer Supported Cooperative Work in Design (CSCWD)',
-        'Produces structured dependency graphs consumed directly by TapSync at runtime'
-      ],
-      contributionNote: 'Peer-reviewed CSCWD research track'
+      title: 'CSCWD · Collaborative Rule Systems Research (Track II)',
+      subtitle: 'Rule Systems · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
@@ -2429,26 +2344,26 @@ export const ENTRIES = [
     githubUrl: null,
     demoUrl: null,
     tech: ['Execution Middleware', 'Topological Scheduling', 'Conflict Resolution', 'Reactive Systems'],
-    related: ['ruleflow', 'ascp', 'homemind'],
+    related: ['ascp', 'homemind'],
     zh: {
       title: 'TapSync · 语义一致性执行中间件',
       subtitle: '研究主线 · 低于 10ms 开销的并发 TAP 规则拓扑有序调度中间件',
-      summary: '与 RuleFlow 配套的运行时约束执行中间件：拦截并发触发的规则指令，对照依赖图动态规划拓扑执行序，实时阻断写后读与并发状态竞态。',
+      summary: '面向并发触发-动作规则的运行时约束执行中间件：拦截并发触发的规则指令，对照语义依赖关系动态规划拓扑执行序，实时阻断写后读与并发状态竞态。',
       highlights: [
-        '消费 RuleFlow 依赖图，在单次规则分派 <10ms 开销内完成拓扑调度与冲突拦截',
-        '弥合「发现依赖」与「保障真实执行正确」之间的工程鸿沟'
+        '在单次规则分派 <10ms 开销内完成拓扑调度与并发冲突拦截',
+        '弥合静态分析与保障真实运行时执行正确之间的工程鸿沟'
       ],
-      contributionNote: 'RuleFlow-TapSync-ASCP 研究闭环执行层'
+      contributionNote: 'TapSync-ASCP 研究闭环执行层'
     },
     en: {
       title: 'TapSync · Consistency Enforcement Middleware',
       subtitle: 'Research Track · Sub-10ms Topological Scheduling for Concurrent TAP Rules',
-      summary: 'The runtime counterpart to RuleFlow: intercepts concurrent rule dispatches, computes dependency-respecting topological execution schedules, and prevents write-after-read races with <10ms overhead.',
+      summary: 'Runtime consistency enforcement middleware for concurrent trigger-action rules: intercepts concurrent dispatches, computes dependency-respecting topological execution schedules, and prevents write-after-read races with <10ms overhead.',
       highlights: [
         'Real-time conflict prevention & topological ordering in <10ms per dispatch',
-        'Closes the loop between static dependency discovery and live execution safety'
+        'Closes the loop between dependency analysis and live execution safety'
       ],
-      contributionNote: 'Execution-layer research system paired with RuleFlow'
+      contributionNote: 'Execution-layer research system paired with ASCP'
     }
   },
   {
@@ -2499,7 +2414,7 @@ export const ENTRIES = [
     githubUrl: null,
     demoUrl: null,
     tech: ['Python', 'VLM', 'YOLO', 'OCR', 'Semantic Graph', 'Config Distribution'],
-    related: ['nexus', 'icmr-experiments'],
+    related: ['nexus'],
     zh: {
       title: 'SRTP 网络拓扑理解与配置项分发',
       subtitle: '团队科研私有仓（脱敏）· VLM + YOLO + OCR 物理拓扑图恢复与语义分发',
@@ -2522,50 +2437,36 @@ export const ENTRIES = [
     }
   },
   {
-    id: 'icmr-experiments',
-    name: 'ICMR · Multimodal Vector Lakes',
-    fullName: 'Private · ACM ICMR Nullspace Steering & Four-Route Archive',
-    owner: 'Private Archive',
+    id: 'research-icmr',
+    name: 'ICMR · Multimodal Retrieval Track',
+    fullName: 'Locked Research · ACM ICMR',
+    owner: 'Private Research',
     visibility: 'private',
+    locked: true,
     role: 'creator',
     domain: 'research',
     featured: true,
-    language: 'Python',
+    language: 'Research',
     stars: 0,
-    commits: 1,
+    commits: 0,
     updated: '2026-12',
     githubUrl: null,
     demoUrl: null,
-    tech: ['ACM ICMR', 'Multimodal Retrieval', 'FAISS HNSW', 'Nullspace Steering', 'Dual QP', 'Fisher Gating', 'Zero-Reindex'],
-    related: ['colt-quantile-tracking', 'secon-airweave', 'multi-conf-essay', 'adrs'],
-    arch: `flowchart LR
-    Q["Raw Cross-Modal Query q"] --> S1["Stage 1: Σ_T^-1 + Dual QP Nullspace Steering"]
-    S1 -->|"Escapes 99.9% HNSW Island"| ANN["Frozen Unified FAISS HNSW (Zero Re-Index)"]
-    ANN -->|"Top-K (16–32)"| S2["Stage 2: Pooled-Fisher Gate + Raw Cosine (~20µs)"]
-    S2 --> OUT["98.5–100% Oracle Recovery · 12–34× Less Leakage"]`,
+    tech: ['ACM ICMR', 'Multimedia Retrieval', 'Locked'],
+    related: [],
     zh: {
-      title: 'ICMR · 统一多模态向量湖双平面零空间转向与图陷阱逃逸',
-      subtitle: '多媒体检索研究 · 零重索引零元数据逃逸 FAISS HNSW 模态孤岛图陷阱',
-      summary: '通过直接解剖 14,976 至 1,000,000 向量规模的真实 FAISS HNSW Level-0 邻接图，首次揭示统一多模态向量湖中的「模态孤岛图陷阱」：98.30%–99.998% 源模态顶点零跨模态连边，导致即便 100% 理想元数据预过滤（IDSelector）在 efSearch=1024（10.5–13.9 ms）下 Hit@1 仍坍塌至 0.0%–4.0%。提出无需重索引与元数据列的双平面最大间隔零空间转向，以 ~20 µs/query 开销实现跨 7 大冻结模型家族的近全量恢复与百万级 HNSW 逃逸（同步归档早期四路线对照实验库）。',
-      highlights: [
-        '解剖真实 FAISS Level-0 邻接图发现「模态孤岛图陷阱」：98.30%–99.998% 源顶点缺失跨模态出边，阐明为何原生元数据预过滤在冻结混合向量湖上彻底失灵',
-        'Stage 1 目标零空间转向：仅用目标协方差 Σₜ 最小化目标流形排序畸变（Theorem 1），并以侵入校准对偶二次规划推广至 M≥3 异构复合查询（Theorem 2）',
-        'Stage 2 混合 Fisher 联合门控与原余弦无损还原：仅在 Top-K（K=16–32）候选上以 ~20 µs/query 完成过滤与原始余弦恢复（Corollary 3），无需成对标注',
-        '实证覆盖 7 大冻结模型家族（含 7B 指令多模态大模型 VLM2Vec-Qwen2VL-7B 与音文 CLAP）：98.5%–100.0% 过滤理想恢复、真实四模态湖视觉泄漏降 12×–34×、1M 规模延迟降 1.6×–2.7×'
-      ],
-      contributionNote: 'ACM ICMR 多媒体检索主线（私有仓脱敏展示，含早期四路线基线归档）'
+      title: 'ICMR · 多模态检索系统研究',
+      subtitle: '多媒体检索方向 · 论文技术问题、研究缺口与解决思路已锁定，暂不对外公开',
+      summary: '该论文方向的技术问题、研究缺口、核心方法与实验结论均已锁定，暂不对公网开放展示。',
+      highlights: [],
+      contributionNote: '内容已锁定 · 暂不对外公开'
     },
     en: {
-      title: 'ICMR · Dual-Plane Nullspace Steering for Unified Multimodal Vector Lakes',
-      subtitle: 'Multimedia Retrieval · Zero-Reindex Escape from FAISS HNSW Modality-Island Trapping',
-      summary: 'Direct level-0 adjacency anatomy on real FAISS HNSW indices (14,976 to 1,000,000 vectors) uncovers Modality-Island Graph Trapping: 98.30%–99.998% of source vertices have zero level-0 edges crossing into the target modality, causing even 100% oracle IDSelector pre-filtering to collapse to 0.0%–4.0% Hit@1. Introduces zero-reindex, zero-metadata Dual-Plane Max-Margin Nullspace Steering achieving 98.5%–100.0% oracle recovery in ~20 µs/query (alongside earlier 4-route baseline archive).',
-      highlights: [
-        'Uncovers Modality-Island Graph Trapping on real 14.9K–1M FAISS HNSW graphs (98.30%–99.998% zero cross-modal level-0 edges)',
-        'Stage 1 minimizes target-manifold distortion using target covariance Σₜ alone (Theorem 1), extended to M≥3 composite lakes via intrusion-calibrated dual QP (Theorem 2)',
-        'Stage 2 filters only top-K (16–32) candidates with pooled-covariance Fisher union gates & exact raw-cosine restoration in ~20 µs/query without paired labels (Corollary 3)',
-        '98.5%–100.0% filtered-oracle recovery across 7 frozen model families (incl. 7B MLLMs & CLAP), 12×–34× lower visual leakage in a 4-modality lake & 1.6×–2.7× lower latency at 1M scale'
-      ],
-      contributionNote: 'ACM ICMR multimedia retrieval track (redacted private archive)'
+      title: 'ICMR · Multimodal Retrieval Systems Research',
+      subtitle: 'Multimedia Retrieval · Technical problem, research gap & methodology locked',
+      summary: 'Technical problem statements, research gaps, methodology, and results for this track are sealed and unavailable publicly.',
+      highlights: [],
+      contributionNote: 'Sealed · Restricted from public view'
     }
   },
   {
@@ -2584,7 +2485,7 @@ export const ENTRIES = [
     githubUrl: null,
     demoUrl: null,
     tech: ['Academic Research', 'CSCWD', 'SECON', 'ICME', 'ICMR', 'COLT', 'Static Audit'],
-    related: ['icmr-experiments', 'ruleflow', 'ascp'],
+    related: ['ascp', 'tapsync'],
     zh: {
       title: '多顶会科研调研与代码质量审计库',
       subtitle: '学术科研私有仓（脱敏）· 覆盖 CSCWD / SECON / ICME / ICMR / COLT 五会议',
@@ -3046,7 +2947,7 @@ export const TIMELINE_WAVES = [
       { id: 'skill-lab', date: '12月' },
       { id: 'ascend-com', date: '12月' },
       { id: 'vigil-by-lanternlight', date: '12月' },
-      { id: 'icmr-experiments', date: '12月' }
+      { id: 'research-icmr', date: '12月' }
     ]
   }
 ];
@@ -3101,12 +3002,12 @@ export const WRITING = [
     date: '2026 · 05',
     tag: { zh: '语义一致性科研', en: 'Semantic Consistency' },
     title: {
-      zh: '隐式语义依赖：触发-动作规则系统（RuleFlow → TapSync → ASCP）的演化与守护',
-      en: 'Hidden Semantic Dependencies: From RuleFlow Discovery to TapSync & ASCP Adaptive Consistency'
+      zh: '语义一致性运行时守护：触发-动作规则系统（TapSync → ASCP）的调度与演化',
+      en: 'Runtime Semantic Consistency: Topological Scheduling & Adaptation Across TapSync and ASCP'
     },
     summary: {
-      zh: '从 CSCWD 录用工作出发，讨论规则 A 隐式扰动规则 B 的静态图建模、亚 10ms 拓扑执行守护以及动态环境下的自适应一致性保持。',
-      en: 'Tracing the CSCWD research arc from static hidden-dependency discovery in TAP rules to sub-10ms runtime enforcement and adaptive consistency boundaries.'
+      zh: '聚焦并发触发-动作规则系统的运行时约束执行，讨论亚 10ms 拓扑调度中间件以及动态环境下的自适应语义一致性演化架构。',
+      en: 'Explores sub-10ms topological scheduling and adaptive semantic consistency evolution for concurrent trigger-action rule systems across TapSync and ASCP.'
     },
     relatedRepo: 'ascp'
   }
