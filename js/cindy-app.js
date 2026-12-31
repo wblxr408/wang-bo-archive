@@ -76,7 +76,7 @@ const I18N = {
     faqTitle: '关于这份档案的<span class="red">常见问题</span>。',
     faqs: [
       ['01', `为什么这里收录了 ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库 + ${ARCHIVE_STATS.researchTracks} 条研究线？`, `本档案全面核验了 GitHub 账号 wblxr408（含早期别名 Wblxr）下的全部 ${ARCHIVE_STATS.ownPublicRepos} 个自有原创公开仓、${ARCHIVE_STATS.externalPublicRepos} 个外部组织/团队实际提交仓（含 AgnesAI-Labs/agh-plugin-market 18 commits / 19 PRs 与华为昇腾 hicann 3 个 C++ 算子仓），并完整纳入 ${ARCHIVE_STATS.privateRepos} 个本机私有/在研核心工程（含最新 AgentMonitor、Skill-Lab V11、AWR）与 ${ARCHIVE_STATS.researchTracks} 条科研主线。`],
-      ['02', '私有仓库（PRIVATE）卡片为什么没有 GitHub 链接？', `涉及核心在研基础设施（AgentMonitor 系统级 EDR、Skill-Lab SkillScope V11、AWR 工作区虚拟化引擎、HUAWEI-OS）、参赛工程（华为 ICT 挑战赛、2027 4C、《灯影守望》）与团队科研（SRTP 网络拓扑、ICMR 2027）的 ${ARCHIVE_STATS.privateRepos} 个工程保持私有，本页严格按脱敏规范展示架构简介与核验成果，绝不暴露私有链接或敏感路径。`],
+      ['02', '私有仓库（PRIVATE）卡片为什么没有 GitHub 链接？', `涉及核心在研基础设施（AgentMonitor 系统级 EDR、Skill-Lab SkillScope V11、AWR 工作区虚拟化引擎、HUAWEI-OS）、参赛工程（华为 ICT 挑战赛、4C 节气多赛道、《灯影守望》）与团队科研（SRTP 网络拓扑、ICMR、CSCWD 无人机巡检）的 ${ARCHIVE_STATS.privateRepos} 个工程保持私有，本页严格按脱敏规范展示架构简介与核验成果，绝不暴露私有链接或敏感路径。`],
       ['03', '首页人物头像可以交互吗？', '可以！直接点击首页右侧的人物立绘，即可触发与 cindy.app 一致的 10 步 RGB 故障扫描切换动效，在「红蓝轮廓光主态（WANG BO // READY）」与「高对比深红异态（WANG BO // ALTER EGO）」之间切换。'],
       ['04', '翻页的红色带子拉扯动效怎么触发？', '在首页向下滚动鼠标滚轮（或直接点击红色主按钮 / 底部 SCROLL），字母右侧的红色光标方块会先横向射出变成斜切红带并跑马滚动，随后上下边缘撕开拉扯铺满全屏，呈现 7 行交错文字、实时 EXEC 进度 HUD 与盖章大字，再无缝切入下方的斜切速度感应横幅与奶油纸内容区。'],
       ['05', 'Agnes Harness 生态的 19 个仓库分别是什么？', '包括向官方市场 AgnesAI-Labs/agh-plugin-market 提交的 18 次合并提交 / 19 个 PR，以及 18 个独立开源的原创插件仓：涵盖 3D 山门壁纸、桌面宠物、视频分镜工坊、离线知识图谱、三级质性访谈工作台、Basic Memory MCP 桥接、安全审计（ARTEX/BugHunter）、文档对账与研究/求职工作流。'],
@@ -128,7 +128,7 @@ const I18N = {
     faqTitle: 'Frequently asked <span class="red">questions</span>.',
     faqs: [
       ['01', `Why are ${ARCHIVE_STATS.totalGitHubRepos} repos + ${ARCHIVE_STATS.researchTracks} research tracks indexed here?`, `Audits every verified contribution under wblxr408 (including early alias Wblxr): ${ARCHIVE_STATS.ownPublicRepos} owned public repos, ${ARCHIVE_STATS.externalPublicRepos} external OSS/team repos, plus ${ARCHIVE_STATS.privateRepos} redacted private systems (including AgentMonitor, Skill-Lab V11, AWR) and ${ARCHIVE_STATS.researchTracks} core research lines.`],
-      ['02', 'Why do Private (redacted) cards omit GitHub links?', 'Core in-progress runtimes (AgentMonitor, Skill-Lab V11, AWR), competition builds (Huawei ICT, 2027 4C, Vigil by Lanternlight), and lab repos remain private and are showcased strictly as public-safe summaries with zero private links exposed.'],
+      ['02', 'Why do Private (redacted) cards omit GitHub links?', 'Core in-progress runtimes (AgentMonitor, Skill-Lab V11, AWR), competition builds (Huawei ICT, 4C Solar Terms, Vigil by Lanternlight), and lab repos remain private and are showcased strictly as public-safe summaries with zero private links exposed.'],
       ['03', 'Is the hero character interactive?', 'Yes — click Wang Bo’s portrait on the right side of the hero to trigger the 10-step RGB glitch swap between READY and ALTER EGO variants.'],
       ['04', 'How does the ribbon-split portal transition work?', 'Scroll down from the hero (or click the red CTA / SCROLL cue): the red cursor shoots horizontally into a chamfered marquee band, then pulls apart vertically to tear open the full-screen crimson halftone portal before handing off across the velocity-skewed ticker into Section 01.'],
       ['05', 'What spans the 19-repo Agnes Harness ecosystem?', '18 merged commits / 19 PRs to AgnesAI-Labs/agh-plugin-market plus 18 original open-source plugin repos spanning 3D wallpapers, desktop pets, video storyboards, offline knowledge graphs, qualitative coding, Basic Memory MCP bridges, defensive security reviews, ETL reconciliation, and research/career workflows.'],
@@ -388,7 +388,7 @@ class CindyWangBoArchive {
       </div>
       <div class="own-box">
         <h4>严格脱敏与证据纪律（${ARCHIVE_STATS.privateRepos} 个私有仓 + ${ARCHIVE_STATS.researchTracks} 条科研线）</h4>
-        <p>未公开的核心基础设施（AgentMonitor EDR、Skill-Lab V11、Rust+WinFsp AWR）与竞赛/科研仓（华为 ICT、2027 4C、《灯影守望》、SRTP/ICMR）均以安全脱敏卡呈现，零私有链接外泄。</p>
+        <p>未公开的核心基础设施（AgentMonitor EDR、Skill-Lab V11、Rust+WinFsp AWR）与竞赛/科研仓（华为 ICT、4C 节气、《灯影守望》、SRTP/ICMR）均以安全脱敏卡呈现，零私有链接外泄。</p>
       </div>
     ` : `
       <div class="own-box">
@@ -397,7 +397,7 @@ class CindyWangBoArchive {
       </div>
       <div class="own-box">
         <h4>Redacted Privacy &amp; Evidence Discipline (${ARCHIVE_STATS.privateRepos} Private + ${ARCHIVE_STATS.researchTracks} Research)</h4>
-        <p>Core runtimes (AgentMonitor EDR, Skill-Lab V11, Rust+WinFsp AWR), competition entries (Huawei ICT, 2027 4C, Vigil by Lanternlight), and lab repos (SRTP, ICMR) are showcased safely with zero private URL exposure.</p>
+        <p>Core runtimes (AgentMonitor EDR, Skill-Lab V11, Rust+WinFsp AWR), competition entries (Huawei ICT, 4C Solar Terms, Vigil by Lanternlight), and lab repos (SRTP, ICMR) are showcased safely with zero private URL exposure.</p>
       </div>
     `;
   }
