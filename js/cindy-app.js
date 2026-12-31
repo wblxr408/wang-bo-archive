@@ -887,7 +887,7 @@ class CindyWangBoArchive {
       const badge = e.visibility === 'private'
         ? '<span class="rw-tag priv">PRIVATE</span>'
         : e.visibility === 'research'
-          ? '<span class="rw-tag res">RESEARCH</span>'
+          ? '<span class="rw-tag res">RESEARCH</span> <span class="rw-tag priv">PRIVATE</span>'
           : e.owner !== 'wblxr408'
             ? `<span class="rw-tag ext">${esc(e.owner)}</span>`
             : '';
@@ -963,7 +963,7 @@ class CindyWangBoArchive {
         <article class="trust-row" data-open-entry="${esc(e.id)}">
           <div class="tr-num">${String(i + 1).padStart(2, '0')}</div>
           <div class="tr-body">
-            <h3>${esc(e[lang].title)} ${e.visibility === 'private' ? '<span class="rw-tag priv" style="vertical-align:middle;margin-left:6px">PRIVATE</span>' : ''}</h3>
+            <h3>${esc(e[lang].title)} <span class="rw-tag priv" style="vertical-align:middle;margin-left:6px">PRIVATE</span></h3>
             <p>${esc(e[lang].subtitle)}</p>
           </div>
           <div class="tr-arrow">${lang === 'zh' ? '检视 ↗' : 'INSPECT ↗'}</div>
@@ -1477,8 +1477,8 @@ class CindyWangBoArchive {
     const actions = [];
     if (e.githubUrl) {
       actions.push(`<a class="btn-red" style="padding:10px 20px;font-size:13.5px" href="${esc(e.githubUrl)}" target="_blank" rel="noopener">GitHub Repository ↗</a>`);
-    } else if (e.visibility === 'private') {
-      actions.push(`<span class="cm-pill red">🔒 ${lang === 'zh' ? '私有仓库 · 源码未公开' : 'Private Repo · Source Redacted'}</span>`);
+    } else if (e.visibility === 'private' || e.visibility === 'research') {
+      actions.push(`<span class="cm-pill red">🔒 ${lang === 'zh' ? '私有仓库 / 科研主线 · 源码未公开' : 'Private · Source Redacted'}</span>`);
     }
     if (e.demoUrl) {
       actions.push(`<a class="btn-line" style="padding:9px 18px;font-size:13.5px" href="${esc(e.demoUrl)}" target="_blank" rel="noopener">${lang === 'zh' ? '访问在线站点 ↗' : 'Live Demo ↗'}</a>`);
@@ -1494,7 +1494,7 @@ class CindyWangBoArchive {
       <div class="cm-body">
         <div class="cm-pills">
           <span class="cm-pill red">${esc(dom?.[lang].short || '')}</span>
-          ${e.visibility === 'private' ? '<span class="cm-pill red">PRIVATE · REDACTED</span>' : `<span class="cm-pill">${esc(e.owner)}</span>`}
+          ${(e.visibility === 'private' || e.visibility === 'research') ? '<span class="cm-pill red">PRIVATE · REDACTED</span>' : `<span class="cm-pill">${esc(e.owner)}</span>`}
           ${e.language ? `<span class="cm-pill">${esc(e.language)}</span>` : ''}
           ${e.commits ? `<span class="cm-pill">${e.commits} commits</span>` : ''}
           ${e.stars ? `<span class="cm-pill">★ ${e.stars}</span>` : ''}
@@ -1711,7 +1711,7 @@ class CindyWangBoArchive {
     }).map((e) => ({
       label: e[lang].title,
       sub: `${e.fullName} · ${e[lang].subtitle}`,
-      kbd: e.visibility === 'private' ? 'LOCK' : (e.language || 'REPO'),
+      kbd: (e.visibility === 'private' || e.visibility === 'research') ? 'LOCK' : (e.language || 'REPO'),
       run: () => this.openDossierModal(e.id)
     }));
 
