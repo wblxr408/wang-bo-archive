@@ -6,6 +6,7 @@
  */
 import { ARCHIVE_STATS, DOMAINS, ENTRIES, LANG_COLORS, PROFILE, TIMELINE_WAVES, WRITING } from '../data/archive-data.js';
 import { BAGU_TRACKS, INTERVIEW_NOTES, PLAYGROUND_PORTAL, TEARDOWN_NOTES, TEARDOWN_TRACKS } from '../data/notes-data.js';
+import { FIELD_HANDBOOKS, SEVEN_STACK_SPECS } from '../data/handbooks-data.js';
 import { initCindyMotion, initHarnessDeckHop } from './cindy-fx.js';
 
 let mermaidPromise = null;
@@ -31,49 +32,49 @@ function esc(str) {
 
 const I18N = {
   zh: {
-    nav: ['代表工程', 'Agent 架构', '系统与算子', `全量 ${ARCHIVE_STATS.totalEntries} 仓`, '科研主线', '演化历程', '工程手记', '游乐场·笔记'],
+    nav: ['代表工程', '七件套架构', '系统与算子', `全量 ${ARCHIVE_STATS.totalEntries} 仓`, '科研主线', '建仓波形', '六大手册', '游乐场·笔记'],
     navCta: `检索 ${ARCHIVE_STATS.totalGitHubRepos} 仓库`,
-    heroTag: 'CONSIDER IT BUILT · SOUTHEAST UNIVERSITY',
-    heroTitlePre: '探索知识，构建',
-    heroTitleAccent: '智能系统。',
-    heroLead: `王博（wblxr408），东南大学软件工程。聚焦自治智能体运行时、系统级 Agent 监控（AgentMonitor）、技能准入评测（Skill-Lab V11）、华为昇腾 CANN 算子与知识发现系统——完整收录已核验的 ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库与 ${ARCHIVE_STATS.researchTracks} 条核心科研主线。`,
-    heroCtaPrimary: `向下拉开档案 · 探索 ${ARCHIVE_STATS.totalGitHubRepos} 仓库`,
+    heroTag: 'CONSIDER IT BUILT · AI-NATIVE SYSTEMS ARCHITECT',
+    heroTitlePre: '造系统，不止',
+    heroTitleAccent: '写代码。',
+    heroLead: `王博（wblxr408），东南大学软件工程。自研七件套 AI-Native 运行时（AWR · ADRS · ATR · ContextRail · Context Bridge · Skill-Lab V11 · AgentMonitor），贯通昇腾 950PR 算子、鸿蒙零信任安全审计与 ${ARCHIVE_STATS.totalGitHubRepos} 个真实工程仓库。`,
+    heroCtaPrimary: `撕开档案 · 进入七件套与 ${ARCHIVE_STATS.totalGitHubRepos} 仓`,
     heroCtaGh: `GitHub ☆ ${ARCHIVE_STATS.totalStars} · ${ARCHIVE_STATS.totalCommits}+ Commits`,
-    heroSublink: `⌘K 极速检索全量 ${ARCHIVE_STATS.totalEntries} 项工程与科研档案 →`,
-    portalPrompt: '探索知识组织，构建自治智能体系统。',
-    portalStampTop: 'WANG BO',
-    portalStampBot: 'ARCHIVE',
+    heroSublink: `⌘K 一键检索全量 ${ARCHIVE_STATS.totalEntries} 项工程、6 部原创手册与笔记 →`,
+    portalPrompt: '不靠 Prompt 祈祷——用确定性系统让智能体真正上生产。',
+    portalStampTop: 'CONSIDER',
+    portalStampBot: 'IT BUILT',
     s01Name: 'FLAGSHIP SHOWCASE',
-    s01Title: '把复杂系统做成<span class="red">可交互的真实工程</span>。',
-    s01Lead: '点击下方任意设备工作台卡片切换明暗预览并置顶；点击右下角按钮即可展开含 Mermaid 架构图与源码证据的完整工程档案。',
-    s02Name: 'AGENT ARCHITECTURE',
-    s02Title: '跨宿主运行时、<span class="red">行为监控与技能准入</span>。',
-    s02Lead: '贯通 ADRS（219 commits）自主研究、AWR（Rust+WinFsp+IFC 隔离）、AgentMonitor 系统级 EDR 监控、Skill-Lab V11（L0–L5 准入门禁）与 ContextRail 最小上下文重建，构筑可观测、可止损、可回放的 Agent 基础设施闭环。',
+    s01Title: '不写一次性 Demo，只造<span class="red">可交互的真实系统</span>。',
+    s01Lead: '点击下方任意设备工作台切换明暗并置顶；每一张卡片背后都是可验证架构、真实提交与线上或本机实测证据。',
+    s02Name: 'SEVEN-SYSTEM AI-NATIVE STACK',
+    s02Title: '一套完整的 <span class="red">AI-Native 七件套操作系统</span>。',
+    s02Lead: '不止是“会调工具的 Agent”——点击上方 7 张系统牌或下方 7 联标签，深度检视 Rust+WinFsp 并行写隔离、240 页全网深潜、零依赖 EDR 止损、L0–L5 技能门禁、最小上下文重建、跨宿主记忆与非 root 沙箱如何咬合成闭环。',
     s03Name: 'SYSTEMS & PRODUCTS',
-    s03Title: '从昇腾底层算子到<span class="red">全栈交互产品</span>。',
-    s03Lead: '既能下潜至华为昇腾 950PR BLAS 算子（Csyr2 / Chpr）、鲲鹏 HPCG 与 ROS2 无人机厘米级定位，也能交付高完成度的知识地图、招聘聚合引擎与 2.5D 游戏。',
-    s03Note: `所有 ${ARCHIVE_STATS.externalPublicRepos} 个外部开源/协作仓提交均已核验 GitHub Commit 记录；${ARCHIVE_STATS.privateRepos} 个本机私有/在研工程（含 AgentMonitor、Skill-Lab、AWR 等）严格脱敏展示，零私有链接外泄。`,
+    s03Title: '下潜昇腾与鸿蒙内核，上探<span class="red">全栈真实产品</span>。',
+    s03Lead: '既能合入华为昇腾 950PR BLAS 算子、落地鸿蒙双进程安全审计与 ROS2 厘米级无人机定位，也能交付 17 站 Vercel 游乐场矩阵与高完成度交互应用。',
+    s03Note: `所有 ${ARCHIVE_STATS.externalPublicRepos} 个外部开源/协作仓提交均已核验 GitHub Commit 记录；${ARCHIVE_STATS.privateRepos} 个私有/在研系统（含 AWR、AgentMonitor、Skill-Lab V11、HUAWEI-OS 等）严格脱敏呈现，零私有链接外泄。`,
     s04Name: `ALL ${ARCHIVE_STATS.totalEntries} REPOSITORIES`,
-    s04Title: `全部参与提交的 <span class="red">${ARCHIVE_STATS.totalGitHubRepos} 个仓库</span>与科研生态。`,
-    s04Lead: '支持按领域、公开/外部贡献/私有脱敏/科研主线与关键词毫秒级检索（已同步最新 AgentMonitor 与 Skill-Lab V11）。点击任意一行打开带架构图的完整档案弹窗。',
-    searchPh: '搜索仓库名、语言、技术栈或外部组织（如 AgentMonitor / Skill-Lab / Ascend / Agnes / Rust）...',
+    s04Title: `<span class="red">${ARCHIVE_STATS.totalGitHubRepos} 仓源码证据</span>，拒绝空洞简历。`,
+    s04Lead: '覆盖全部自有公开仓、外部上游贡献、脱敏核心系统与科研主线——按领域、可见性或关键词毫秒级检索，点击任意行展开完整架构弹窗。',
+    searchPh: '搜索七件套、六大手册、语言或组织（如 AWR / ADRS / AgentMonitor / HUAWEI-OS / Ascend / Hot100）...',
     s05Name: 'RESEARCH TRACKS',
-    s05Title: '围绕<span class="red">知识发现</span>与<span class="red">语义一致性</span>的长期主线。',
-    s05Lead: '比起零散的功能堆砌，这些科研主线追问系统背后的结构与一致性机制：知识图谱如何驱动发现，隐藏规则依赖如何在执行时被持续守护。',
-    mfKicker: 'ENGINEERING MANIFESTO // FIRST PRINCIPLES',
-    mfTitle: '从现象追到机制，从模型落到可复现工程。',
+    s05Title: '从现象追到底层机制的<span class="red">五条科研主线</span>。',
+    s05Lead: '不堆叠表面功能，持续追问两个根问题：知识如何被结构化发现，隐式规则依赖如何在动态环境中维持语义一致。',
+    mfKicker: 'ENGINEERING MANIFESTO // DETERMINISTIC SYSTEMS',
+    mfTitle: '不靠 Prompt 祈祷，靠确定性系统兜底。',
     s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
-    s06Title: '16 个月真实建仓节律，<span class="red">波峰与波谷</span>一目了然。',
+    s06Title: '16 个月建仓脉冲：<span class="red">真实波峰与蓄力波谷</span>。',
     s06Lead: `严格按 GitHub API 真实 created_at 建仓日期与外部仓首次提交时间逐月校准（共 ${ARCHIVE_STATS.totalGitHubRepos} 仓），用竖立连续波形如实呈现 6 个高产波峰与 3 个蓄力波谷——点击任意波峰节点或仓库徽章即可深入检视。`,
-    s07Name: 'FIELD NOTES & WRITING',
-    s07Title: '工程手记与<span class="red">机制复盘</span>。',
-    s07Lead: '把真实踩坑、架构取舍与硬件算子调优沉淀为可验证的文字记录，点击任意手记卡片可直接检视对应源码工程。',
+    s07Name: 'ORIGINAL FIELD HANDBOOKS',
+    s07Title: '六部原创<span class="red">实战工程手册</span> · 目录与概要预览。',
+    s07Lead: '把一线工程落地、底层算子调优、校招核心原理与复杂现场交付沉淀为六册体系化原典（Agent · Java 后端 · AI 大模型 · 算子开发 · Hot 100 · FDE）。下方开放各册核心主张、内容概要与完整章节目录大纲预览。',
     s08Name: 'PLAYGROUND & LIVING NOTES',
-    s08Title: '个人游乐场与<span class="red">持续更新的知识笔记</span>。',
-    s08Lead: '以 Vercel 生态为主阵地，打通 BO\'S PLAYGROUND 互动游乐场、持续演进的「面试八股文笔记」与以工程剖析为核心的「项目拆解笔记」三大活水版面。',
+    s08Title: '17 站个人游乐场与<span class="red">持续演进的活水笔记</span>。',
+    s08Lead: '以 Vercel 为主阵地，串联 BO\'S PLAYGROUND 17 个学习/科研/求职互动站，并开放「面试八股文笔记」与「项目拆解笔记」两大增量知识版面。',
     baguDesc: '聚焦大模型推理、Agent 运行时安全、MySQL/Redis、操作系统计网与 C++/Rust 底层——每篇浓缩核心机制、高频追问与常见反例，持续增量更新。',
     teardownDesc: '以真实项目拆解为导向：统一按「场景瓶颈 → 架构链路 → 性能/安全/成本/自进化权衡 → 面试深挖追问」解剖工程决策，可一键直达源码架构图。',
-    dhLead: `Vercel 主阵地矩阵（Profile · Playground · Career Map · Skill Bookshelf）· ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库 + 持续更新笔记库。`,
+    dhLead: `Vercel 主阵地矩阵（Profile · BO'S PLAYGROUND 17 站 · LLM Career Map · Skill Bookshelf）· 七件套自研内核 + 六部原创工程手册。`,
     faqTitle: '关于这份档案的<span class="red">常见问题</span>。',
     faqs: [
       ['01', `为什么这里收录了 ${ARCHIVE_STATS.totalGitHubRepos} 个工程仓库 + ${ARCHIVE_STATS.researchTracks} 条研究线？`, `本档案全面核验了 GitHub 账号 wblxr408（含早期别名 Wblxr）下的全部 ${ARCHIVE_STATS.ownPublicRepos} 个自有原创公开仓、${ARCHIVE_STATS.externalPublicRepos} 个外部组织/团队实际提交仓（含 AgnesAI-Labs/agh-plugin-market 18 commits / 19 PRs 与华为昇腾 hicann 3 个 C++ 算子仓），并完整纳入 ${ARCHIVE_STATS.privateRepos} 个本机私有/在研核心工程（含最新 AgentMonitor、Skill-Lab V11、AWR）与 ${ARCHIVE_STATS.researchTracks} 条科研主线。`],
@@ -86,49 +87,49 @@ const I18N = {
     palPh: '输入仓库名、技术栈（AgentMonitor / Skill-Lab / Ascend / Agnes / Rust）或快速跳转...'
   },
   en: {
-    nav: ['Flagship', 'Agent Arch', 'Systems', `All ${ARCHIVE_STATS.totalEntries}`, 'Research', 'Timeline', 'Notes', 'Playground & Wiki'],
+    nav: ['Flagship', '7-System Stack', 'Systems', `All ${ARCHIVE_STATS.totalEntries}`, 'Research', 'Waveform', '6 Handbooks', 'Playground & Wiki'],
     navCta: `Explore ${ARCHIVE_STATS.totalGitHubRepos} Repos`,
-    heroTag: 'CONSIDER IT BUILT · SOUTHEAST UNIVERSITY',
-    heroTitlePre: 'Explore Knowledge. Build ',
-    heroTitleAccent: 'Real Systems.',
-    heroLead: `Wang Bo (wblxr408), Software Engineering at Southeast University. Focused on autonomous agent runtimes, system-level Agent EDR (AgentMonitor), Skill-Lab V11 admission gating, Huawei Ascend CANN kernels & knowledge discovery — indexing ${ARCHIVE_STATS.totalGitHubRepos} verified repos & ${ARCHIVE_STATS.researchTracks} research tracks.`,
-    heroCtaPrimary: `Pull Open Archive · ${ARCHIVE_STATS.totalGitHubRepos} Repos`,
+    heroTag: 'CONSIDER IT BUILT · AI-NATIVE SYSTEMS ARCHITECT',
+    heroTitlePre: 'Build Systems. ',
+    heroTitleAccent: 'Not Demos.',
+    heroLead: `Wang Bo (wblxr408), Software Engineering at SEU. Creator of a 7-system AI-Native Runtime Stack (AWR · ADRS · ATR · ContextRail · Context Bridge · Skill-Lab V11 · AgentMonitor), Ascend 950PR BLAS kernels, HarmonyOS zero-trust audit & ${ARCHIVE_STATS.totalGitHubRepos} verified repos.`,
+    heroCtaPrimary: `Pull Open Stack · ${ARCHIVE_STATS.totalGitHubRepos} Repos`,
     heroCtaGh: `GitHub ☆ ${ARCHIVE_STATS.totalStars} · ${ARCHIVE_STATS.totalCommits}+ Commits`,
-    heroSublink: `⌘K Instant Command Search across all ${ARCHIVE_STATS.totalEntries} artifacts →`,
-    portalPrompt: 'Organizing knowledge. Engineering autonomous systems.',
-    portalStampTop: 'WANG BO',
-    portalStampBot: 'ARCHIVE',
+    heroSublink: `⌘K Search ${ARCHIVE_STATS.totalEntries} artifacts, 6 handbooks & living notes →`,
+    portalPrompt: 'Never pray to prompts — ship deterministic systems for production agents.',
+    portalStampTop: 'CONSIDER',
+    portalStampBot: 'IT BUILT',
     s01Name: 'FLAGSHIP SHOWCASE',
-    s01Title: 'Turning complex architectures into <span class="red">interactive systems</span>.',
-    s01Lead: 'Click any workbench card below to flip Light/Dark preview and bring it forward; click Inspect to open its full dossier with live Mermaid architecture diagrams.',
-    s02Name: 'AGENT ARCHITECTURE',
-    s02Title: 'Cross-host runtimes, <span class="red">EDR monitoring & admission gates</span>.',
-    s02Lead: 'Connecting ADRS (219c) autonomous research, AWR (Rust+WinFsp+IFC), AgentMonitor EDR, Skill-Lab V11 (L0–L5 gate), and ContextRail into an observable, containable, and replayable agent infrastructure.',
+    s01Title: 'Skip throwaway demos. Build <span class="red">verifiable systems</span>.',
+    s01Lead: 'Click any workbench card below to flip Light/Dark preview and bring it forward; every system ships with architecture proofs and verified commits.',
+    s02Name: 'SEVEN-SYSTEM AI-NATIVE STACK',
+    s02Title: 'A complete <span class="red">7-System AI-Native OS Stack</span>.',
+    s02Lead: 'Click any fanned system card or switcher tab below to inspect AWR (Rust+WinFsp CoW), ADRS (240p deep read), AgentMonitor EDR, Skill-Lab V11 (L0–L5 gate), ContextRail, Context Bridge (87 E2E) & ATR in full architectural detail.',
     s03Name: 'SYSTEMS & PRODUCTS',
-    s03Title: 'From Ascend CANN kernels to <span class="red">full-stack products</span>.',
-    s03Lead: 'Equally at home writing Ascend 950PR C++ BLAS operators (Csyr2 / Chpr), Kunpeng HPCG, and ROS2 UAV localization as shipping interactive knowledge maps, recruiting engines, and 2.5D games.',
-    s03Note: `All ${ARCHIVE_STATS.externalPublicRepos} external open-source / team repo contributions are verified by GitHub commit history; ${ARCHIVE_STATS.privateRepos} private engineering systems (including AgentMonitor, Skill-Lab V11, AWR) are displayed as redacted cards with zero private link exposure.`,
+    s03Title: 'From Ascend & HarmonyOS kernels to <span class="red">shipped products</span>.',
+    s03Lead: 'Equally at home merging Ascend 950PR C++ BLAS operators and HarmonyOS dual-process security audits as shipping a 17-site Vercel interactive playground.',
+    s03Note: `All ${ARCHIVE_STATS.externalPublicRepos} external OSS / team repo contributions are verified by GitHub commit history; ${ARCHIVE_STATS.privateRepos} private systems (AWR, AgentMonitor, Skill-Lab V11, HUAWEI-OS) are strictly redacted with zero private URL exposure.`,
     s04Name: `ALL ${ARCHIVE_STATS.totalEntries} REPOSITORIES`,
-    s04Title: `Every contributed <span class="red">repository (${ARCHIVE_STATS.totalGitHubRepos})</span> & ecosystem.`,
-    s04Lead: 'Filter instantaneously by domain, visibility (Public / External OSS / Private Redacted / Research), or keyword — updated with AgentMonitor & Skill-Lab V11.',
-    searchPh: 'Search repos, stacks, or orgs (AgentMonitor / Skill-Lab / Ascend / Agnes / Rust)...',
+    s04Title: `<span class="red">${ARCHIVE_STATS.totalGitHubRepos} verified repos</span>, zero fluff.`,
+    s04Lead: 'Filter instantaneously by domain, visibility, or keyword across owned public repos, upstream OSS PRs, redacted core runtimes, and research tracks.',
+    searchPh: 'Search 7-system stack, 6 handbooks, languages or orgs (AWR / ADRS / HUAWEI-OS / Hot100 / FDE)...',
     s05Name: 'RESEARCH TRACKS',
-    s05Title: 'Long-horizon arcs in <span class="red">knowledge</span> & <span class="red">consistency</span>.',
-    s05Lead: 'Beyond standalone apps, these research lines investigate foundational structure: how knowledge graphs guide discovery, and how hidden rule dependencies stay consistent at runtime.',
-    mfKicker: 'ENGINEERING MANIFESTO // FIRST PRINCIPLES',
-    mfTitle: 'Phenomenon to mechanism. Model to reproducible engineering.',
+    s05Title: 'Five long-horizon <span class="red">first-principles tracks</span>.',
+    s05Lead: 'Asking two foundational questions: how structured graphs drive discovery, and how hidden rule dependencies stay consistent under dynamic execution.',
+    mfKicker: 'ENGINEERING MANIFESTO // DETERMINISTIC SYSTEMS',
+    mfTitle: 'Stop praying to prompts. Back agents with deterministic systems.',
     s06Name: 'CREATION WAVEFORM 2025.09–2026.12',
-    s06Title: '16-month creation rhythm: <span class="red">real peaks &amp; troughs</span>.',
+    s06Title: '16-month creation pulse: <span class="red">real peaks &amp; troughs</span>.',
     s06Lead: `Audited strictly by GitHub API created_at & external first-commit dates across all ${ARCHIVE_STATS.totalGitHubRepos} repos — rendered as a vertical monotone waveform revealing 6 real sprint peaks and 3 quiet consolidation troughs.`,
-    s07Name: 'FIELD NOTES & WRITING',
-    s07Title: 'Engineering notes & <span class="red">post-mortems</span>.',
-    s07Lead: 'Distilling architecture trade-offs, context engineering lessons, and hardware kernel optimization into verifiable technical essays.',
+    s07Name: 'ORIGINAL FIELD HANDBOOKS',
+    s07Title: 'Six original <span class="red">engineering handbooks</span> · TOC previews.',
+    s07Lead: 'Distilling production agent runtimes, Java backend internals, LLM inference, Ascend C kernels, Algorithms Hot 100, and FDE field delivery into six structured monographs. Preview titles, overviews, and full chapter outlines below.',
     s08Name: 'PLAYGROUND & LIVING NOTES',
-    s08Title: 'Personal Playground & <span class="red">Living Knowledge Notes</span>.',
-    s08Lead: 'Anchored on Vercel: connecting BO\'S PLAYGROUND with two continuously updated knowledge streams — Interview Core CS/AI Fundamentals and Architecture-First Project Teardowns.',
+    s08Title: '17-site Playground & <span class="red">Living Knowledge Notes</span>.',
+    s08Lead: 'Anchored on Vercel: connecting BO\'S PLAYGROUND (17 interactive learning/research/career sites) with two continuously updated knowledge streams.',
     baguDesc: 'High-frequency core principles across LLM inference, Agent security, MySQL/Redis, OS/Networking & C++/Rust — distilled into takeaways, follow-up Q&As, and pitfalls.',
     teardownDesc: 'Deconstructing real production systems through a 4-stage lens: Bottlenecks → Architecture → Perf/Security/Cost/Evolution Trade-offs → Deep Interview Follow-ups.',
-    dhLead: `Vercel-first Constellation (Profile · Playground · Career Map · Skill Bookshelf) · ${ARCHIVE_STATS.totalGitHubRepos} verified repos + living notes.`,
+    dhLead: `Vercel-first Constellation (Profile · BO'S PLAYGROUND 17 Sites · Career Map · Skill Bookshelf) · 7-System Stack + 6 Field Handbooks.`,
     faqTitle: 'Frequently asked <span class="red">questions</span>.',
     faqs: [
       ['01', `Why are ${ARCHIVE_STATS.totalGitHubRepos} repos + ${ARCHIVE_STATS.researchTracks} research tracks indexed here?`, `Audits every verified contribution under wblxr408 (including early alias Wblxr): ${ARCHIVE_STATS.ownPublicRepos} owned public repos, ${ARCHIVE_STATS.externalPublicRepos} external OSS/team repos, plus ${ARCHIVE_STATS.privateRepos} redacted private systems (including AgentMonitor, Skill-Lab V11, AWR) and ${ARCHIVE_STATS.researchTracks} core research lines.`],
@@ -147,6 +148,7 @@ class CindyWangBoArchive {
     this.lang = localStorage.getItem('wb_cindy_lang') || 'zh';
     this.charaAlt = false;
     this.activePillar = null;
+    this.activeStackId = 'agent-workspace-runtime';
     this.waveScale = 'sqrt';
     this.activeWaveMonth = '2026.11';
     this.baguTrack = 'all';
@@ -200,11 +202,13 @@ class CindyWangBoArchive {
     this.renderDeviceShowcase();
     this.renderBenefits();
 
-    // Section 02: 5-Card Fanned Harness Deck + 4 Core Pillars + Orca Pipeline
+    // Section 02: 7-Card Fanned Stack + Interactive Deep-Dive Stage + Flywheel + 4 Core Pillars + Orca
     document.getElementById('s02Name').textContent = this.t('s02Name');
     document.getElementById('s02Title').innerHTML = this.t('s02Title');
     document.getElementById('s02Lead').textContent = this.t('s02Lead');
     this.renderHarnessDeck();
+    this.renderStackDeepDive();
+    this.renderStackFlywheel();
     this.renderFourPillars();
     this.renderOrcaPipeline();
 
@@ -242,10 +246,11 @@ class CindyWangBoArchive {
     document.getElementById('s06Lead').textContent = this.t('s06Lead');
     this.renderTimeline();
 
-    // Section 07: Monographs (4-col sheen cards)
+    // Section 07: Six Original Field Handbooks (TOC Preview) + 4 Field Monographs
     document.getElementById('s07Name').textContent = this.t('s07Name');
     document.getElementById('s07Title').innerHTML = this.t('s07Title');
     document.getElementById('s07Lead').textContent = this.t('s07Lead');
+    this.renderHandbooks();
     this.renderWritingCards();
 
     // Section 08: Living Hub (BO'S PLAYGROUND + Interview Bagu Notes + Project Teardown Notes)
@@ -412,49 +417,22 @@ class CindyWangBoArchive {
 
   renderHarnessDeck() {
     const lang = this.lang;
-    const deckIds = [
-      {
-        id: 'adrs', short: 'ADRS', tag: '01 // 219C', dashed: false,
-        pillars: ['cost', 'security', 'perf'],
-        badges: { zh: ['¥ 硬预算', '◆ MCP代理'], en: ['¥ Budget Cap', '◆ PolicyProxy'] }
-      },
-      {
-        id: 'agent-workspace-runtime', short: 'AWR', tag: '02 // IFC+FSP', dashed: true,
-        pillars: ['security', 'perf'],
-        badges: { zh: ['◆ IFC+CoW', '⚡ 并行隔离'], en: ['◆ IFC+CoW', '⚡ Parallel'] }
-      },
-      {
-        id: 'agent-monitor', short: 'MONITOR', tag: '03 // EDR NEW', dashed: true,
-        pillars: ['security', 'evolution', 'perf'],
-        badges: { zh: ['◆ 18项防线', '∞ 事故转评测'], en: ['◆ 18 Controls', '∞ Gold Eval'] }
-      },
-      {
-        id: 'skill-lab', short: 'SKILL-LAB', tag: '04 // V11 NEW', dashed: true,
-        pillars: ['evolution', 'security', 'cost'],
-        badges: { zh: ['∞ V11飞轮', '◆ L0-L5', '¥ 零额度'], en: ['∞ Flywheel', '◆ L0-L5', '¥ Rescore'] }
-      },
-      {
-        id: 'context-rail', short: 'CTX RAIL', tag: '05 // 21C', dashed: false,
-        pillars: ['perf', 'cost'],
-        badges: { zh: ['⚡ 最小重建', '¥ 省Token'], en: ['⚡ Min Rebuild', '¥ Token Cap'] }
-      }
-    ];
-
     const deckEl = document.getElementById('harnessDeck');
     deckEl.dataset.pillarLock = this.activePillar ? '1' : '0';
-    deckEl.innerHTML = deckIds.map((item) => {
+    deckEl.innerHTML = SEVEN_STACK_SPECS.map((item) => {
       const e = ENTRIES.find((x) => x.id === item.id);
+      const sel = this.activeStackId === item.id ? 'selected' : '';
       return `
-        <article class="h-card ${item.dashed ? 'dashed' : ''}" data-open-entry="${esc(e.id)}" data-pillars="${item.pillars.join(',')}">
-          <div class="hc-idx">${esc(item.tag)}</div>
+        <article class="h-card ${item.dashed ? 'dashed' : ''} ${sel}" data-select-stack="${esc(item.id)}" data-pillars="${item.pillars.join(',')}" role="button" tabindex="0">
+          <div class="hc-idx">${esc(item.deckTag)}</div>
           <div>
             <div class="hc-name">${esc(item.short)}</div>
-            <div class="hc-sub">${esc(e[lang].subtitle.slice(0, 26))}</div>
+            <div class="hc-sub">${esc(e[lang].subtitle.slice(0, 22))}</div>
             <div class="hc-pill-row">
               ${item.badges[lang].map((b) => `<span class="hc-dim-tag">${esc(b)}</span>`).join('')}
             </div>
           </div>
-          <div class="hc-foot">${esc(e.language)} · ${lang === 'zh' ? '检视 ↗' : 'OPEN ↗'}</div>
+          <div class="hc-foot">${esc(e.language)} · ${lang === 'zh' ? '深度展开 ↓' : 'INSPECT ↓'}</div>
         </article>
       `;
     }).join('');
@@ -462,6 +440,117 @@ class CindyWangBoArchive {
     if (this.stopDeckHop) this.stopDeckHop();
     this.stopDeckHop = initHarnessDeckHop(deckEl, document.getElementById('harnessToken'));
     if (this.activePillar) this.applyPillarHighlight(this.activePillar);
+  }
+
+  renderStackDeepDive() {
+    const lang = this.lang;
+    const stageEl = document.getElementById('stackDeepDive');
+    if (!stageEl) return;
+    const spec = SEVEN_STACK_SPECS.find((s) => s.id === this.activeStackId) || SEVEN_STACK_SPECS[0];
+    const c = spec[lang];
+
+    stageEl.innerHTML = `
+      <div class="stack-tabs" role="tablist" aria-label="Seven-System Deep Dive Tabs">
+        ${SEVEN_STACK_SPECS.map((s, idx) => `
+          <button type="button" class="stack-tab ${s.id === spec.id ? 'active' : ''}" data-select-stack="${esc(s.id)}" role="tab" aria-selected="${s.id === spec.id}">
+            <span>0${idx + 1} // ${s.pillars[0].toUpperCase()}</span>
+            <strong>${esc(s.short)}</strong>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="stack-body">
+        <div>
+          <div class="sb-meta">
+            <span class="sb-layer">${esc(spec.layer)}</span>
+            <span class="sb-cindy-tag">${esc(spec.cindyBadge[lang])}</span>
+          </div>
+          <h3 class="sb-title">${esc(c.name)}</h3>
+          <div class="sb-punch">${esc(c.punch)}</div>
+          <p class="sb-lead">${esc(c.lead)}</p>
+
+          <div class="sb-pipe">
+            ${c.pipeline.map((p) => `
+              <div class="sb-step">
+                <div class="sb-step-num">STEP ${esc(p.step)}</div>
+                <strong>${esc(p.name)}</strong>
+                <p>${esc(p.detail)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="sb-contrast">
+            <div class="sb-vs bad">
+              <b>✕ ${lang === 'zh' ? '常见脆性方案痛点' : 'WHY TYPICAL DEMOS BREAK'}</b>
+              ${esc(c.before)}
+            </div>
+            <div class="sb-vs good">
+              <b>✓ ${lang === 'zh' ? '本系统确定性解法' : 'DETERMINISTIC ENGINE FIX'}</b>
+              ${esc(c.after)}
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-right">
+          <div class="sb-stats">
+            ${c.stats.map(([val, lbl]) => `
+              <div class="sb-stat">
+                <strong>${esc(val)}</strong>
+                <span>${esc(lbl)}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <ul class="sb-caps">
+            ${c.capabilities.map((cap) => `<li>${esc(cap)}</li>`).join('')}
+          </ul>
+
+          <div class="sb-foot">
+            <div class="hc-pill-row" style="margin:0">
+              ${spec.badges[lang].map((b) => `<span class="hc-dim-tag" style="font-size:11px;padding:3px 8px">${esc(b)}</span>`).join('')}
+            </div>
+            <button type="button" class="btn-red" style="padding:10px 18px;font-size:13px" data-open-entry="${esc(spec.id)}">
+              ${lang === 'zh' ? '展开 Mermaid 架构与源码证据 ↗' : 'Open Mermaid & Source Dossier ↗'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderStackFlywheel() {
+    const lang = this.lang;
+    const fwEl = document.getElementById('stackFlywheel');
+    if (!fwEl) return;
+    const steps = lang === 'zh' ? [
+      { id: 'context-rail', code: '01 · 现场与记忆', title: 'ContextRail + Bridge', desc: '分层简报最小重建 + Markdown 权威记忆，拒绝上下文垃圾桶。' },
+      { id: 'adrs', code: '02 · 规划与深潜', title: 'ADRS 动态 DAG', desc: '千级 URL 深潜、硬预算监督器与 250/250 事实引用终审。' },
+      { id: 'agent-workspace-runtime', code: '03 · 隔离与工具', title: 'AWR + ATR 执行面', desc: 'WinFsp CoW 并行写隔离、IFC 污点与非 root 禁网沙箱。' },
+      { id: 'agent-monitor', code: '04 · 运行期 EDR', title: 'AgentMonitor 止损', desc: 'A2ABreak 18 项在线阻断、WORM 哈希链与四级联防处置。' },
+      { id: 'skill-lab', code: '05 · 准入与进化 ↺', title: 'Skill-Lab V11 飞轮', desc: '事故一键冻结转回归金标，L0–L5 门禁 + 零额度重评反哺全栈。' }
+    ] : [
+      { id: 'context-rail', code: '01 · MEMORY & BRIEF', title: 'ContextRail + Bridge', desc: 'Layered minimal briefs + authoritative Markdown memory vault.' },
+      { id: 'adrs', code: '02 · PLAN & RESEARCH', title: 'ADRS Dynamic DAG', desc: '1,000+ URL deep dives, hard budget caps & 250/250 citation audit.' },
+      { id: 'agent-workspace-runtime', code: '03 · ISOLATE & EXEC', title: 'AWR + ATR Runtime', desc: 'WinFsp CoW parallel overlays, IFC taint & no-net Docker tools.' },
+      { id: 'agent-monitor', code: '04 · RUNTIME EDR', title: 'AgentMonitor Contain', desc: 'A2ABreak 18 controls, WORM causal chain & 4-stage containment.' },
+      { id: 'skill-lab', code: '05 · GATE & EVOLVE ↺', title: 'Skill-Lab V11 Flywheel', desc: 'Freeze incidents into gold evals; L0–L5 gate & zero-cost rescore.' }
+    ];
+
+    fwEl.innerHTML = `
+      <div class="fw-head">
+        <span>// ${lang === 'zh' ? '七件套如何咬合成一条会自我进化的 AI-NATIVE 闭环（点击任意环节切换上方精讲）' : 'HOW ALL 7 SYSTEMS INTERLOCK INTO ONE SELF-EVOLVING AI-NATIVE LOOP'}</span>
+        <span>CLICK TO FOCUS ↗</span>
+      </div>
+      <div class="fw-nodes">
+        ${steps.map((st) => `
+          <button type="button" class="fw-node" data-select-stack="${esc(st.id)}">
+            <span>${esc(st.code)}</span>
+            <strong>${esc(st.title)}</strong>
+            <small>${esc(st.desc)}</small>
+          </button>
+        `).join('')}
+      </div>
+    `;
   }
 
   renderFourPillars() {
@@ -1069,6 +1158,86 @@ class CindyWangBoArchive {
     `;
   }
 
+  renderHandbooks() {
+    const lang = this.lang;
+    const grid = document.getElementById('handbookGrid');
+    if (!grid) return;
+    const subKicker = document.getElementById('writingSubKicker');
+    if (subKicker) {
+      subKicker.textContent = lang === 'zh'
+        ? '// ENGINEERING POST-MORTEMS · 专题机制复盘手记'
+        : '// ENGINEERING POST-MORTEMS · TECHNICAL ESSAYS';
+    }
+
+    grid.innerHTML = FIELD_HANDBOOKS.map((hb) => {
+      const c = hb[lang];
+      const previewToc = c.toc.slice(0, 4);
+      return `
+        <article class="hb-card" data-open-handbook="${esc(hb.id)}" role="button" tabindex="0">
+          <div class="hb-cover-bar">
+            <span>${esc(hb.vol)} // ${esc(hb.code)}</span>
+            <span>${hb.chaptersCount} ${lang === 'zh' ? '章大纲' : 'CHAPTERS'}</span>
+          </div>
+          <div class="hb-cover-word">${esc(hb.accent)}</div>
+          <h3 class="hb-title">${esc(c.title)}</h3>
+          <div class="hb-tagline">${esc(c.tagline)}</div>
+          <p class="hb-overview">${esc(c.overview)}</p>
+          <ul class="hb-toc-preview">
+            ${previewToc.map(([ch, txt]) => `<li><b>${esc(ch)}</b><span>${esc(txt)}</span></li>`).join('')}
+          </ul>
+          <div class="hb-tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+          <div class="hb-foot">
+            <span>${lang === 'zh' ? '目录与概要预览' : 'TOC & OVERVIEW'}</span>
+            <em>${lang === 'zh' ? '展开全册目录 ↗' : 'FULL OUTLINE ↗'}</em>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  openHandbookModal(hbId) {
+    const hb = FIELD_HANDBOOKS.find((x) => x.id === hbId);
+    if (!hb) return;
+    const lang = this.lang;
+    const c = hb[lang];
+    const repo = ENTRIES.find((x) => x.id === hb.relatedRepo);
+    const dialog = document.getElementById('dossierDialog');
+    dialog.innerHTML = `
+      <div class="cm-head">
+        <span>ORIGINAL HANDBOOK // ${esc(hb.vol)} · ${esc(hb.code)} · ${esc(hb.updated)}</span>
+        <button type="button" class="cm-close" data-close-modal>ESC ✕</button>
+      </div>
+      <div class="cm-body">
+        <div class="cm-pills">
+          <span class="cm-pill red">${esc(hb.vol)} · ${lang === 'zh' ? '原创工程手册 · 目录预览' : 'FIELD HANDBOOK · TOC PREVIEW'}</span>
+          <span class="cm-pill">${hb.chaptersCount} ${lang === 'zh' ? '章完整大纲' : 'Chapters'}</span>
+          ${c.tags.map((t) => `<span class="cm-pill">${esc(t)}</span>`).join('')}
+        </div>
+        <h2 class="cm-h2">${esc(c.title)}</h2>
+        <div class="cm-sub">${esc(c.tagline)}</div>
+        <p class="cm-summary">${esc(c.overview)}</p>
+        <div class="cm-note">${esc(c.takeaway)}</div>
+
+        <div class="cm-sec">${lang === 'zh' ? '// 完整章节目录大纲（TABLE OF CONTENTS PREVIEW）' : '// FULL CHAPTER OUTLINE (TOC PREVIEW)'}</div>
+        <div class="cm-toc-list">
+          ${c.toc.map(([ch, title]) => `
+            <div class="cm-toc-row">
+              <b>${esc(ch)}</b>
+              <span>${esc(title)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="cm-actions" style="margin-top:20px;margin-bottom:0">
+          ${repo ? `<button type="button" class="btn-red" style="padding:9px 18px;font-size:13px" data-open-entry="${esc(repo.id)}">${lang === 'zh' ? `检视关联实战工程 ${repo.name} ↗` : `Inspect Linked Project ${repo.name} ↗`}</button>` : ''}
+          <a class="btn-line" style="padding:9px 18px;font-size:13px" href="https://github.com/wblxr408" target="_blank" rel="noopener">${lang === 'zh' ? '关注手册更新与技术交流 ↗' : 'Follow Updates on GitHub ↗'}</a>
+        </div>
+      </div>
+    `;
+    if (!dialog.open) dialog.showModal();
+    history.replaceState(null, '', `#handbook/${hb.id}`);
+  }
+
   renderWritingCards() {
     const lang = this.lang;
     document.getElementById('writingGrid').innerHTML = WRITING.map((w, idx) => `
@@ -1398,8 +1567,26 @@ class CindyWangBoArchive {
     });
     window.addEventListener('resize', () => this.drawVerticalWaveSvg(), { passive: true });
 
-    // Global open dossier modal, note readers, hub track filters & palette triggers
+    // Global open dossier modal, 7-system deep dive switcher, handbook TOC, note readers & palette
     document.addEventListener('click', (e) => {
+      const stackBtn = e.target.closest('[data-select-stack]');
+      if (stackBtn) {
+        this.activeStackId = stackBtn.dataset.selectStack;
+        this.renderStackDeepDive();
+        document.querySelectorAll('#harnessDeck .h-card').forEach((card) => {
+          card.classList.toggle('selected', card.dataset.selectStack === this.activeStackId);
+        });
+        if (stackBtn.closest('.fw-node')) {
+          document.getElementById('stackDeepDive')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return;
+      }
+      const hbOpen = e.target.closest('[data-open-handbook]');
+      if (hbOpen) {
+        e.preventDefault();
+        this.openHandbookModal(hbOpen.dataset.openHandbook);
+        return;
+      }
       const jumpBtn = e.target.closest('[data-jump-panel]');
       if (jumpBtn) {
         const target = document.getElementById(jumpBtn.dataset.jumpPanel);
@@ -1679,6 +1866,17 @@ class CindyWangBoArchive {
         run: () => window.open(PLAYGROUND_PORTAL.url, '_blank', 'noopener')
       });
     }
+    for (const hb of FIELD_HANDBOOKS) {
+      const hay = `手册 handbook book ${hb.id} ${hb.code} ${hb.accent} ${hb.zh.title} ${hb.zh.tagline} ${hb.zh.tags.join(' ')} ${hb.en.title}`.toLowerCase();
+      if (q && hay.includes(q)) {
+        hubHits.push({
+          label: `${hb.vol} · ${hb[lang].title}`,
+          sub: `${lang === 'zh' ? '原创手册目录预览' : 'Handbook TOC'} · ${hb[lang].tagline}`,
+          kbd: 'HANDBOOK',
+          run: () => this.openHandbookModal(hb.id)
+        });
+      }
+    }
     for (const n of INTERVIEW_NOTES) {
       const hay = `八股 面试 bagu interview ${n.id} ${n.tag} ${n.zh.title} ${n.zh.summary} ${n.en.title}`.toLowerCase();
       if (q && hay.includes(q)) {
@@ -1750,6 +1948,9 @@ class CindyWangBoArchive {
     if (location.hash.startsWith('#repo/')) {
       const id = location.hash.slice(6);
       setTimeout(() => this.openDossierModal(id), 350);
+    } else if (location.hash.startsWith('#handbook/')) {
+      const id = location.hash.slice(10);
+      setTimeout(() => this.openHandbookModal(id), 350);
     } else if (location.hash.startsWith('#note/')) {
       const id = location.hash.slice(6);
       setTimeout(() => this.openBaguModal(id), 350);

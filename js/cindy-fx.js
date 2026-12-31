@@ -434,15 +434,17 @@ export function initCindyMotion(getPromptText) {
 }
 
 /**
- * 5-Card Fanned Harness Deck Hopping Token (10s cycle)
- * Automatically yields while user inspects one of the 4 Core Pillars (pillarLock === '1')
+ * 7-Card Fanned Harness Deck Hopping Token
+ * Automatically yields while user inspects a Pillar or clicks a specific system (pillarLock === '1')
  */
 export function initHarnessDeckHop(deckEl, tokenEl) {
   if (!deckEl || !tokenEl) return;
   const cards = [...deckEl.querySelectorAll('.h-card')];
   if (cards.length === 0) return;
-  const xOffsets = [-176, -88, 0, 88, 176];
-  let idx = 2;
+  const step = cards.length === 7 ? 64 : 88;
+  const mid = (cards.length - 1) / 2;
+  const xOffsets = cards.map((_, i) => Math.round((i - mid) * step));
+  let idx = 0;
 
   function highlight(i) {
     if (deckEl.dataset.pillarLock === '1') return;
@@ -455,7 +457,7 @@ export function initHarnessDeckHop(deckEl, tokenEl) {
     if (deckEl.dataset.pillarLock === '1') return;
     idx = (idx + 1) % cards.length;
     highlight(idx);
-  }, 2000);
+  }, 2200);
 
   cards.forEach((c, i) => {
     c.addEventListener('pointerenter', () => {
